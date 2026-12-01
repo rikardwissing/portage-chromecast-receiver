@@ -3,7 +3,9 @@
   var LINE_MS = 6000, ENTER_MS = 300, LEAVE_MS = 400, RISE_MS = 3200;
   var MAX_LINES = 3, MAX_REACTIONS = 8, MAX_SEEN = 200, CHECK_MS = 1000;
   var CAPSULE = 'rgba(11,13,34,0.8)';
-  var LINE_SIZE = 0.029, EMOJI_EM = 2.15, COLUMN_WIDTH_EM = 7.3, COLUMN_HEIGHT_EM = 10, RISE_EM = 6.3, SPREAD_EM = 3.76, SWAY_EM = 0.47, FADE_MS = 900;
+  var LINE_SIZE = 0.029, EMOJI_EM = 2.15, COLUMN_WIDTH_EM = 7.3, COLUMN_HEIGHT_EM = 10, RISE_EM = 6.3, SWAY_EM = 0.25, FADE_MS = 900;
+  var ORIGIN_EM = 2.6, START_EM = 0.5, FAN_EM = 5, SPREAD_STEP = 0.558, SPREAD_JITTER = 0.12;
+  var PACE_LOW = 0.85, PACE_SPAN = 0.3, RISE_HEIGHT = 0.72, SWAY_MS = 750, POP_MS = 450;
   var FONT = 'Inter,-apple-system,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"';
   var CARD_ENTER_MS = 400, CARD_LEAVE_MS = 400;
   function clip(value, max) {
@@ -255,20 +257,23 @@
     var emoji = clip(message.emoji, 16), name = clip(message.name, 40);
     if (!emoji || !this.fresh(message.id)) return;
     while (this.reactions.length >= MAX_REACTIONS) this.drop(this.reactions[0]);
-    var spread = Math.random();
-    if (this.spread >= 0) while (Math.abs(spread - this.spread) < 0.3) spread = Math.random();
+    var step = Math.random();
+    var spread = this.spread >= 0 ? (this.spread + SPREAD_STEP + step * SPREAD_JITTER) % 1 : step;
     this.spread = spread;
-    var riseMs = Math.round(RISE_MS * (0.85 + Math.random() * 0.3));
-    var shift = 'translateX(-' + (spread * SPREAD_EM).toFixed(2) + 'em) ';
+    var riseMs = Math.round(RISE_MS * (PACE_LOW + Math.random() * PACE_SPAN));
+    var side = spread - 0.5;
+    var from = (side * START_EM - ORIGIN_EM).toFixed(2), to = (side * (START_EM + 2 * FAN_EM) - ORIGIN_EM).toFixed(2);
     var node = document.createElement('div');
     node.style.cssText = 'position:absolute;left:0;bottom:0;width:100%;text-align:center;opacity:1';
     animating(node.style, true);
-    prefixed(node.style, 'transform', shift + 'translateY(0)');
+    prefixed(node.style, 'transform', 'translateY(0)');
+    var drift = document.createElement('div');
+    prefixed(drift.style, 'transform', 'translateX(' + from + 'em)');
     var sway = document.createElement('div');
-    prefixed(sway.style, 'animation', 'pwl-sway 0.75s ease-in-out infinite alternate');
+    prefixed(sway.style, 'animation', 'pwl-sway ' + (SWAY_MS / 1000) + 's ease-in-out infinite alternate');
     var pop = document.createElement('div');
     prefixed(pop.style, 'transformOrigin', '50% 100%');
-    prefixed(pop.style, 'animation', 'pwl-pop 0.45s ease-out both');
+    prefixed(pop.style, 'animation', 'pwl-pop ' + (POP_MS / 1000) + 's ease-out both');
     var face = document.createElement('div');
     face.style.cssText = 'line-height:1.1';
     face.style.fontSize = EMOJI_EM + 'em';
@@ -279,7 +284,8 @@
     pop.appendChild(face);
     pop.appendChild(label);
     sway.appendChild(pop);
-    node.appendChild(sway);
+    drift.appendChild(sway);
+    node.appendChild(drift);
     this.rising.appendChild(node);
     var self = this, entry = {node: node, timer: null};
     this.reactions.push(entry);
@@ -289,7 +295,9 @@
     var rise = (riseMs / 1000) + 's cubic-bezier(0,0,0.58,1)';
     var fade = 'opacity ' + (FADE_MS / 1000) + 's ease-in ' + ((riseMs - FADE_MS) / 1000) + 's';
     prefixed(node.style, 'transition', fade + ',-webkit-transform ' + rise + ',transform ' + rise);
-    prefixed(node.style, 'transform', shift + 'translateY(' + (this.risePx ? '-' + Math.round(this.risePx) + 'px' : '-' + RISE_EM + 'em') + ')');
+    prefixed(drift.style, 'transition', '-webkit-transform ' + (riseMs / 1000) + 's linear,transform ' + (riseMs / 1000) + 's linear');
+    prefixed(drift.style, 'transform', 'translateX(' + to + 'em)');
+    prefixed(node.style, 'transform', 'translateY(' + (this.risePx ? '-' + Math.round(this.risePx) + 'px' : '-' + RISE_EM + 'em') + ')');
     node.style.opacity = '0';
   };
   Layer.prototype.drop = function (entry) {
@@ -439,7 +447,7 @@
     this.column.style.bottom = bottom + 'px';
     this.rising.style.bottom = Math.round(height * 0.03) + 'px';
     this.rising.style.height = Math.round(height * 0.85) + 'px';
-    this.risePx = height * 0.72;
+    this.risePx = height * RISE_HEIGHT;
   };
   Layer.prototype.hide = function () {
     if (this.shown) { this.box.style.display = 'none'; this.shown = false; }
