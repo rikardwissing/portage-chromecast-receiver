@@ -61,9 +61,9 @@ test('each reaction takes a direction well apart from the one before', function 
   l.rising.children.forEach((r) => assert.ok(Math.abs(drift(r).from + 2.6) <= 0.25));
 });
 
-test('up to sixteen reactions rise at once', function () {
+test('up to thirty-two reactions rise at once', function () {
   const l = layer([]);
-  for (let i = 0; i < 20; i++) l.react({id: 'c' + i, name: 'J', emoji: '🔥'});
-  assert.strictEqual(l.rising.children.length, 16);
-  assert.strictEqual(l.reactions.length, 16);
+  for (let i = 0; i < 40; i++) l.react({id: 'c' + i, name: 'J', emoji: '🔥'});
+  assert.strictEqual(l.rising.children.length, 32);
+  assert.strictEqual(l.reactions.length, 32);
 });
