@@ -5,7 +5,7 @@
   var CAPSULE = 'rgba(11,13,34,0.8)';
   var LINE_SIZE = 0.029, EMOJI_EM = 2.15, COLUMN_WIDTH_EM = 7.3, COLUMN_HEIGHT_EM = 10, RISE_EM = 6.3, SWAY_EM = 0.25, FADE_MS = 900;
   var ORIGIN_EM = 2.6, START_EM = 0.5, FAN_EM = 5, SPREAD_STEP = 0.558, SPREAD_JITTER = 0.12;
-  var PACE_LOW = 0.85, PACE_SPAN = 0.3, RISE_HEIGHT = 0.72, SWAY_MS = 750, POP_MS = 450;
+  var PACE_LOW = 0.85, PACE_SPAN = 0.3, RISE_HEIGHT = 0.72, SWAY_MS = 750, POP_MS = 450, FRAME_MS = 1000 / 30, POP_STEP_MS = 1000 / 60;
   var FONT = 'Inter,-apple-system,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"';
   var CARD_ENTER_MS = 400, CARD_LEAVE_MS = 400;
   function clip(value, max) {
@@ -30,14 +30,87 @@
     style.textContent = face(400, 'Inter-Regular.woff2') + face(700, 'Inter-Bold.woff2');
     document.head.appendChild(style);
   }
-  function motion() {
-    if (!document.head || !document.getElementById || document.getElementById('portage-watch-motion')) return;
-    var style = document.createElement('style');
-    style.id = 'portage-watch-motion';
-    var sway = 'from{-webkit-transform:translateX(-' + SWAY_EM + 'em);transform:translateX(-' + SWAY_EM + 'em)}to{-webkit-transform:translateX(' + SWAY_EM + 'em);transform:translateX(' + SWAY_EM + 'em)}';
-    var pop = '0%{-webkit-transform:scale(1.45);transform:scale(1.45)}55%{-webkit-transform:scale(0.94);transform:scale(0.94)}80%{-webkit-transform:scale(1.03);transform:scale(1.03)}100%{-webkit-transform:scale(1);transform:scale(1)}';
-    style.textContent = '@-webkit-keyframes pwl-sway{' + sway + '}@keyframes pwl-sway{' + sway + '}@-webkit-keyframes pwl-pop{' + pop + '}@keyframes pwl-pop{' + pop + '}';
-    document.head.appendChild(style);
+  var POP_KEYS = [[0, 1.45], [0.55, 0.94], [0.8, 1.03], [1, 1]];
+  function curve(t, a, b) { return 3 * (1 - t) * (1 - t) * t * a + 3 * (1 - t) * t * t * b + t * t * t; }
+  function bezier(x1, y1, x2, y2) {
+    return function (x) {
+      if (!(x > 0)) return 0;
+      if (!(x < 1)) return 1;
+      var low = 0, high = 1, mid;
+      for (var i = 0; i < 40; i++) {
+        mid = (low + high) / 2;
+        if (curve(mid, x1, x2) < x) low = mid; else high = mid;
+      }
+      return curve((low + high) / 2, y1, y2);
+    };
+  }
+  var easeOut = bezier(0, 0, 0.58, 1), easeIn = bezier(0.42, 0, 1, 1), easeInOut = bezier(0.42, 0, 0.58, 1);
+  function away(value) { return value < 0 ? -Math.round(-value) : Math.round(value); }
+  function popScale(elapsed) {
+    var p = elapsed / (POP_MS / 1000), upper = 0;
+    if (!(p < 1)) return 1;
+    if (!(p > 0)) return POP_KEYS[0][1];
+    while (upper < POP_KEYS.length && POP_KEYS[upper][0] <= p) upper++;
+    if (upper >= POP_KEYS.length) upper = POP_KEYS.length - 1;
+    var from = POP_KEYS[upper - 1], to = POP_KEYS[upper];
+    return away((from[1] + (to[1] - from[1]) * easeOut((p - from[0]) / (to[0] - from[0]))) * 100) / 100;
+  }
+  function swayEm(elapsed) {
+    var cycles = Math.max(0, elapsed) / (SWAY_MS / 1000), turn = Math.floor(cycles), p = cycles - turn;
+    return SWAY_EM * (2 * easeInOut(turn % 2 === 0 ? p : 1 - p) - 1);
+  }
+  function driftEm(spread) {
+    var side = spread - 0.5;
+    return [away((side * START_EM - ORIGIN_EM) * 100) / 100, away((side * (START_EM + 2 * FAN_EM) - ORIGIN_EM) * 100) / 100];
+  }
+  function reactionMotion(elapsed, seconds, spread) {
+    var fade = FADE_MS / 1000, fadeFrom = seconds - fade, drift = driftEm(spread);
+    var alpha = elapsed <= fadeFrom ? 1 : Math.max(0, 1 - easeIn((elapsed - fadeFrom) / fade));
+    var shift = drift[0] + (drift[1] - drift[0]) * Math.max(0, Math.min(1, elapsed / seconds)) + swayEm(elapsed);
+    return {scale: popScale(elapsed), rise: easeOut(elapsed / seconds), shiftEm: shift, alpha: alpha};
+  }
+  function reactionFrames(seconds, spread, em, risePx) {
+    var pop = POP_MS / 1000, times = [], list = [], last = -1, i, t, m;
+    for (i = 0; i * POP_STEP_MS < POP_MS; i++) times.push(i * POP_STEP_MS / 1000);
+    for (i = 0; i < POP_KEYS.length; i++) times.push(POP_KEYS[i][0] * pop);
+    for (i = Math.ceil(POP_MS / FRAME_MS); i * FRAME_MS < seconds * 1000; i++) times.push(i * FRAME_MS / 1000);
+    times.push(seconds - FADE_MS / 1000, seconds);
+    times.sort(function (a, b) { return a - b; });
+    for (i = 0; i < times.length; i++) {
+      t = times[i];
+      if (t < 0 || t > seconds || t - last < 0.001) continue;
+      last = t;
+      m = reactionMotion(t, seconds, spread);
+      list.push({offset: t / seconds, opacity: m.alpha.toFixed(3),
+                 transform: 'translate(' + (m.shiftEm * em).toFixed(2) + 'px,' + (-m.rise * risePx).toFixed(2) + 'px) scale(' + m.scale + ')'});
+    }
+    list[list.length - 1].offset = 1;
+    return list;
+  }
+  var keyframeSheet = null, keyframeCount = 0;
+  function cssAnimate(node, list, seconds) {
+    if (keyframeSheet === null) {
+      var style = document.createElement('style');
+      (document.head || document.body).appendChild(style);
+      keyframeSheet = style.sheet || false;
+    }
+    if (!keyframeSheet) return null;
+    var name = 'pwl-r' + (++keyframeCount), body = '', i;
+    for (i = 0; i < list.length; i++) {
+      body += (list[i].offset * 100).toFixed(3) + '%{-webkit-transform:' + list[i].transform + ';transform:' + list[i].transform + ';opacity:' + list[i].opacity + '}';
+    }
+    var rules = ['@keyframes ' + name + '{' + body + '}', '@-webkit-keyframes ' + name + '{' + body + '}'];
+    for (i = 0; i < rules.length; i++) {
+      try { keyframeSheet.insertRule(rules[i], keyframeSheet.cssRules.length); } catch (e) {}
+    }
+    prefixed(node.style, 'animation', name + ' ' + seconds + 's linear both');
+    return name;
+  }
+  function cssForget(name) {
+    if (!keyframeSheet || !name) return;
+    for (var i = keyframeSheet.cssRules.length - 1; i >= 0; i--) {
+      if (keyframeSheet.cssRules[i].name === name) keyframeSheet.deleteRule(i);
+    }
   }
   function isTone(cp) { return cp >= 0x1f3fb && cp <= 0x1f3ff; }
   function isRegional(cp) { return cp >= 0x1f1e6 && cp <= 0x1f1ff; }
@@ -114,11 +187,31 @@
     if (base !== list[0] && !isRegional(cps[0]) && !isKeycapBase(cps[0])) list.push(base);
     return list;
   }
-  var missing = {};
+  var missing = {}, images = {};
+  function keep(src) {
+    if (images[src]) return images[src];
+    var img = document.createElement('img');
+    img.src = src;
+    images[src] = img;
+    if (img.decode) img.decode().then(null, function () {});
+    return img;
+  }
+  function warm(base, names) {
+    var at = 0;
+    while (at < names.length && missing[names[at]]) at++;
+    if (at >= names.length || images[base + names[at]]) return;
+    var img = keep(base + names[at]);
+    img.onerror = function () {
+      missing[names[at]] = true;
+      delete images[base + names[at]];
+      warm(base, names);
+    };
+  }
   function glyph(base, run, size) {
     var names = candidates(run.emoji), at = 0;
     while (at < names.length && missing[names[at]]) at++;
     if (at >= names.length) return document.createTextNode(run.text);
+    warm(base, names);
     var img = document.createElement('img');
     img.alt = run.text;
     img.style.cssText = 'height:' + size + 'em;width:auto;vertical-align:-0.2em;margin:0 0.03em';
@@ -143,10 +236,9 @@
   }
   function Layer(options) {
     this.options = options || {};
-    this.lines = []; this.reactions = []; this.seen = {}; this.seenOrder = []; this.spread = -1; this.risePx = 0;
+    this.lines = []; this.reactions = []; this.seen = {}; this.seenOrder = []; this.spread = -1; this.risePx = 0; this.emPx = 0;
     this.timer = null; this.signature = ''; this.statusText = ''; this.shown = false;
     fonts(this.options.fonts == null ? 'fonts/' : this.options.fonts);
-    motion();
     this.box = document.createElement('div');
     this.box.style.cssText = 'position:fixed;pointer-events:none;overflow:hidden;z-index:1001;display:none;line-height:1.25;color:#fff';
     this.box.style.fontFamily = FONT;
@@ -178,7 +270,16 @@
     else if (message.op === 'react') this.react(message);
     else if (message.op === 'status') this.setStatus(message);
     else if (message.op === 'suggest') this.suggest(message);
+    else if (message.op === 'preload') this.preload(message);
     else if (message.op === 'clear') this.clear();
+  };
+  Layer.prototype.preload = function (message) {
+    var list = message && message.emoji, base = this.emojiBase(), i, j, runs;
+    if (Object.prototype.toString.call(list) !== '[object Array]') return;
+    for (i = 0; i < list.length && i < 48; i++) {
+      runs = split(clip(list[i], 16));
+      for (j = 0; j < runs.length; j++) if (runs[j].emoji) warm(base, candidates(runs[j].emoji));
+    }
   };
   Layer.prototype.setStatus = function (message) {
     var text = clip(message && message.text, 80);
@@ -261,19 +362,10 @@
     var spread = this.spread >= 0 ? (this.spread + SPREAD_STEP + step * SPREAD_JITTER) % 1 : step;
     this.spread = spread;
     var riseMs = Math.round(RISE_MS * (PACE_LOW + Math.random() * PACE_SPAN));
-    var side = spread - 0.5;
-    var from = (side * START_EM - ORIGIN_EM).toFixed(2), to = (side * (START_EM + 2 * FAN_EM) - ORIGIN_EM).toFixed(2);
     var node = document.createElement('div');
-    node.style.cssText = 'position:absolute;left:0;bottom:0;width:100%;text-align:center;opacity:1';
+    node.style.cssText = 'position:absolute;left:0;bottom:0;width:100%;text-align:center';
+    prefixed(node.style, 'transformOrigin', '50% 100%');
     animating(node.style, true);
-    prefixed(node.style, 'transform', 'translateY(0)');
-    var drift = document.createElement('div');
-    prefixed(drift.style, 'transform', 'translateX(' + from + 'em)');
-    var sway = document.createElement('div');
-    prefixed(sway.style, 'animation', 'pwl-sway ' + (SWAY_MS / 1000) + 's ease-in-out infinite alternate');
-    var pop = document.createElement('div');
-    prefixed(pop.style, 'transformOrigin', '50% 100%');
-    prefixed(pop.style, 'animation', 'pwl-pop ' + (POP_MS / 1000) + 's ease-out both');
     var face = document.createElement('div');
     face.style.cssText = 'line-height:1.1';
     face.style.fontSize = EMOJI_EM + 'em';
@@ -281,36 +373,33 @@
     var label = document.createElement('span');
     label.style.cssText = 'display:inline-block;max-width:100%;box-sizing:border-box;padding:0.08em 0.55em;border-radius:1em;font-size:0.68em;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;background:rgba(0,0,0,0.55)';
     label.textContent = name;
-    pop.appendChild(face);
-    pop.appendChild(label);
-    sway.appendChild(pop);
-    drift.appendChild(sway);
-    node.appendChild(drift);
-    this.rising.appendChild(node);
-    var self = this, entry = {node: node, timer: null};
+    node.appendChild(face);
+    node.appendChild(label);
+    var self = this, entry = {node: node, timer: null, animation: null, keyframes: null};
     this.reactions.push(entry);
-    entry.timer = setTimeout(function () { self.drop(entry); }, riseMs);
     this.ensure();
-    void node.offsetHeight;
-    var rise = (riseMs / 1000) + 's cubic-bezier(0,0,0.58,1)';
-    var fade = 'opacity ' + (FADE_MS / 1000) + 's ease-in ' + ((riseMs - FADE_MS) / 1000) + 's';
-    prefixed(node.style, 'transition', fade + ',-webkit-transform ' + rise + ',transform ' + rise);
-    prefixed(drift.style, 'transition', '-webkit-transform ' + (riseMs / 1000) + 's linear,transform ' + (riseMs / 1000) + 's linear');
-    prefixed(drift.style, 'transform', 'translateX(' + to + 'em)');
-    prefixed(node.style, 'transform', 'translateY(' + (this.risePx ? '-' + Math.round(this.risePx) + 'px' : '-' + RISE_EM + 'em') + ')');
-    node.style.opacity = '0';
+    var em = this.emPx || 14, list = reactionFrames(riseMs / 1000, spread, em, this.risePx ? Math.round(this.risePx) : RISE_EM * em);
+    this.rising.appendChild(node);
+    if (node.animate) {
+      entry.animation = node.animate(list, {duration: riseMs, easing: 'linear', fill: 'forwards'});
+    } else {
+      entry.keyframes = cssAnimate(node, list, riseMs / 1000);
+    }
+    entry.timer = setTimeout(function () { self.drop(entry); }, riseMs);
   };
   Layer.prototype.drop = function (entry) {
     if (!entry) return;
     if (entry.timer) clearTimeout(entry.timer);
+    if (entry.animation && entry.animation.cancel) entry.animation.cancel();
+    cssForget(entry.keyframes);
     detach(entry.node);
     for (var i = 0; i < this.reactions.length; i++) if (this.reactions[i] === entry) { this.reactions.splice(i, 1); break; }
   };
   Layer.prototype.clear = function () {
     var i;
     for (i = 0; i < this.lines.length; i++) { if (this.lines[i].timer) clearTimeout(this.lines[i].timer); detach(this.lines[i].row); }
-    for (i = 0; i < this.reactions.length; i++) { if (this.reactions[i].timer) clearTimeout(this.reactions[i].timer); detach(this.reactions[i].node); }
-    this.lines = []; this.reactions = [];
+    while (this.reactions.length) this.drop(this.reactions[0]);
+    this.lines = [];
     if (this.card) { if (this.card.timer) clearTimeout(this.card.timer); this.card.timer = null; this.card.shown = false; this.card.node.style.display = 'none'; }
     this.statusText = ''; this.statusPill.textContent = ''; this.status.style.display = 'none';
     this.tick();
@@ -418,9 +507,9 @@
     }, CARD_LEAVE_MS);
   };
   Layer.prototype.ensure = function () {
-    var self = this;
-    if (!this.timer) this.timer = setInterval(function () { self.tick(); }, CHECK_MS);
-    this.tick();
+    var self = this, running = !!this.timer;
+    if (!running) this.timer = setInterval(function () { self.tick(); }, CHECK_MS);
+    if (!running || !this.shown) this.tick();
   };
   Layer.prototype.tick = function () {
     if (!this.lines.length && !this.reactions.length && !this.statusText && !(this.card && this.card.shown)) {
@@ -443,7 +532,8 @@
     this.signature = signature;
     this.box.style.left = left + 'px'; this.box.style.top = top + 'px';
     this.box.style.width = width + 'px'; this.box.style.height = height + 'px';
-    this.box.style.fontSize = Math.max(14, height * LINE_SIZE) + 'px';
+    this.emPx = Math.max(14, height * LINE_SIZE);
+    this.box.style.fontSize = this.emPx + 'px';
     this.column.style.bottom = bottom + 'px';
     this.rising.style.bottom = Math.round(height * 0.03) + 'px';
     this.rising.style.height = Math.round(height * 0.85) + 'px';
@@ -453,5 +543,6 @@
     if (this.shown) { this.box.style.display = 'none'; this.shown = false; }
     this.signature = '';
   };
-  root.PortageWatchLines = {Layer: Layer, split: split, emojiFile: function (cps) { return hex(cps); }, emojiCandidates: candidates};
+  root.PortageWatchLines = {Layer: Layer, split: split, emojiFile: function (cps) { return hex(cps); }, emojiCandidates: candidates,
+    motion: reactionMotion, frames: reactionFrames};
 }(typeof window !== 'undefined' ? window : this));
