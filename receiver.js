@@ -1523,8 +1523,22 @@ if (!PREVIEW) {
          (typeof stats.bufferAhead === 'number' ? stats.bufferAhead.toFixed(1) + 's' : '?') +
          ' download=' + rate + ' bitrate=' +
          (typeof stats.bitrate === 'number' ? (stats.bitrate / 1e6).toFixed(1) + 'Mbps' : '?') +
-         ' dropped=' + (stats.droppedFrames != null ? stats.droppedFrames : '?') + bufferSummary());
+         ' dropped=' + (stats.droppedFrames != null ? stats.droppedFrames : '?') + bufferSummary() + elementSummary());
   }, 15000);
+  const elementSummary = function () {
+    const element = mediaElement();
+    if (!element) return '';
+    let text = ' element at=' + element.currentTime.toFixed(3) + ' ready=' + element.readyState + ' net=' + element.networkState +
+      ' paused=' + element.paused + ' rate=' + element.playbackRate + ' seeking=' + element.seeking +
+      ' buffered=[' + rangesText(element.buffered) + ']';
+    try {
+      const quality = element.getVideoPlaybackQuality && element.getVideoPlaybackQuality();
+      if (quality) text += ' frames=' + quality.totalVideoFrames + '/' + quality.droppedVideoFrames + '/' + (quality.corruptedVideoFrames || 0);
+    } catch (e) {}
+    if (typeof element.webkitDecodedFrameCount === 'number') text += ' decoded=' + element.webkitDecodedFrameCount;
+    if (element.error) text += ' error=' + element.error.code + ':' + (element.error.message || '').slice(0, 80);
+    return text;
+  };
   const bufferSummary = function () {
     const parts = [];
     try {
