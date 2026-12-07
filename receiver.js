@@ -788,7 +788,13 @@ let lastLoad = null;
 let reissuing = false;
 
 function teardownEngine() {
-  if (engine) { try { engine.destroy(); } catch (e) {} engine = null; }
+  if (!engine) return;
+  try { engine.destroy(); } catch (e) {}
+  engine = null;
+  const element = mediaElement();
+  if (!element) return;
+  try { element.pause(); element.removeAttribute('src'); element.load(); } catch (e) {}
+  slog('engine teardown: element released');
 }
 
 // Re-issue the current media at the live position. Used for an audio switch
