@@ -788,13 +788,25 @@ let lastLoad = null;
 let reissuing = false;
 
 function teardownEngine() {
-  if (!engine) return;
+  if (!engine) return null;
   try { engine.destroy(); } catch (e) {}
   engine = null;
   const element = mediaElement();
-  if (!element) return;
+  if (!element) return null;
+  const started = performance.now();
+  const released = new Promise((resolve) => {
+    const done = () => {
+      clearTimeout(timer);
+      element.removeEventListener('emptied', done);
+      slog('engine teardown: element emptied after ' + Math.round(performance.now() - started) + ' ms');
+      resolve();
+    };
+    const timer = setTimeout(done, 1000);
+    element.addEventListener('emptied', done);
+  });
   try { element.pause(); element.removeAttribute('src'); element.load(); } catch (e) {}
   slog('engine teardown: element released');
+  return released;
 }
 
 // Re-issue the current media at the live position. Used for an audio switch
@@ -1224,7 +1236,7 @@ if (!PREVIEW) {
   // media through the MSE engine — CAF just sees a blob URL and drives
   // play/pause/time as usual. Everything else (packages, Dolby direct files)
   // keeps default playback.
-  playerManager.setMessageInterceptor(messages.MessageType.LOAD, (request) => {
+  const interceptLoad = (request) => {
     teardownEngine();
     bufferFullReported = false;
     pressureSince = null;
@@ -1475,6 +1487,10 @@ if (!PREVIEW) {
       slog('mkv engine load: audio#' + (custom.audioTypeIndex || 0));
     }
     return request;
+  };
+  playerManager.setMessageInterceptor(messages.MessageType.LOAD, (request) => {
+    const released = teardownEngine();
+    return released ? released.then(() => interceptLoad(request)) : interceptLoad(request);
   });
 
   // STOP: the engine used to survive this and idle on the platform's Dolby

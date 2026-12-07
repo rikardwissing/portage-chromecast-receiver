@@ -34,7 +34,7 @@ test('native buffer pressure cannot trigger startup fallback, reload or format r
   // Older DOMs without composedPath still identify a direct media target.
   handlers.portagebufferpressure({target: active}); assert.equal(cleared, 4);
   // Exercise the real LOAD reset, including when reloading the same title.
-  const load = receiver.indexOf('  playerManager.setMessageInterceptor(messages.MessageType.LOAD, (request) => {');
+  const load = receiver.indexOf('  const interceptLoad = (request) => {');
   const body = receiver.indexOf('    teardownEngine();', load);
   vm.runInContext(receiver.slice(body, receiver.indexOf('    const media =', body)), context);
   handlers.portagebufferfull({target: active});
