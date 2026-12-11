@@ -10,7 +10,7 @@ function PortageFireplaceCanvas(canvas, art) {
     return elapsed + (timer === null ? 0 : Math.max(0, Date.now() - began) / 1000);
   }
   function paint() {
-    pixels.set(renderer.draw(Math.floor(position() * art.fps)));
+    pixels.set(renderer.draw(Math.floor(position() * (renderer.fps || art.fps))));
     ctx.putImageData(frame, 0, 0);
     frames++;
   }
@@ -31,7 +31,7 @@ function PortageFireplaceCanvas(canvas, art) {
   function play() {
     if (!renderer || timer !== null) return;
     began = Date.now();
-    timer = setInterval(paint, 1000 / art.fps);
+    timer = setInterval(paint, 1000 / (renderer.fps || art.fps));
   }
   function stop() {
     pause();
@@ -40,9 +40,10 @@ function PortageFireplaceCanvas(canvas, art) {
   }
   function start(next, startTime, paused) {
     stop();
-    canvas.width = art.width;
-    canvas.height = art.height;
-    frame = ctx.createImageData(art.width, art.height);
+    canvas.width = next.width || art.width;
+    canvas.height = next.height || art.height;
+    if (canvas.style) canvas.style.imageRendering = canvas.width > 256 ? 'auto' : 'pixelated';
+    frame = ctx.createImageData(canvas.width, canvas.height);
     pixels = new Uint32Array(frame.data.buffer);
     renderer = next;
     frames = 0;
