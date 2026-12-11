@@ -336,6 +336,12 @@ function slog(msg) {
   catch (e) { /* no sender connected */ }
 }
 
+function pictureHost(url) {
+  if (String(url).indexOf('data:') === 0) return 'inline';
+  const match = /^[a-z]+:\/\/([^/?#]+)/i.exec(String(url));
+  return match ? match[1] : 'unknown';
+}
+
 // Shaka caches isTypeSupported per type string, and a Dolby load answers "unsupported" for its lone video type.
 const DOLBY_FREE_VIDEO = { 'avc1.42E01E': 'avc1.640028', 'hvc1.1.6.L120.90': 'hvc1.1.6.L123.90' };
 function dolbyFreeCodecs(codecs) {
@@ -387,6 +393,18 @@ const Screens = {
       errorHeadline: document.querySelector('#error .headline'),
       errorDetail: document.querySelector('#error .detail'),
     };
+    const poster = this.els.poster;
+    poster.addEventListener('error', () => {
+      if (!poster.getAttribute('src')) return;
+      slog('poster failed: ' + pictureHost(poster.src));
+      poster.classList.add('empty');
+    });
+    const upNextImg = document.getElementById('un-img');
+    upNextImg.addEventListener('error', () => {
+      if (!upNextImg.getAttribute('src')) return;
+      slog('up next picture failed: ' + pictureHost(upNextImg.src));
+      upNextImg.parentNode.className = 'un-art noart';
+    });
   },
   show(name) {
     clearTimeout(this.errorTimer);
@@ -564,6 +582,10 @@ const Queue = {
     this.advancing = item.key;
     this.asking = item.autoplay === false ? (item.card || {}) : null;
     const request = new cast.framework.messages.LoadRequestData();
+    const art = item.card && item.card.art;
+    if (typeof art === 'string' && art.indexOf('data:') === 0 && item.media) {
+      item.media.metadata = Object.assign({}, item.media.metadata, { images: [{ url: art }] });
+    }
     request.media = item.media;
     request.autoplay = item.autoplay !== false;
     request.currentTime = item.startAt || 0;
