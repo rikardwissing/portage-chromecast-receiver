@@ -1,0 +1,77 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const {test} = require('node:test');
+const fs = require('node:fs');
+const http = require('node:http');
+const path = require('node:path');
+const {chromium} = require('playwright-core');
+const root = path.resolve(__dirname, '..');
+const sdk = 'https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js';
+
+test('CAF renders sender-defined scenes, loops locally and falls back to video', {timeout: 95000}, async () => {
+  const caf = process.env.CAF_SCRIPT ? fs.readFileSync(process.env.CAF_SCRIPT) : Buffer.from(
+    await (await fetch(sdk, {signal: AbortSignal.timeout(15000)})).arrayBuffer());
+  const runs = [];
+  for (let n = 256 * 144; n > 0; n -= 255) runs.push(Math.min(n, 255), 0);
+  const scene = {id: 'sender-only', title: 'Sender test scene', version: 1, seed: 54,
+    backdrop: {colors: [0xff112244], runs: Buffer.from(runs).toString('base64')},
+    flame: {x: 124, base: 110, glow: [7, 2, 0], sway: 3, spacing: 5, colors: Array(8).fill(0xff35aaff)},
+    lights: {kind: 'none'}, hearth: {kind: 'none'}};
+  const fromSender = process.env.FIREPLACE_CATALOG ? JSON.parse(fs.readFileSync(process.env.FIREPLACE_CATALOG)) : [];
+  let senderRequests = 0, sceneRequests = 0;
+  const server = http.createServer((req, res) => {
+    const name = new URL(req.url, 'http://localhost').pathname;
+    if (name === '/scene.json') {
+      sceneRequests++; res.writeHead(200, {'Content-Type': 'application/json'}); res.end(JSON.stringify(scene)); return;
+    }
+    if (name === '/sender.m3u8') { senderRequests++; res.writeHead(404); res.end(); return; }
+    const file = path.join(root, name === '/' ? 'index.html' : name);
+    if (name !== '/caf.js' && !fs.existsSync(file)) { res.writeHead(404); res.end(); return; }
+    res.setHeader('Content-Type', name === '/' ? 'text/html' : 'application/javascript');
+    const data = name === '/caf.js' ? caf : fs.readFileSync(file);
+    res.end(name === '/' ? data.toString().replace(sdk, '/caf.js') : data);
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  let browser;
+  try {
+    browser = await chromium.launch({channel: 'chrome', args: ['--autoplay-policy=no-user-gesture-required']});
+    const page = await browser.newPage();
+    await page.goto('http://127.0.0.1:' + server.address().port);
+    await page.evaluate(() => {
+      const context = cast.framework.CastReceiverContext.getInstance();
+      context.sendCustomMessage = () => {};
+      window.manager = context.getPlayerManager();
+      window.video = document.querySelector('cast-media-player').shadowRoot.querySelector('video');
+      window.startScene = (scene, requestId) => {
+        const url = location.origin + '/sender.m3u8';
+        manager.load({type: 'LOAD', requestId, autoplay: true, media: {contentId: url, contentUrl: url,
+          contentType: 'application/vnd.apple.mpegurl', streamType: 'LIVE', customData: {fireplaceScene: scene}}});
+      };
+    });
+    let last = '';
+    for (const [index, definition] of [...fromSender, scene, {resource: 'scene.json'}].entries()) {
+      await page.evaluate(([scene, index]) => startScene(scene, index + 1), [definition, index]);
+      await page.waitForFunction(old => video.currentSrc.startsWith('blob:') && video.currentSrc !== old
+        && video.videoWidth === 256 && !video.paused && video.currentTime > 0.3 && video.loop, last, {timeout: 15000});
+      last = await page.evaluate(() => video.currentSrc);
+      assert.equal(await page.evaluate(() => Math.round(video.duration)), 16);
+      if (index === 0) {
+        await page.evaluate(() => { window.framesAtStart = video.getVideoPlaybackQuality().totalVideoFrames; });
+        await page.waitForFunction(() => video.getVideoPlaybackQuality().totalVideoFrames - framesAtStart > 256 && !video.paused,
+          null, {timeout: 25000});
+      }
+      assert.equal(senderRequests, 0);
+    }
+    assert.equal(sceneRequests, 1);
+    const fallback = page.waitForResponse(response => response.url().endsWith('/sender.m3u8'), {timeout: 15000});
+    await page.evaluate(() => startScene({version: 999}, 100));
+    await fallback;
+    assert.ok(senderRequests > 0);
+    assert.equal(await page.evaluate(() => video.loop), false);
+  } finally {
+    if (browser) await browser.close();
+    server.closeAllConnections();
+    await new Promise(resolve => server.close(resolve));
+  }
+});

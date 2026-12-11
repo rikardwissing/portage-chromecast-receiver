@@ -1488,9 +1488,61 @@ if (!PREVIEW) {
     }
     return request;
   };
+  let fireplaceGeneration = 0;
+  let fireplace = null;
+  function releaseFireplace() {
+    fireplaceGeneration++;
+    if (!fireplace) return;
+    const element = mediaElement();
+    if (element) {
+      element.loop = false;
+      element.style.imageRendering = '';
+    }
+    URL.revokeObjectURL(fireplace.url);
+    fireplace = null;
+  }
+  async function prepareFireplace(request, definition, generation) {
+    const media = request.media;
+    Screens.loading((media.metadata || {}).title || '', null);
+    let movie;
+    let scene = definition;
+    try {
+      if (definition.resource === 'scene.json') {
+        const response = await fetch(new URL('scene.json', media.contentUrl || media.contentId));
+        if (!response.ok) throw new Error('scene request failed');
+        const text = await response.text();
+        if (text.length > 128 * 1024) throw new Error('scene too large');
+        scene = JSON.parse(text);
+      }
+      if (generation !== fireplaceGeneration) return null;
+      movie = await FireplaceMovie.create(window.PortageFireplace, scene, () => generation === fireplaceGeneration);
+    } catch (error) { slog('fireplace: ' + error.message); }
+    if (generation !== fireplaceGeneration) return null;
+    if (!movie) return interceptLoad(request);
+    const url = URL.createObjectURL(movie);
+    fireplace = {url, fallback: Object.assign({}, request, {media: Object.assign({}, media,
+      {customData: Object.assign({}, media.customData, {fireplaceScene: null})})})};
+    // Keep contentId for the sender's session matching. Only the TV sees the blob URL.
+    request.media = Object.assign({}, media, {contentUrl: url, contentType: 'video/webm', streamType: 'BUFFERED',
+      customData: Object.assign({}, media.customData, {fireplaceScene: null})});
+    delete request.media.hlsSegmentFormat;
+    delete request.media.hlsVideoSegmentFormat;
+    const loaded = interceptLoad(request);
+    loadPlayer = 'Fireplace renderer';
+    const element = mediaElement();
+    if (element) { element.loop = true; element.style.imageRendering = 'pixelated'; }
+    slog('fireplace: rendered ' + scene.id + ' on the receiver');
+    return loaded;
+  }
+  window.addEventListener('pagehide', releaseFireplace);
   playerManager.setMessageInterceptor(messages.MessageType.LOAD, (request) => {
+    releaseFireplace();
+    const generation = fireplaceGeneration;
+    const scene = request.media && request.media.customData && request.media.customData.fireplaceScene;
+    const load = () => generation !== fireplaceGeneration ? null
+      : scene && typeof FireplaceMovie !== 'undefined' ? prepareFireplace(request, scene, generation) : interceptLoad(request);
     const released = teardownEngine();
-    return released ? released.then(() => interceptLoad(request)) : interceptLoad(request);
+    return released ? released.then(load) : load();
   });
 
   // STOP: the engine used to survive this and idle on the platform's Dolby
@@ -1499,6 +1551,7 @@ if (!PREVIEW) {
   // demux-error-on-immediate-recast pattern). Release at the moment playback
   // actually ends.
   playerManager.setMessageInterceptor(messages.MessageType.STOP, (request) => {
+    releaseFireplace();
     playbackHealth.reset();
     bufferedStart.reset();
     clearAudioCheck();
@@ -1582,6 +1635,7 @@ if (!PREVIEW) {
     if (loadAudioCodec && !audioCheck) audioCheck = setTimeout(checkAudioPlays, 4000);
   });
   playerManager.addEventListener(events.EventType.PLAYER_LOAD_COMPLETE, () => {
+    if (fireplace && mediaElement()) mediaElement().loop = true;
     clearLoadWatch();
     Screens.show('playback');
     Queue.loaded();
@@ -1612,6 +1666,13 @@ if (!PREVIEW) {
     const code = (e && e.detailedErrorCode) || 0;
     slog('player error: detailedErrorCode=' + code +
          (e && e.error ? ' ' + JSON.stringify(e.error) : ''));
+    if (fireplace) {
+      const fallback = fireplace.fallback;
+      releaseFireplace();
+      slog('fireplace: local playback failed; loading the sender stream');
+      playerManager.load(fallback);
+      return;
+    }
     if (errorHandled) return;
     errorHandled = true;
     if (unsupportedContent(e) && tooTallForDevice() && !audioLikelyUnplayable()) {
