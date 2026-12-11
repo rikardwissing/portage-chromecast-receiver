@@ -85,6 +85,7 @@ var PortageFireplaceScore = (function () {
   }
   return {valid:valid, wave:wave};
 }());
+
 /*
 Copyright (c) 2014, Eugene Ware
 All rights reserved.
@@ -1421,6 +1422,7 @@ var JpegImage = (function jpegImage() {
    See the License for the specific language governing permissions and
    limitations under the License.
 */
+
 // Generated from Sources/CFirelight/firelight.c by scripts/build-firelight-core.py.
 var PortageFirelightCore = (function () {
 
@@ -1446,7 +1448,7 @@ var PortageFirelightCore = (function () {
     return uint8Array;
   }
 function initActiveSegments(imports) {
-  base64DecodeToExistingUint8Array(bufferView, 65536, "BwAAAAcAAAACAAAA/////wgAAAAFAAAA/////wYAAAAGAAAABAAAAAQAAAD/////j8L1PhSuRz8AAIA/uB5FP4/C9T4=");
+  base64DecodeToExistingUint8Array(bufferView, 65536, "BwAAAAcAAAACAAAA/////wgAAAAFAAAA/////wYAAAAGAAAABAAAAAQAAAD/////");
 }
 function asmFunc(imports) {
  var buffer = new ArrayBuffer(3276800);
@@ -1475,7 +1477,7 @@ function asmFunc(imports) {
  var cosf = env.cosf;
  var __stack_pointer = 65536;
  function fl_instance() {
-  return 65608 | 0;
+  return 65584 | 0;
  }
 
  function fl_plate($0) {
@@ -1498,8 +1500,8 @@ function asmFunc(imports) {
   $1 = $1 | 0;
   $2 = +$2;
   $3 = $3 | 0;
-  var $4 = Math_fround(0), $5 = 0, $6 = Math_fround(0), $7 = Math_fround(0), $8 = 0, wasm2js_i32$0 = 0, wasm2js_f32$0 = Math_fround(0);
-  $8 = 0;
+  var $4 = Math_fround(0), $5 = Math_fround(0), $6 = Math_fround(0), $7 = 0, $8 = 0, $9 = Math_fround(0), wasm2js_i32$0 = 0, wasm2js_f32$0 = Math_fround(0);
+  $7 = 0;
   block : {
    if (!($2 <= 1.5)) {
     break block
@@ -1512,127 +1514,121 @@ function asmFunc(imports) {
    }
    HEAP32[($0 + 2761404 | 0) >> 2] = $3;
    HEAP32[($0 + 2761400 | 0) >> 2] = $1;
-   $1 = 0;
-   label : while (1) {
-    $5 = $0 + $1 | 0;
-    HEAPF32[($5 + 2655008 | 0) >> 2] = HEAPF32[($5 + 2654720 | 0) >> 2];
-    $1 = $1 + 4 | 0;
-    if (($1 | 0) != (16 | 0)) {
-     continue label
-    }
-    break label;
-   };
+   HEAP32[($0 + 2761416 | 0) >> 2] = 1;
+   $4 = HEAPF32[($0 + 2654720 | 0) >> 2];
+   HEAPF32[($0 + 2655008 | 0) >> 2] = $4;
+   $5 = HEAPF32[($0 + 2654724 | 0) >> 2];
+   HEAPF32[($0 + 2655012 | 0) >> 2] = $5;
+   $6 = HEAPF32[($0 + 2654728 | 0) >> 2];
+   HEAPF32[($0 + 2655016 | 0) >> 2] = $6;
+   $9 = HEAPF32[($0 + 2654732 | 0) >> 2];
+   HEAPF32[($0 + 2655020 | 0) >> 2] = $9;
    if ($3) {
-    $8 = 0;
-    $4 = HEAPF32[($0 + 2654720 | 0) >> 2];
     if (!($4 >= Math_fround(0.0))) {
      break block
     }
     if (!($4 <= Math_fround(768.0))) {
      break block
     }
-    $4 = HEAPF32[($0 + 2654724 | 0) >> 2];
-    if (!($4 >= Math_fround(0.0))) {
+    if (!($5 >= Math_fround(0.0))) {
      break block
     }
-    if (!($4 <= Math_fround(432.0))) {
+    if (!($5 <= Math_fround(432.0))) {
      break block
     }
-    $4 = HEAPF32[($0 + 2654728 | 0) >> 2];
-    if (!($4 >= Math_fround(8.0))) {
+    if (!($6 >= Math_fround(8.0))) {
      break block
     }
-    if (!($4 <= Math_fround(240.0))) {
+    if (!($6 <= Math_fround(240.0))) {
      break block
     }
-    $4 = HEAPF32[($0 + 2654732 | 0) >> 2];
-    if (!($4 >= Math_fround(16.0))) {
+    if (!($9 >= Math_fround(16.0))) {
      break block
     }
-    if (!($4 <= Math_fround(250.0))) {
+    if (!($9 <= Math_fround(250.0))) {
      break block
     }
    }
    $1 = 0;
-   label1 : while (1) {
-    $5 = $0 + $1 | 0;
-    $3 = $5;
-    $5 = HEAP32[$5 >> 2];
-    $4 = Math_fround($2 * +((($5 >>> 8 | 0) & 255 | 0) >>> 0));
+   label : while (1) {
+    $3 = $0 + $1 | 0;
+    $7 = $3;
+    $3 = HEAP32[$3 >> 2];
+    $4 = Math_fround($2 * +((($3 >>> 8 | 0) & 255 | 0) >>> 0));
     $8 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 8 | 0;
-    $4 = Math_fround($2 * +(($5 & 255 | 0) >>> 0));
+    $4 = Math_fround($2 * +(($3 & 255 | 0) >>> 0));
     $8 = $8 | ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 | 0;
-    $4 = Math_fround($2 * +((($5 >>> 16 | 0) & 255 | 0) >>> 0));
-    HEAP32[$3 >> 2] = $8 | (~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
+    $4 = Math_fround($2 * +((($3 >>> 16 | 0) & 255 | 0) >>> 0));
+    HEAP32[$7 >> 2] = $8 | (~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
     $1 = $1 + 4 | 0;
     if (($1 | 0) != (1327104 | 0)) {
+     continue label
+    }
+    break label;
+   };
+   $1 = $0 + 2671408 | 0;
+   $3 = 0;
+   label1 : while (1) {
+    (wasm2js_i32$0 = $1, wasm2js_f32$0 = Math_fround(expf(Math_fround(Math_fround(Math_fround($3 | 0) * Math_fround(.00390625)))))), HEAPF32[wasm2js_i32$0 >> 2] = wasm2js_f32$0;
+    $1 = $1 + 4 | 0;
+    $3 = $3 - 1 | 0;
+    if (($3 | 0) != (-4097 | 0)) {
      continue label1
     }
     break label1;
    };
-   $1 = $0 + 2671408 | 0;
-   $5 = 0;
+   $3 = $0 + 2655024 | 0;
+   $1 = 0;
    label2 : while (1) {
-    (wasm2js_i32$0 = $1, wasm2js_f32$0 = Math_fround(expf(Math_fround(Math_fround(Math_fround($5 | 0) * Math_fround(.00390625)))))), HEAPF32[wasm2js_i32$0 >> 2] = wasm2js_f32$0;
+    (wasm2js_i32$0 = $1 + $3 | 0, wasm2js_f32$0 = Math_fround(Math_fround(logf(Math_fround(Math_fround(Math_fround(Math_fround($1 >>> 0) * Math_fround(.0009765625)) + Math_fround(1.0))))) * Math_fround(9.5))), HEAPF32[wasm2js_i32$0 >> 2] = wasm2js_f32$0;
     $1 = $1 + 4 | 0;
-    $5 = $5 - 1 | 0;
-    if (($5 | 0) != (-4097 | 0)) {
+    if (($1 | 0) != (16384 | 0)) {
      continue label2
     }
     break label2;
    };
-   $5 = $0 + 2655024 | 0;
-   $1 = 0;
+   $1 = $0 + 2654208 | 0;
+   $3 = 0;
    label3 : while (1) {
-    (wasm2js_i32$0 = $1 + $5 | 0, wasm2js_f32$0 = Math_fround(Math_fround(logf(Math_fround(Math_fround(Math_fround(Math_fround($1 >>> 0) * Math_fround(.0009765625)) + Math_fround(1.0))))) * Math_fround(9.5))), HEAPF32[wasm2js_i32$0 >> 2] = wasm2js_f32$0;
+    $5 = Math_fround(Math_fround($3 >>> 0) / Math_fround(127.0));
+    $4 = Math_fround(Math_fround($5 + Math_fround(-.019999999552965164)) / Math_fround(.5800000429153442));
+    $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
+    $4 = $4 > Math_fround(1.0) ? Math_fround(1.0) : $4;
+    $4 = Math_fround(Math_fround($4 * $4) * Math_fround(Math_fround(3.0) - Math_fround($4 + $4)));
+    $6 = Math_fround(Math_fround($4 * Math_fround(-25.0)) + Math_fround(87.0));
+    $6 = $6 < Math_fround(0.0) ? Math_fround(0.0) : $6;
+    $7 = ~~($6 > Math_fround(255.0) ? Math_fround(255.0) : $6) >>> 0 << 16 | 0;
+    $6 = Math_fround(Math_fround($4 * Math_fround(86.0)) + Math_fround(46.0));
+    $6 = $6 < Math_fround(0.0) ? Math_fround(0.0) : $6;
+    $4 = Math_fround(Math_fround($4 * Math_fround(61.0)) + Math_fround(194.0));
+    $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
+    $0 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0;
+    $7 = $7 | (~~($6 > Math_fround(255.0) ? Math_fround(255.0) : $6) >>> 0 << 8 | 0) | 0 | $0 | 0;
+    $8 = ($7 >>> 8 | 0) & 255 | 0;
+    $4 = Math_fround(Math_fround($5 + Math_fround(-.550000011920929)) / Math_fround(.44999998807907104));
+    $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
+    $4 = $4 > Math_fround(1.0) ? Math_fround(1.0) : $4;
+    $4 = Math_fround(Math_fround($4 * $4) * Math_fround(Math_fround(3.0) - Math_fround($4 + $4)));
+    $5 = Math_fround(Math_fround(Math_fround(238 - $8 | 0 | 0) * $4) + Math_fround($8 >>> 0));
+    $5 = $5 < Math_fround(0.0) ? Math_fround(0.0) : $5;
+    $8 = ~~($5 > Math_fround(255.0) ? Math_fround(255.0) : $5) >>> 0 << 8 | 0;
+    $0 = $0 & 255 | 0;
+    $5 = Math_fround(Math_fround(Math_fround(($0 ^ 255 | 0) >>> 0) * $4) + Math_fround($0 >>> 0));
+    $5 = $5 < Math_fround(0.0) ? Math_fround(0.0) : $5;
+    $0 = ($7 >>> 16 | 0) & 255 | 0;
+    $4 = Math_fround(Math_fround(Math_fround(167 - $0 | 0 | 0) * $4) + Math_fround($0 >>> 0));
+    $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
+    HEAP32[$1 >> 2] = $8 | ~~($5 > Math_fround(255.0) ? Math_fround(255.0) : $5) >>> 0 | 0 | (~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
     $1 = $1 + 4 | 0;
-    if (($1 | 0) != (16384 | 0)) {
+    $7 = 1;
+    $3 = $3 + 1 | 0;
+    if (($3 | 0) != (128 | 0)) {
      continue label3
     }
     break label3;
    };
-   $1 = $0 + 2654208 | 0;
-   $5 = 0;
-   label4 : while (1) {
-    $6 = Math_fround(Math_fround($5 >>> 0) / Math_fround(127.0));
-    $4 = Math_fround(Math_fround($6 + Math_fround(-.019999999552965164)) / Math_fround(.5800000429153442));
-    $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-    $4 = $4 > Math_fround(1.0) ? Math_fround(1.0) : $4;
-    $4 = Math_fround(Math_fround($4 * $4) * Math_fround(Math_fround(3.0) - Math_fround($4 + $4)));
-    $7 = Math_fround(Math_fround($4 * Math_fround(-25.0)) + Math_fround(87.0));
-    $7 = $7 < Math_fround(0.0) ? Math_fround(0.0) : $7;
-    $3 = ~~($7 > Math_fround(255.0) ? Math_fround(255.0) : $7) >>> 0 << 16 | 0;
-    $7 = Math_fround(Math_fround($4 * Math_fround(86.0)) + Math_fround(46.0));
-    $7 = $7 < Math_fround(0.0) ? Math_fround(0.0) : $7;
-    $4 = Math_fround(Math_fround($4 * Math_fround(61.0)) + Math_fround(194.0));
-    $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-    $0 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0;
-    $8 = $3 | (~~($7 > Math_fround(255.0) ? Math_fround(255.0) : $7) >>> 0 << 8 | 0) | 0 | $0 | 0;
-    $3 = ($8 >>> 8 | 0) & 255 | 0;
-    $4 = Math_fround(Math_fround($6 + Math_fround(-.550000011920929)) / Math_fround(.44999998807907104));
-    $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-    $4 = $4 > Math_fround(1.0) ? Math_fround(1.0) : $4;
-    $4 = Math_fround(Math_fround($4 * $4) * Math_fround(Math_fround(3.0) - Math_fround($4 + $4)));
-    $6 = Math_fround(Math_fround(Math_fround(238 - $3 | 0 | 0) * $4) + Math_fround($3 >>> 0));
-    $6 = $6 < Math_fround(0.0) ? Math_fround(0.0) : $6;
-    $3 = ~~($6 > Math_fround(255.0) ? Math_fround(255.0) : $6) >>> 0 << 8 | 0;
-    $0 = $0 & 255 | 0;
-    $6 = Math_fround(Math_fround(Math_fround(($0 ^ 255 | 0) >>> 0) * $4) + Math_fround($0 >>> 0));
-    $6 = $6 < Math_fround(0.0) ? Math_fround(0.0) : $6;
-    $0 = ($8 >>> 16 | 0) & 255 | 0;
-    $4 = Math_fround(Math_fround(Math_fround(167 - $0 | 0 | 0) * $4) + Math_fround($0 >>> 0));
-    $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-    HEAP32[$1 >> 2] = $3 | ~~($6 > Math_fround(255.0) ? Math_fround(255.0) : $6) >>> 0 | 0 | (~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
-    $1 = $1 + 4 | 0;
-    $8 = 1;
-    $5 = $5 + 1 | 0;
-    if (($5 | 0) != (128 | 0)) {
-     continue label4
-    }
-    break label4;
-   };
   }
-  return $8 | 0;
+  return $7 | 0;
  }
 
  function fl_add($0, $1, $2, $3) {
@@ -1640,7 +1636,8 @@ function asmFunc(imports) {
   $1 = $1 | 0;
   $2 = $2 | 0;
   $3 = $3 | 0;
-  var $4 = Math_fround(0), $5 = 0, $6 = 0, $7 = Math_fround(0), $8 = Math_fround(0), $9 = 0, $10 = 0, $11 = Math_fround(0), $12 = 0, $13 = Math_fround(0), $14 = 0, $15 = 0, $16 = Math_fround(0), $17 = 0, $18 = 0, $19 = 0, $20 = 0;
+  var $4 = Math_fround(0), $5 = 0, $6 = 0, $7 = 0, $8 = Math_fround(0), $9 = 0, $10 = Math_fround(0), $11 = 0, $12 = 0, $13 = Math_fround(0), $14 = Math_fround(0), $15 = 0, $16 = 0, $17 = Math_fround(0), $18 = 0, $19 = 0, $20 = 0, $21 = 0;
+  $11 = 0;
   block : {
    if (($2 - 73 | 0) >>> 0 < -72 >>> 0) {
     break block
@@ -1648,386 +1645,484 @@ function asmFunc(imports) {
    if ($1 >>> 0 > 11 >>> 0) {
     break block
    }
-   $9 = HEAP32[($0 + 2761412 | 0) >> 2];
-   if (($9 | 0) > (15 | 0)) {
+   $6 = HEAP32[($0 + 2761412 | 0) >> 2];
+   if (($6 | 0) > (15 | 0)) {
     break block
    }
    if (((1 << $1 | 0) & 1975 | 0 | 0) != (0 | 0) & (HEAP32[(($1 << 2 | 0) + 65536 | 0) >> 2] | 0) != ($2 | 0) | 0) {
     break block
    }
-   $12 = $0 + 2654720 | 0;
-   $5 = $12;
-   $6 = $2;
+   $16 = $0 + 2654720 | 0;
+   $5 = $16;
+   $7 = $2;
    label : while (1) {
     if (!(Math_fround(Math_abs(HEAPF32[$5 >> 2])) <= Math_fround(1024.0))) {
      break block
     }
     $5 = $5 + 4 | 0;
-    $6 = $6 - 1 | 0;
-    if ($6) {
+    $7 = $7 - 1 | 0;
+    if ($7) {
      continue label
     }
     break label;
    };
-   $9 = Math_imul($9, 1852);
-   $10 = ($9 + $0 | 0) + 2761416 | 0;
-   HEAP32[$10 >> 2] = $1;
-   $5 = $12;
-   $6 = $2;
-   label1 : while (1) {
-    HEAPF32[(($5 + $9 | 0) + 108260 | 0) >> 2] = HEAPF32[$5 >> 2];
-    $5 = $5 + 4 | 0;
-    $6 = $6 - 1 | 0;
-    if ($6) {
-     continue label1
+   $6 = Math_imul($6, 1852);
+   $9 = ($6 + $0 | 0) + 2761420 | 0;
+   HEAP32[$9 >> 2] = $1;
+   $11 = $2 & 3 | 0;
+   $12 = 0;
+   block3 : {
+    if (($2 - 1 | 0) >>> 0 >= 3 >>> 0) {
+     $15 = $2 & 124 | 0;
+     $12 = 0;
+     $5 = $0;
+     label1 : while (1) {
+      $7 = $5 + $6 | 0;
+      HEAPF32[($7 + 2762984 | 0) >> 2] = HEAPF32[($5 + 2654720 | 0) >> 2];
+      HEAPF32[($7 + 2762988 | 0) >> 2] = HEAPF32[($5 + 2654724 | 0) >> 2];
+      HEAPF32[($7 + 2762992 | 0) >> 2] = HEAPF32[($5 + 2654728 | 0) >> 2];
+      HEAPF32[($7 + 2762996 | 0) >> 2] = HEAPF32[($5 + 2654732 | 0) >> 2];
+      $5 = $5 + 16 | 0;
+      $12 = $12 + 4 | 0;
+      if (($12 | 0) != ($15 | 0)) {
+       continue label1
+      }
+      break label1;
+     };
+     if (!$11) {
+      break block3
+     }
     }
-    break label1;
-   };
-   block10 : {
-    block9 : {
-     block11 : {
-      block7 : {
-       block6 : {
-        block5 : {
-         block4 : {
-          switch ($1 - 2 | 0 | 0) {
-          case 0:
-           $14 = 0;
-           if (HEAP32[($0 + 2761404 | 0) >> 2]) {
-            break block9
-           }
-           break block10;
-          case 9:
-           if (($2 | 0) < (15 | 0)) {
+    $5 = ($0 + ($12 << 2 | 0) | 0) + 2654720 | 0;
+    label2 : while (1) {
+     HEAPF32[(($5 + $6 | 0) + 108264 | 0) >> 2] = HEAPF32[$5 >> 2];
+     $5 = $5 + 4 | 0;
+     $11 = $11 - 1 | 0;
+     if ($11) {
+      continue label2
+     }
+     break label2;
+    };
+   }
+   block11 : {
+    block15 : {
+     block9 : {
+      block8 : {
+       block7 : {
+        block6 : {
+         switch ($1 - 2 | 0 | 0) {
+         case 0:
+          if (HEAP32[($0 + 2761404 | 0) >> 2]) {
+           break block11
+          }
+          return 0 | 0;
+         case 9:
+          $11 = 0;
+          if (($2 | 0) < (15 | 0)) {
+           break block
+          }
+          $5 = $2 - 9 | 0;
+          $3 = $5;
+          $5 = ($5 >>> 0) / (6 >>> 0) | 0;
+          if ($3 - Math_imul($5, 6) | 0) {
+           break block
+          }
+          $4 = HEAPF32[$16 >> 2];
+          if ($4 < Math_fround(0.0)) {
+           break block
+          }
+          if ($4 > Math_fround(255.0)) {
+           break block
+          }
+          $4 = HEAPF32[($0 + 2654724 | 0) >> 2];
+          if ($4 < Math_fround(0.0)) {
+           break block
+          }
+          if ($4 > Math_fround(255.0)) {
+           break block
+          }
+          $4 = HEAPF32[($0 + 2654728 | 0) >> 2];
+          if ($4 < Math_fround(0.0)) {
+           break block
+          }
+          if ($4 > Math_fround(255.0)) {
+           break block
+          }
+          $4 = HEAPF32[($0 + 2654732 | 0) >> 2];
+          if ($4 < Math_fround(0.0)) {
+           break block
+          }
+          if ($4 > Math_fround(255.0)) {
+           break block
+          }
+          $4 = HEAPF32[($0 + 2654736 | 0) >> 2];
+          if ($4 < Math_fround(0.0)) {
+           break block
+          }
+          if ($4 > Math_fround(255.0)) {
+           break block
+          }
+          $4 = HEAPF32[($0 + 2654740 | 0) >> 2];
+          if ($4 < Math_fround(0.0)) {
+           break block
+          }
+          if ($4 > Math_fround(255.0)) {
+           break block
+          }
+          $4 = HEAPF32[($0 + 2654744 | 0) >> 2];
+          if ($4 < Math_fround(0.0)) {
+           break block
+          }
+          if ($4 > Math_fround(255.0)) {
+           break block
+          }
+          $4 = HEAPF32[($0 + 2654748 | 0) >> 2];
+          if ($4 < Math_fround(0.0)) {
+           break block
+          }
+          if ($4 > Math_fround(255.0)) {
+           break block
+          }
+          $4 = HEAPF32[($0 + 2654752 | 0) >> 2];
+          if ($4 < Math_fround(0.0)) {
+           break block
+          }
+          if ($4 > Math_fround(255.0)) {
+           break block
+          }
+          $7 = 432;
+          HEAP32[($9 + 12 | 0) >> 2] = 432;
+          $6 = 768;
+          HEAP32[($9 + 4 | 0) >> 2] = 768;
+          HEAP32[($9 + 24 | 0) >> 2] = $5;
+          $5 = $0 + 2654776 | 0;
+          $12 = 9;
+          label3 : while (1) {
+           $4 = HEAPF32[($5 - 12 | 0) >> 2];
+           if ($4 <= Math_fround(0.0)) {
             break block
            }
-           $5 = $2 - 9 | 0;
-           $3 = ($5 >>> 0) / (6 >>> 0) | 0;
-           if ($5 - Math_imul($3, 6) | 0) {
+           if ($4 > Math_fround(432.0)) {
             break block
            }
-           $14 = 0;
-           $5 = 0;
-           label2 : while (1) {
-            $4 = HEAPF32[($5 + $12 | 0) >> 2];
-            if ($4 < Math_fround(0.0)) {
-             break block10
-            }
-            if ($4 > Math_fround(255.0)) {
-             break block10
-            }
-            $5 = $5 + 4 | 0;
-            if (($5 | 0) != (36 | 0)) {
-             continue label2
-            }
-            break label2;
-           };
-           $6 = 432;
-           HEAP32[($10 + 12 | 0) >> 2] = 432;
-           $9 = 768;
-           HEAP32[($10 + 4 | 0) >> 2] = 768;
-           HEAP32[($10 + 24 | 0) >> 2] = $3;
-           $5 = $0 + 2654776 | 0;
-           $3 = 9;
-           label3 : while (1) {
-            $4 = HEAPF32[($5 - 12 | 0) >> 2];
-            if ($4 <= Math_fround(0.0)) {
-             break block10
-            }
-            if ($4 > Math_fround(432.0)) {
-             break block10
-            }
-            $7 = HEAPF32[($5 - 8 | 0) >> 2];
-            if ($7 <= Math_fround(0.0)) {
-             break block10
-            }
-            if ($7 > Math_fround(768.0)) {
-             break block10
-            }
-            $13 = HEAPF32[$5 >> 2];
-            if ($13 < Math_fround(0.0)) {
-             break block10
-            }
-            if ($13 > Math_fround(1.0)) {
-             break block10
-            }
-            $11 = HEAPF32[($5 - 4 | 0) >> 2];
-            $13 = HEAPF32[($5 - 20 | 0) >> 2];
-            $8 = Math_fround($6 | 0);
-            $16 = Math_fround($4 * Math_fround(-1.7999999523162842));
-            $4 = HEAPF32[($5 - 16 | 0) >> 2];
-            $16 = Math_fround($16 + $4);
-            $8 = $8 < $16 ? $8 : $16;
-            $8 = $8 < Math_fround(0.0) ? Math_fround(0.0) : $8;
-            $6 = ~~($8 > Math_fround(432.0) ? Math_fround(432.0) : $8);
-            HEAP32[($10 + 12 | 0) >> 2] = $6;
-            $8 = Math_fround(HEAP32[($10 + 16 | 0) >> 2] | 0);
-            $4 = Math_fround($4 + Math_fround(1.0));
-            $4 = $4 < $8 ? $8 : $4;
-            $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-            HEAP32[($10 + 16 | 0) >> 2] = ~~($4 > Math_fround(432.0) ? Math_fround(432.0) : $4);
-            $4 = Math_fround($9 | 0);
-            $7 = Math_fround(Math_fround(Math_fround($7 * Math_fround(1.2000000476837158)) + Math_fround(Math_abs($11))) + Math_fround(45.0));
-            $11 = Math_fround($13 - $7);
-            $4 = $4 < $11 ? $4 : $11;
-            $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-            $9 = ~~($4 > Math_fround(768.0) ? Math_fround(768.0) : $4);
-            HEAP32[($10 + 4 | 0) >> 2] = $9;
-            $4 = Math_fround(HEAP32[($10 + 8 | 0) >> 2] | 0);
-            $7 = Math_fround(Math_fround($13 + $7) + Math_fround(1.0));
-            $4 = $4 > $7 ? $4 : $7;
-            $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-            HEAP32[($10 + 8 | 0) >> 2] = ~~($4 > Math_fround(768.0) ? Math_fround(768.0) : $4);
-            $5 = $5 + 24 | 0;
-            $3 = $3 + 6 | 0;
-            if (($2 | 0) > ($3 | 0)) {
-             continue label3
-            }
-            break label3;
-           };
-           HEAP32[($0 + 2761408 | 0) >> 2] = 1;
-           break block7;
-          case 1:
-           if (($2 - 7 | 0) >>> 0 < -2 >>> 0) {
+           $8 = HEAPF32[($5 - 8 | 0) >> 2];
+           if ($8 <= Math_fround(0.0)) {
             break block
            }
-           $4 = HEAPF32[($0 + 2654736 | 0) >> 2];
-           if ($4 < Math_fround(1.0)) {
+           if ($8 > Math_fround(768.0)) {
             break block
            }
-           if ($4 > Math_fround(50.0)) {
+           $14 = HEAPF32[$5 >> 2];
+           if ($14 < Math_fround(0.0)) {
             break block
            }
-           if (($2 | 0) != (6 | 0)) {
-            break block9
-           }
-           $4 = HEAPF32[($0 + 2654740 | 0) >> 2];
-           if ($4 < Math_fround(.5)) {
+           if ($14 > Math_fround(1.0)) {
             break block
            }
-           $14 = 0;
-           if (!($4 > Math_fround(3.0))) {
-            break block9
+           $13 = HEAPF32[($5 - 4 | 0) >> 2];
+           $14 = HEAPF32[($5 - 20 | 0) >> 2];
+           $10 = Math_fround($7 | 0);
+           $17 = Math_fround($4 * Math_fround(-1.7999999523162842));
+           $4 = HEAPF32[($5 - 16 | 0) >> 2];
+           $17 = Math_fround($17 + $4);
+           $10 = $10 < $17 ? $10 : $17;
+           $10 = $10 < Math_fround(0.0) ? Math_fround(0.0) : $10;
+           $7 = ~~($10 > Math_fround(432.0) ? Math_fround(432.0) : $10);
+           HEAP32[($9 + 12 | 0) >> 2] = $7;
+           $10 = Math_fround(HEAP32[($9 + 16 | 0) >> 2] | 0);
+           $4 = Math_fround($4 + Math_fround(1.0));
+           $4 = $4 < $10 ? $10 : $4;
+           $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
+           HEAP32[($9 + 16 | 0) >> 2] = ~~($4 > Math_fround(432.0) ? Math_fround(432.0) : $4);
+           $4 = Math_fround($6 | 0);
+           $8 = Math_fround(Math_fround(Math_fround($8 * Math_fround(1.2000000476837158)) + Math_fround(Math_abs($13))) + Math_fround(45.0));
+           $13 = Math_fround($14 - $8);
+           $4 = $4 < $13 ? $4 : $13;
+           $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
+           $6 = ~~($4 > Math_fround(768.0) ? Math_fround(768.0) : $4);
+           HEAP32[($9 + 4 | 0) >> 2] = $6;
+           $4 = Math_fround(HEAP32[($9 + 8 | 0) >> 2] | 0);
+           $8 = Math_fround(Math_fround($14 + $8) + Math_fround(1.0));
+           $4 = $4 > $8 ? $4 : $8;
+           $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
+           HEAP32[($9 + 8 | 0) >> 2] = ~~($4 > Math_fround(768.0) ? Math_fround(768.0) : $4);
+           $5 = $5 + 24 | 0;
+           $12 = $12 + 6 | 0;
+           if (($2 | 0) > ($12 | 0)) {
+            continue label3
            }
-           break block10;
-          case 2:
-           break block4;
-          case 3:
-           break block5;
-          case 4:
-           break block6;
-          default:
-           break block7;
+           break label3;
           };
-         }
-         $4 = HEAPF32[($0 + 2654736 | 0) >> 2];
-         if (!($4 >= Math_fround(.05000000074505806))) {
-          break block
-         }
-         if (!($4 <= Math_fround(4.0))) {
-          break block
-         }
-         $4 = HEAPF32[($0 + 2654740 | 0) >> 2];
-         if (!($4 >= Math_fround(.05000000074505806))) {
-          break block
-         }
-         if (!($4 <= Math_fround(4.0))) {
-          break block
-         }
-         $4 = HEAPF32[($0 + 2654744 | 0) >> 2];
-         if (!($4 >= Math_fround(2.0))) {
-          break block
-         }
-         if (!($4 <= Math_fround(240.0))) {
-          break block
-         }
-         $7 = HEAPF32[($0 + 2654748 | 0) >> 2];
-         if (!($7 >= Math_fround(2.0))) {
-          break block
-         }
-         if (!($7 <= Math_fround(240.0))) {
-          break block
-         }
-         if ($3 & 1 | 0) {
-          break block
-         }
-         if (($3 - 2 | 0) >>> 0 > 15998 >>> 0) {
-          break block
-         }
-         $17 = Math_imul(~~$7, ~~$4);
-         $5 = HEAP32[($0 + 2761396 | 0) >> 2];
-         if (($17 | 0) > (57600 - $5 | 0 | 0)) {
-          break block
-         }
-         HEAP32[($10 + 20 | 0) >> 2] = $5;
-         $19 = $0 + 2687796 | 0;
-         $20 = $0 + 2745396 | 0;
-         $14 = 0;
-         $18 = 0;
-         $15 = 0;
-         label5 : while (1) {
-          $9 = $18 + $20 | 0;
-          $6 = HEAPU8[$9 >> 0];
-          if (!$6) {
-           break block10
+          HEAP32[($0 + 2761408 | 0) >> 2] = 1;
+          break block9;
+         case 1:
+          $11 = 0;
+          if (($2 - 7 | 0) >>> 0 < -2 >>> 0) {
+           break block
           }
-          if (($6 | 0) > ($17 - $15 | 0 | 0)) {
-           break block10
+          $4 = HEAPF32[($0 + 2654736 | 0) >> 2];
+          if ($4 < Math_fround(1.0)) {
+           break block
           }
-          $5 = $15 + $19 | 0;
-          $15 = $6 + $15 | 0;
-          $9 = HEAPU8[($9 + 1 | 0) >> 0];
+          if ($4 > Math_fround(50.0)) {
+           break block
+          }
+          if (($2 | 0) != (6 | 0)) {
+           break block11
+          }
+          $4 = HEAPF32[($0 + 2654740 | 0) >> 2];
+          if ($4 < Math_fround(.5)) {
+           break block
+          }
+          if (!($4 > Math_fround(3.0))) {
+           break block11
+          }
+          break block;
+         case 2:
+          break block6;
+         case 3:
+          break block7;
+         case 4:
+          break block8;
+         default:
+          break block9;
+         };
+        }
+        $11 = 0;
+        $4 = HEAPF32[($0 + 2654736 | 0) >> 2];
+        if (!($4 >= Math_fround(.05000000074505806))) {
+         break block
+        }
+        if (!($4 <= Math_fround(4.0))) {
+         break block
+        }
+        $4 = HEAPF32[($0 + 2654740 | 0) >> 2];
+        if (!($4 >= Math_fround(.05000000074505806))) {
+         break block
+        }
+        if (!($4 <= Math_fround(4.0))) {
+         break block
+        }
+        $4 = HEAPF32[($0 + 2654744 | 0) >> 2];
+        if (!($4 >= Math_fround(2.0))) {
+         break block
+        }
+        if (!($4 <= Math_fround(240.0))) {
+         break block
+        }
+        $8 = HEAPF32[($0 + 2654748 | 0) >> 2];
+        if (!($8 >= Math_fround(2.0))) {
+         break block
+        }
+        if (!($8 <= Math_fround(240.0))) {
+         break block
+        }
+        if ($3 & 1 | 0) {
+         break block
+        }
+        if (($3 - 2 | 0) >>> 0 > 15998 >>> 0) {
+         break block
+        }
+        $18 = Math_imul(~~$8, ~~$4);
+        $5 = HEAP32[($0 + 2761396 | 0) >> 2];
+        if (($18 | 0) > (57600 - $5 | 0 | 0)) {
+         break block
+        }
+        HEAP32[($9 + 20 | 0) >> 2] = $5;
+        $20 = $0 + 2687799 | 0;
+        $12 = $0 + 2687796 | 0;
+        $21 = $0 + 2745396 | 0;
+        $11 = 0;
+        $19 = 0;
+        $16 = 0;
+        label6 : while (1) {
+         $5 = $19 + $21 | 0;
+         $15 = HEAPU8[$5 >> 0];
+         if (!$15) {
+          break block
+         }
+         if (($15 | 0) > ($18 - $16 | 0 | 0)) {
+          break block
+         }
+         $7 = HEAPU8[($5 + 1 | 0) >> 0];
+         $6 = $16;
+         $5 = $15 & 3 | 0;
+         if ($5) {
           label4 : while (1) {
-           HEAP8[(HEAP32[($10 + 20 | 0) >> 2] + $5 | 0) >> 0] = $9;
-           $5 = $5 + 1 | 0;
-           $6 = $6 - 1 | 0;
-           if ($6) {
+           HEAP8[((HEAP32[($9 + 20 | 0) >> 2] + $6 | 0) + $12 | 0) >> 0] = $7;
+           $6 = $6 + 1 | 0;
+           $5 = $5 - 1 | 0;
+           if ($5) {
             continue label4
            }
            break label4;
+          }
+         }
+         if ((($15 - 1 | 0) & 255 | 0) >>> 0 >= 3 >>> 0) {
+          $5 = $6 + $20 | 0;
+          $6 = ($15 + $16 | 0) - $6 | 0;
+          label5 : while (1) {
+           HEAP8[((HEAP32[($9 + 20 | 0) >> 2] + $5 | 0) - 3 | 0) >> 0] = $7;
+           HEAP8[((HEAP32[($9 + 20 | 0) >> 2] + $5 | 0) - 2 | 0) >> 0] = $7;
+           HEAP8[((HEAP32[($9 + 20 | 0) >> 2] + $5 | 0) - 1 | 0) >> 0] = $7;
+           HEAP8[(HEAP32[($9 + 20 | 0) >> 2] + $5 | 0) >> 0] = $7;
+           $5 = $5 + 4 | 0;
+           $6 = $6 - 4 | 0;
+           if ($6) {
+            continue label5
+           }
+           break label5;
           };
-          $18 = $18 + 2 | 0;
-          if (($3 | 0) > ($18 | 0)) {
-           continue label5
-          }
-          break label5;
-         };
-         if (($15 | 0) != ($17 | 0)) {
-          break block10
          }
-         HEAP32[($0 + 2761396 | 0) >> 2] = $17 + HEAP32[($0 + 2761396 | 0) >> 2] | 0;
-         switch ($1 - 5 | 0 | 0) {
-         case 0:
-          break block5;
-         case 1:
-          break block6;
-         default:
-          break block7;
-         };
-        }
-        $5 = 0;
-        $4 = HEAPF32[($0 + 2654736 | 0) >> 2];
-        if (!($4 >= Math_fround(1.0))) {
-         break block
-        }
-        $14 = 0;
-        if ($4 < Math_fround(432.0)) {
-         break block11
-        }
-        break block10;
-       }
-       if (($2 | 0) < (6 | 0)) {
-        break block
-       }
-       if ($2 >>> 0 > 66 >>> 0) {
-        break block
-       }
-       if ($2 & 1 | 0) {
-        break block
-       }
-       $5 = 2;
-       label6 : while (1) {
-        $4 = HEAPF32[($12 + 12 | 0) >> 2];
-        if ($4 < Math_fround(0.0)) {
-         break block
-        }
-        if ($4 >= Math_fround(432.0)) {
-         break block
-        }
-        if ($5 >>> 0 >= 3 >>> 0) {
-         if (HEAPF32[($12 + 8 | 0) >> 2] <= HEAPF32[$12 >> 2]) {
-          break block
+         $16 = $15 + $16 | 0;
+         $19 = $19 + 2 | 0;
+         if (($3 | 0) > ($19 | 0)) {
+          continue label6
          }
-        }
-        $12 = $12 + 8 | 0;
-        $5 = $5 + 2 | 0;
-        if (($2 | 0) > ($5 | 0)) {
-         continue label6
-        }
-        break label6;
-       };
-       $14 = $10 + 28 | 0;
-       $12 = 0;
-       $3 = 4;
-       label8 : while (1) {
-        $5 = $3 - 2 | 0;
-        $6 = ($3 << 2 | 0) + $0 | 0;
-        $7 = Math_fround($12 >>> 0);
-        label7 : while (1) {
-         block13 : {
-          $3 = $5 + 2 | 0;
-          $9 = $6 + 8 | 0;
-          $4 = HEAPF32[($6 + 2654720 | 0) >> 2];
-          if (($2 | 0) <= ($5 + 4 | 0 | 0)) {
-           break block13
-          }
-          $5 = $3;
-          $6 = $9;
-          if ($4 < $7) {
-           continue label7
-          }
-         }
-         break label7;
+         break label6;
         };
-        $13 = HEAPF32[($9 + 2654708 | 0) >> 2];
-        $11 = HEAPF32[($9 + 2654704 | 0) >> 2];
-        $4 = Math_fround(Math_fround($7 - $11) / Math_fround($4 - $11));
-        $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-        HEAP16[(($12 << 1 | 0) + $14 | 0) >> 1] = ~~Math_fround(Math_fround(Math_fround(HEAPF32[($9 + 2654716 | 0) >> 2] - $13) * ($4 > Math_fround(1.0) ? Math_fround(1.0) : $4)) + $13) >>> 0;
-        $12 = $12 + 1 | 0;
-        if (($12 | 0) != (768 | 0)) {
-         continue label8
+        if (($16 | 0) != ($18 | 0)) {
+         break block
+        }
+        HEAP32[($0 + 2761396 | 0) >> 2] = $18 + HEAP32[($0 + 2761396 | 0) >> 2] | 0;
+        switch ($1 - 5 | 0 | 0) {
+        case 0:
+         break block7;
+        case 1:
+         break block8;
+        default:
+         break block9;
+        };
+       }
+       $5 = 0;
+       $4 = HEAPF32[($0 + 2654736 | 0) >> 2];
+       if (!($4 >= Math_fround(1.0))) {
+        return 0 | 0
+       }
+       $11 = 0;
+       if ($4 < Math_fround(432.0)) {
+        break block15
+       }
+       break block;
+      }
+      $11 = 0;
+      if (($2 | 0) < (6 | 0)) {
+       break block
+      }
+      if ($2 >>> 0 > 66 >>> 0) {
+       break block
+      }
+      if ($2 & 1 | 0) {
+       break block
+      }
+      $4 = HEAPF32[($0 + 2654732 | 0) >> 2];
+      if ($4 < Math_fround(0.0)) {
+       break block
+      }
+      if ($4 >= Math_fround(432.0)) {
+       break block
+      }
+      $5 = $0 + 2654728 | 0;
+      $7 = 4;
+      label7 : while (1) {
+       $4 = HEAPF32[($5 + 12 | 0) >> 2];
+       if ($4 < Math_fround(0.0)) {
+        break block
+       }
+       if ($4 >= Math_fround(432.0)) {
+        break block
+       }
+       $6 = $5 + 8 | 0;
+       if (HEAPF32[$6 >> 2] <= HEAPF32[$5 >> 2]) {
+        break block
+       }
+       $5 = $6;
+       $7 = $7 + 2 | 0;
+       if (($2 | 0) > ($7 | 0)) {
+        continue label7
+       }
+       break label7;
+      };
+      $15 = $9 + 28 | 0;
+      $12 = 0;
+      $6 = 4;
+      label9 : while (1) {
+       $5 = $6 - 2 | 0;
+       $7 = ($6 << 2 | 0) + $0 | 0;
+       $8 = Math_fround($12 >>> 0);
+       label8 : while (1) {
+        block16 : {
+         $6 = $5 + 2 | 0;
+         $11 = $7 + 8 | 0;
+         $4 = HEAPF32[($7 + 2654720 | 0) >> 2];
+         if (($2 | 0) <= ($5 + 4 | 0 | 0)) {
+          break block16
+         }
+         $5 = $6;
+         $7 = $11;
+         if ($4 < $8) {
+          continue label8
+         }
         }
         break label8;
        };
-      }
-      if ($1 >>> 0 > 10 >>> 0) {
-       break block9
-      }
-      if (!((1 << $1 | 0) & 1955 | 0)) {
-       break block9
-      }
-      $5 = ($1 | 0) == (9 | 0);
+       $14 = HEAPF32[($11 + 2654708 | 0) >> 2];
+       $13 = HEAPF32[($11 + 2654704 | 0) >> 2];
+       $4 = Math_fround(Math_fround($8 - $13) / Math_fround($4 - $13));
+       $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
+       HEAP16[(($12 << 1 | 0) + $15 | 0) >> 1] = ~~Math_fround(Math_fround(Math_fround(HEAPF32[($11 + 2654716 | 0) >> 2] - $14) * ($4 > Math_fround(1.0) ? Math_fround(1.0) : $4)) + $14) >>> 0;
+       $12 = $12 + 1 | 0;
+       if (($12 | 0) != (768 | 0)) {
+        continue label9
+       }
+       break label9;
+      };
      }
-     $4 = HEAPF32[($0 + 2654728 | 0) >> 2];
-     if (!($4 > Math_fround(0.0))) {
-      break block
+     if ($1 >>> 0 > 10 >>> 0) {
+      break block11
      }
-     $14 = 0;
-     $7 = HEAPF32[($0 + 2654732 | 0) >> 2];
-     if (!($7 > Math_fround(0.0))) {
-      break block10
+     if (!((1 << $1 | 0) & 1955 | 0)) {
+      break block11
      }
-     $13 = HEAPF32[($0 + 2654720 | 0) >> 2];
-     $11 = $5 ? Math_fround(1.0) : Math_fround(2.0);
-     $4 = Math_fround($4 * $11);
-     $8 = Math_fround($13 - $4);
-     $8 = $8 < Math_fround(0.0) ? Math_fround(0.0) : $8;
-     HEAP32[($10 + 4 | 0) >> 2] = ~~($8 > Math_fround(768.0) ? Math_fround(768.0) : $8);
-     $8 = HEAPF32[($0 + 2654724 | 0) >> 2];
-     $7 = Math_fround($7 * $11);
-     $11 = Math_fround($8 - $7);
-     $11 = $11 < Math_fround(0.0) ? Math_fround(0.0) : $11;
-     HEAP32[($10 + 12 | 0) >> 2] = ~~($11 > Math_fround(432.0) ? Math_fround(432.0) : $11);
-     $4 = Math_fround(Math_fround($4 + $13) + Math_fround(1.0));
-     $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-     HEAP32[($10 + 8 | 0) >> 2] = ~~($4 > Math_fround(768.0) ? Math_fround(768.0) : $4);
-     $4 = Math_fround(Math_fround($7 + $8) + Math_fround(1.0));
-     $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-     HEAP32[($10 + 16 | 0) >> 2] = ~~($4 > Math_fround(432.0) ? Math_fround(432.0) : $4);
+     $5 = ($1 | 0) == (9 | 0);
     }
-    $14 = 1;
-    HEAP32[($0 + 2761412 | 0) >> 2] = HEAP32[($0 + 2761412 | 0) >> 2] + 1 | 0;
+    $11 = 0;
+    $4 = HEAPF32[($0 + 2654728 | 0) >> 2];
+    if (!($4 > Math_fround(0.0))) {
+     break block
+    }
+    $8 = HEAPF32[($0 + 2654732 | 0) >> 2];
+    if (!($8 > Math_fround(0.0))) {
+     break block
+    }
+    $14 = HEAPF32[($0 + 2654720 | 0) >> 2];
+    $13 = $5 ? Math_fround(1.0) : Math_fround(2.0);
+    $4 = Math_fround($4 * $13);
+    $10 = Math_fround($14 - $4);
+    $10 = $10 < Math_fround(0.0) ? Math_fround(0.0) : $10;
+    HEAP32[($9 + 4 | 0) >> 2] = ~~($10 > Math_fround(768.0) ? Math_fround(768.0) : $10);
+    $10 = HEAPF32[($0 + 2654724 | 0) >> 2];
+    $8 = Math_fround($8 * $13);
+    $13 = Math_fround($10 - $8);
+    $13 = $13 < Math_fround(0.0) ? Math_fround(0.0) : $13;
+    HEAP32[($9 + 12 | 0) >> 2] = ~~($13 > Math_fround(432.0) ? Math_fround(432.0) : $13);
+    $4 = Math_fround(Math_fround($4 + $14) + Math_fround(1.0));
+    $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
+    HEAP32[($9 + 8 | 0) >> 2] = ~~($4 > Math_fround(768.0) ? Math_fround(768.0) : $4);
+    $4 = Math_fround(Math_fround($8 + $10) + Math_fround(1.0));
+    $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
+    HEAP32[($9 + 16 | 0) >> 2] = ~~($4 > Math_fround(432.0) ? Math_fround(432.0) : $4);
    }
-   return $14 | 0;
+   $11 = 1;
+   HEAP32[($0 + 2761412 | 0) >> 2] = HEAP32[($0 + 2761412 | 0) >> 2] + 1 | 0;
   }
-  return 0 | 0;
+  return $11 | 0;
  }
 
  function fl_draw($0, $1) {
   $0 = $0 | 0;
   $1 = +$1;
-  var $2 = 0, $3 = 0.0, $4 = Math_fround(0), $5 = Math_fround(0), $6 = Math_fround(0), $7 = Math_fround(0), $8 = 0, $9 = Math_fround(0), $10 = Math_fround(0), $11 = Math_fround(0), $12 = 0, wasm2js_i32$0 = 0, wasm2js_f32$0 = Math_fround(0);
+  var $2 = 0, $3 = 0.0, $4 = 0, $5 = Math_fround(0), $6 = Math_fround(0), $7 = Math_fround(0), $8 = Math_fround(0), $9 = 0, $10 = 0, $11 = Math_fround(0), $12 = Math_fround(0), $13 = Math_fround(0), $14 = 0, wasm2js_i32$0 = 0, wasm2js_f32$0 = Math_fround(0);
   $3 = $1 >= 0.0 ? ($1 <= 1.0e12 ? $1 : 0.0) : 0.0;
   $1 = $3 / 24.0;
   block1 : {
@@ -2040,40 +2135,50 @@ function asmFunc(imports) {
    }
    $2 = $0 + 2671408 | 0;
    $3 = $1 / 18.0;
-   $4 = Math_fround($3 - Math_floor($3));
-   $5 = Math_fround(Math_fround($4 + Math_fround(-.5600000023841858)) / Math_fround(.03799999877810478));
-   $5 = Math_fround(Math_fround($5 * $5) * Math_fround(256.0));
-   $5 = HEAPF32[($2 + (~~($5 > Math_fround(4096.0) ? Math_fround(4096.0) : $5) << 2 | 0) | 0) >> 2];
-   $6 = Math_fround(Math_fround($4 + Math_fround(-.1899999976158142)) / Math_fround(.03200000151991844));
+   $5 = Math_fround($3 - Math_floor($3));
+   $6 = Math_fround(Math_fround($5 + Math_fround(-.5600000023841858)) / Math_fround(.03799999877810478));
    $6 = Math_fround(Math_fround($6 * $6) * Math_fround(256.0));
-   $6 = HEAPF32[((~~($6 > Math_fround(4096.0) ? Math_fround(4096.0) : $6) << 2 | 0) + $2 | 0) >> 2];
-   $7 = Math_fround(Math_fround($4 + Math_fround(-.8500000238418579)) / Math_fround(.028999999165534973));
+   $6 = HEAPF32[($2 + (~~($6 > Math_fround(4096.0) ? Math_fround(4096.0) : $6) << 2 | 0) | 0) >> 2];
+   $7 = Math_fround(Math_fround($5 + Math_fround(-.1899999976158142)) / Math_fround(.03200000151991844));
    $7 = Math_fround(Math_fround($7 * $7) * Math_fround(256.0));
    $7 = HEAPF32[((~~($7 > Math_fround(4096.0) ? Math_fround(4096.0) : $7) << 2 | 0) + $2 | 0) >> 2];
-   $3 = +Math_fround(Math_fround($4 * Math_fround(3.0)) + Math_fround(-.07000000029802322));
-   $9 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($3 - Math_floor($3)) * Math_fround(6.2831854820251465)))));
-   $3 = +Math_fround(Math_fround($4 * Math_fround(8.0)) + Math_fround(.4000000059604645));
-   $10 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($3 - Math_floor($3)) * Math_fround(6.2831854820251465)))));
-   $3 = +Math_fround($4 * Math_fround(23.0));
+   $8 = Math_fround(Math_fround($5 + Math_fround(-.8500000238418579)) / Math_fround(.028999999165534973));
+   $8 = Math_fround(Math_fround($8 * $8) * Math_fround(256.0));
+   $8 = HEAPF32[((~~($8 > Math_fround(4096.0) ? Math_fround(4096.0) : $8) << 2 | 0) + $2 | 0) >> 2];
+   $3 = +Math_fround(Math_fround($5 * Math_fround(3.0)) + Math_fround(-.07000000029802322));
    $11 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($3 - Math_floor($3)) * Math_fround(6.2831854820251465)))));
-   $3 = +Math_fround($4 * Math_fround(41.0));
-   (wasm2js_i32$0 = $0, wasm2js_f32$0 = Math_fround(Math_fround(Math_fround(Math_fround($7 * Math_fround(.5699999928474426)) + Math_fround($6 + Math_fround($5 * Math_fround(.8999999761581421)))) * Math_fround(.38999998569488525)) + Math_fround(Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($3 - Math_floor($3)) * Math_fround(6.2831854820251465))))) * Math_fround(.032999999821186066)) + Math_fround(Math_fround($11 * Math_fround(.06499999761581421)) + Math_fround(Math_fround($10 * Math_fround(.12999999523162842)) + Math_fround(Math_fround($9 * Math_fround(.15000000596046448)) + Math_fround(.5))))))), HEAPF32[(wasm2js_i32$0 + 3176768 | 0) >> 2] = wasm2js_f32$0;
+   $3 = +Math_fround(Math_fround($5 * Math_fround(8.0)) + Math_fround(.4000000059604645));
+   $12 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($3 - Math_floor($3)) * Math_fround(6.2831854820251465)))));
+   $3 = +Math_fround($5 * Math_fround(23.0));
+   $13 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($3 - Math_floor($3)) * Math_fround(6.2831854820251465)))));
+   $3 = +Math_fround($5 * Math_fround(41.0));
+   (wasm2js_i32$0 = $0, wasm2js_f32$0 = Math_fround(Math_fround(Math_fround(Math_fround($8 * Math_fround(.5699999928474426)) + Math_fround($7 + Math_fround($6 * Math_fround(.8999999761581421)))) * Math_fround(.38999998569488525)) + Math_fround(Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($3 - Math_floor($3)) * Math_fround(6.2831854820251465))))) * Math_fround(.032999999821186066)) + Math_fround(Math_fround($13 * Math_fround(.06499999761581421)) + Math_fround(Math_fround($12 * Math_fround(.12999999523162842)) + Math_fround(Math_fround($11 * Math_fround(.15000000596046448)) + Math_fround(.5))))))), HEAPF32[(wasm2js_i32$0 + 3176768 | 0) >> 2] = wasm2js_f32$0;
   }
-  $12 = $0 + 1327104 | 0;
-  $2 = 0;
-  label : while (1) {
-   $8 = $0 + $2 | 0;
-   HEAP32[($8 + 1327104 | 0) >> 2] = HEAP32[$8 >> 2];
-   $2 = $2 + 4 | 0;
-   if (($2 | 0) != (1327104 | 0)) {
-    continue label
+  $10 = $0 + 1327104 | 0;
+  $9 = 0;
+  label1 : while (1) {
+   $14 = Math_imul($9, 768);
+   $2 = 0;
+   label : while (1) {
+    $4 = ($2 + $14 | 0) << 2 | 0;
+    HEAP32[($4 + $10 | 0) >> 2] = HEAP32[($0 + $4 | 0) >> 2];
+    $4 = HEAP32[($0 + 2761416 | 0) >> 2];
+    $2 = $2 + $4 | 0;
+    if (($2 | 0) < (768 | 0)) {
+     continue label
+    }
+    break label;
+   };
+   $9 = $4 + $9 | 0;
+   if (($9 | 0) < (432 | 0)) {
+    continue label1
    }
-   break label;
+   break label1;
   };
   if ((HEAP32[($0 + 2761412 | 0) >> 2] | 0) > (0 | 0)) {
-   $2 = $0 + 2761416 | 0;
-   $8 = 0;
-   label1 : while (1) {
+   $2 = $0 + 2761420 | 0;
+   $4 = 0;
+   label2 : while (1) {
     block13 : {
      block12 : {
       switch (HEAP32[$2 >> 2] | 0) {
@@ -2115,20 +2220,19 @@ function asmFunc(imports) {
      woodcut($0, $2, $1);
     }
     $2 = $2 + 1852 | 0;
-    $8 = $8 + 1 | 0;
-    if (($8 | 0) < (HEAP32[($0 + 2761412 | 0) >> 2] | 0)) {
-     continue label1
+    $4 = $4 + 1 | 0;
+    if (($4 | 0) < (HEAP32[($0 + 2761412 | 0) >> 2] | 0)) {
+     continue label2
     }
-    break label1;
+    break label2;
    };
   }
-  return $12 | 0;
+  return $10 | 0;
  }
 
  function advance($0, $1) {
-  var $2 = 0.0, $3 = 0, $4 = 0;
-  $4 = $0 + 2875200 | 0;
-  $2 = $1 + $1;
+  var $2 = 0, $3 = 0, $4 = 0.0, $5 = 0;
+  $4 = $1 + $1;
   block1 : {
    block2 : {
     block : {
@@ -2136,142 +2240,179 @@ function asmFunc(imports) {
       break block
      }
      $1 = HEAPF64[($0 + 3176784 | 0) >> 3];
-     if ($1 == $2) {
+     if ($1 == $4) {
       break block1
      }
-     if ($1 > $2) {
+     if ($1 > $4) {
       break block
      }
-     if (!($2 - $1 > 48.0)) {
+     if (!($4 - $1 > 48.0)) {
       break block2
      }
     }
-    $3 = 0;
+    $5 = -301592;
     label : while (1) {
-     HEAP8[($3 + $4 | 0) >> 0] = 0;
-     $3 = $3 + 1 | 0;
-     if (($3 | 0) != (301592 | 0)) {
+     $3 = ($0 + $5 | 0) + 3176792 | 0;
+     $2 = 0;
+     HEAP8[$3 >> 0] = $2;
+     HEAP8[($3 + 1 | 0) >> 0] = $2 >>> 8 | 0;
+     HEAP8[($3 + 2 | 0) >> 0] = $2 >>> 16 | 0;
+     HEAP8[($3 + 3 | 0) >> 0] = $2 >>> 24 | 0;
+     $2 = 0;
+     HEAP8[($3 + 4 | 0) >> 0] = $2;
+     HEAP8[($3 + 5 | 0) >> 0] = $2 >>> 8 | 0;
+     HEAP8[($3 + 6 | 0) >> 0] = $2 >>> 16 | 0;
+     HEAP8[($3 + 7 | 0) >> 0] = $2 >>> 24 | 0;
+     $5 = $5 + 8 | 0;
+     if ($5) {
       continue label
      }
      break label;
     };
     HEAP32[($0 + 3176780 | 0) >> 2] = 1;
-    $1 = $2 + -36.0;
+    $1 = $4 + -36.0;
     HEAPF64[($0 + 3176784 | 0) >> 3] = $1;
    }
-   if ($1 < $2) {
+   $5 = $0 + 2875200 | 0;
+   if ($1 < $4) {
     label1 : while (1) {
      $1 = $1 + 1.0;
      HEAPF64[($0 + 3176784 | 0) >> 3] = $1;
      step($0, +(HEAP32[($0 + 2761400 | 0) >> 2] | 0) * .13 + $1 / 48.0);
      $1 = HEAPF64[($0 + 3176784 | 0) >> 3];
-     if ($2 > $1) {
+     if ($4 > $1) {
       continue label1
      }
      break label1;
     }
    }
-   expose($4);
+   expose($5);
   }
  }
 
  function illuminate($0, $1, $2) {
-  var $3 = Math_fround(0), $4 = Math_fround(0), $5 = 0, $6 = Math_fround(0), $7 = 0, $8 = 0, $9 = 0, $10 = 0, $11 = 0, $12 = 0, $13 = 0, $14 = 0, $15 = Math_fround(0), $16 = Math_fround(0), $17 = 0, $18 = 0, $19 = 0, $20 = 0, $21 = 0, $22 = Math_fround(0), $23 = Math_fround(0), $24 = Math_fround(0);
+  var $3 = Math_fround(0), $4 = 0, $5 = Math_fround(0), $6 = 0, $7 = Math_fround(0), $8 = 0, $9 = 0, $10 = 0.0, $11 = 0, $12 = 0, $13 = Math_fround(0), $14 = 0, $15 = Math_fround(0), $16 = 0.0, $17 = Math_fround(0), $18 = 0, $19 = 0, $20 = 0, $21 = 0, $22 = 0, $23 = 0, $24 = 0, $25 = Math_fround(0), $26 = Math_fround(0);
   $15 = HEAPF32[($1 + 1564 | 0) >> 2];
-  $7 = HEAP32[($0 + 2761400 | 0) >> 2] + ~~$15 | 0;
-  $3 = noise($2 * .52, $7);
+  $8 = Math_imul(HEAP32[($0 + 2761400 | 0) >> 2] + ~~$15 | 0, 65537);
+  $16 = $2 * .52;
+  $10 = Math_floor($16);
+  $6 = $8 + (~~($10 + Math_floor($10 * 2.3283064365386963e-10) * -4294967296.0) >>> 0) | 0;
+  $4 = $6 + 1 | 0;
+  $4 = Math_imul(($4 >>> 16 | 0) ^ $4 | 0, 2146121005);
+  $4 = Math_imul(($4 >>> 15 | 0) ^ $4 | 0, -2073254261);
+  $6 = Math_imul($6 ^ ($6 >>> 16 | 0) | 0, 2146121005);
+  $6 = Math_imul(($6 >>> 15 | 0) ^ $6 | 0, -2073254261);
+  $5 = Math_fround(Math_fround((($6 >>> 16 | 0) ^ ($6 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0));
+  $3 = Math_fround($16 - $10);
+  $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+  $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
+  $3 = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround((($4 >>> 16 | 0) ^ ($4 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0)) - $5) * Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)))) + $5);
   block2 : {
    if (HEAP32[($0 + 2761404 | 0) >> 2] | HEAP32[($0 + 2761408 | 0) >> 2] | 0) {
-    $16 = HEAPF32[($0 + 3176768 | 0) >> 2];
+    $17 = HEAPF32[($0 + 3176768 | 0) >> 2];
     break block2;
    }
-   $16 = Math_fround(Math_fround(noise($2 * 2.7, $7 + 7 | 0) * Math_fround(.20999999344348907)) + Math_fround(Math_fround($3 * Math_fround(.8600000143051147)) + Math_fround(.25)));
+   $2 = $2 * 2.7;
+   $10 = Math_floor($2);
+   $6 = $8 + (~~($10 + Math_floor($10 * 2.3283064365386963e-10) * -4294967296.0) >>> 0) | 0;
+   $4 = $6 + 458760 | 0;
+   $4 = Math_imul(($4 >>> 16 | 0) ^ $4 | 0, 2146121005);
+   $4 = Math_imul(($4 >>> 15 | 0) ^ $4 | 0, -2073254261);
+   $6 = $6 + 458759 | 0;
+   $6 = Math_imul(($6 >>> 16 | 0) ^ $6 | 0, 2146121005);
+   $6 = Math_imul(($6 >>> 15 | 0) ^ $6 | 0, -2073254261);
+   $13 = Math_fround(Math_fround((($6 >>> 16 | 0) ^ ($6 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0));
+   $5 = Math_fround($2 - $10);
+   $5 = $5 < Math_fround(0.0) ? Math_fround(0.0) : $5;
+   $5 = $5 > Math_fround(1.0) ? Math_fround(1.0) : $5;
+   $17 = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(Math_fround((($4 >>> 16 | 0) ^ ($4 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0)) - $13) * Math_fround(Math_fround($5 * $5) * Math_fround(Math_fround(3.0) - Math_fround($5 + $5)))) + $13) * Math_fround(.20999999344348907)) + Math_fround(Math_fround($3 * Math_fround(.8600000143051147)) + Math_fround(.25)));
   }
-  $10 = HEAP32[($1 + 12 | 0) >> 2];
-  $8 = HEAP32[($1 + 16 | 0) >> 2];
-  if (($10 | 0) < ($8 | 0)) {
-   $4 = Math_fround(Math_fround($3 * Math_fround(162.0)) + Math_fround(66.0));
-   $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-   $7 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0;
+  $4 = HEAP32[($0 + 2761416 | 0) >> 2];
+  $12 = (($4 + HEAP32[($1 + 12 | 0) >> 2] | 0) - 1 | 0) & (0 - $4 | 0) | 0;
+  $9 = HEAP32[($1 + 16 | 0) >> 2];
+  if (($12 | 0) < ($9 | 0)) {
+   $5 = Math_fround(Math_fround($3 * Math_fround(162.0)) + Math_fround(66.0));
+   $5 = $5 < Math_fround(0.0) ? Math_fround(0.0) : $5;
+   $6 = ~~($5 > Math_fround(255.0) ? Math_fround(255.0) : $5) >>> 0;
    $3 = Math_fround(Math_fround($3 * Math_fround(51.0)) + Math_fround(15.0));
    $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-   $19 = (($7 << 8 | 0 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0) >>> 16 | 0) & 255 | 0;
-   $20 = $7 & 255 | 0;
-   $13 = Math_imul($10, 768);
-   $21 = $0 + 2671408 | 0;
-   $5 = HEAP32[($1 + 8 | 0) >> 2];
+   $20 = (($6 << 8 | 0 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0) >>> 16 | 0) & 255 | 0;
+   $21 = $6 & 255 | 0;
+   $22 = $0 + 1327104 | 0;
+   $23 = $0 + 2671408 | 0;
+   $8 = HEAP32[($1 + 8 | 0) >> 2];
    label1 : while (1) {
-    $7 = HEAP32[($1 + 4 | 0) >> 2];
-    if (($7 | 0) < ($5 | 0)) {
-     $8 = (($7 + $13 | 0) << 2 | 0) + $0 | 0;
-     $3 = Math_fround(Math_fround(Math_fround($10 | 0) - HEAPF32[($1 + 1568 | 0) >> 2]) / HEAPF32[($1 + 1576 | 0) >> 2]);
-     $22 = Math_fround($3 * $3);
-     $23 = HEAPF32[($1 + 1572 | 0) >> 2];
+    $6 = (($4 + HEAP32[($1 + 4 | 0) >> 2] | 0) - 1 | 0) & (0 - $4 | 0) | 0;
+    if (($6 | 0) < ($8 | 0)) {
+     $24 = Math_imul($12, 768);
+     $3 = Math_fround(Math_fround(Math_fround($12 | 0) - HEAPF32[($1 + 1568 | 0) >> 2]) / HEAPF32[($1 + 1576 | 0) >> 2]);
+     $13 = Math_fround($3 * $3);
+     $25 = HEAPF32[($1 + 1572 | 0) >> 2];
      label : while (1) {
-      $3 = Math_fround(Math_fround(Math_fround($7 | 0) - $15) / $23);
-      $3 = Math_fround(Math_fround(Math_fround($3 * $3) + $22) * Math_fround(256.0));
-      $4 = HEAPF32[((~~($3 > Math_fround(4096.0) ? Math_fround(4096.0) : $3) << 2 | 0) + $21 | 0) >> 2];
-      if (!($4 < Math_fround(.010999999940395355))) {
-       $11 = HEAP32[$8 >> 2];
-       $17 = ($11 >>> 8 | 0) & 255 | 0;
-       $12 = $11 & 255 | 0;
-       $3 = Math_fround(Math_fround(Math_fround(Math_fround(($17 + $12 | 0) >>> 0) * Math_fround(.5)) + Math_fround(-10.0)) / Math_fround(115.0));
+      $3 = Math_fround(Math_fround(Math_fround($6 | 0) - $15) / $25);
+      $3 = Math_fround(Math_fround(Math_fround($3 * $3) + $13) * Math_fround(256.0));
+      $5 = HEAPF32[((~~($3 > Math_fround(4096.0) ? Math_fround(4096.0) : $3) << 2 | 0) + $23 | 0) >> 2];
+      if (!($5 < Math_fround(.010999999940395355))) {
+       $4 = ($6 + $24 | 0) << 2 | 0;
+       $8 = HEAP32[($4 + $0 | 0) >> 2];
+       $18 = ($8 >>> 8 | 0) & 255 | 0;
+       $9 = $8 & 255 | 0;
+       $3 = Math_fround(Math_fround(Math_fround(Math_fround(($18 + $9 | 0) >>> 0) * Math_fround(.5)) + Math_fround(-10.0)) / Math_fround(115.0));
        $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
        $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
-       $3 = Math_fround($16 * Math_fround($4 * Math_fround(Math_fround(Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3))) * Math_fround(.7799999713897705)) + Math_fround(.2199999988079071))));
-       $9 = $8 + 1327104 | 0;
-       $5 = HEAP32[$9 >> 2];
-       $6 = Math_fround(Math_fround(HEAPF32[($1 + 1588 | 0) >> 2] * $3) + Math_fround((($5 >>> 16 | 0) & 255 | 0) >>> 0));
-       $6 = $6 < Math_fround(0.0) ? Math_fround(0.0) : $6;
-       $14 = ~~($6 > Math_fround(255.0) ? Math_fround(255.0) : $6) >>> 0 << 16 | 0;
-       $6 = Math_fround(Math_fround(HEAPF32[($1 + 1584 | 0) >> 2] * $3) + Math_fround((($5 >>> 8 | 0) & 255 | 0) >>> 0));
-       $6 = $6 < Math_fround(0.0) ? Math_fround(0.0) : $6;
-       $3 = Math_fround(Math_fround(HEAPF32[($1 + 1580 | 0) >> 2] * $3) + Math_fround(($5 & 255 | 0) >>> 0));
+       $3 = Math_fround($17 * Math_fround($5 * Math_fround(Math_fround(Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3))) * Math_fround(.7799999713897705)) + Math_fround(.2199999988079071))));
+       $11 = $4 + $22 | 0;
+       $4 = HEAP32[$11 >> 2];
+       $7 = Math_fround(Math_fround(HEAPF32[($1 + 1588 | 0) >> 2] * $3) + Math_fround((($4 >>> 16 | 0) & 255 | 0) >>> 0));
+       $7 = $7 < Math_fround(0.0) ? Math_fround(0.0) : $7;
+       $14 = ~~($7 > Math_fround(255.0) ? Math_fround(255.0) : $7) >>> 0 << 16 | 0;
+       $7 = Math_fround(Math_fround(HEAPF32[($1 + 1584 | 0) >> 2] * $3) + Math_fround((($4 >>> 8 | 0) & 255 | 0) >>> 0));
+       $7 = $7 < Math_fround(0.0) ? Math_fround(0.0) : $7;
+       $3 = Math_fround(Math_fround(HEAPF32[($1 + 1580 | 0) >> 2] * $3) + Math_fround(($4 & 255 | 0) >>> 0));
        $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-       $18 = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0;
-       $5 = $14 | (~~($6 > Math_fround(255.0) ? Math_fround(255.0) : $6) >>> 0 << 8 | 0) | 0 | $18 | 0;
-       $14 = $9;
+       $19 = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0;
+       $4 = $14 | (~~($7 > Math_fround(255.0) ? Math_fround(255.0) : $7) >>> 0 << 8 | 0) | 0 | $19 | 0;
+       $14 = $11;
        if ((HEAP32[$1 >> 2] | 0) == (1 | 0)) {
-        $9 = ($5 >>> 8 | 0) & 255 | 0;
-        $6 = Math_fround(($12 + 1 | 0) >>> 0);
-        $3 = Math_fround(Math_fround(Math_fround(Math_fround(1.0) - Math_fround(Math_fround($17 >>> 0) / $6)) + Math_fround(-.3199999928474426)) / Math_fround(.2200000286102295));
+        $11 = ($4 >>> 8 | 0) & 255 | 0;
+        $7 = Math_fround(($9 + 1 | 0) >>> 0);
+        $3 = Math_fround(Math_fround(Math_fround(Math_fround(1.0) - Math_fround(Math_fround($18 >>> 0) / $7)) + Math_fround(-.3199999928474426)) / Math_fround(.2200000286102295));
         $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
         $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
-        $24 = Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)));
-        $3 = Math_fround(Math_fround($12 - 89 | 0 | 0) / Math_fround(119.0));
+        $26 = Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)));
+        $3 = Math_fround(Math_fround($9 - 89 | 0 | 0) / Math_fround(119.0));
         $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
         $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
-        $4 = Math_fround($4 * Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3))));
-        $3 = Math_fround(Math_fround(Math_fround(Math_fround($12 - (($11 >>> 16 | 0) & 255 | 0) | 0 | 0) / $6) + Math_fround(-.550000011920929)) / Math_fround(.26999998092651367));
+        $5 = Math_fround($5 * Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3))));
+        $3 = Math_fround(Math_fround(Math_fround(Math_fround($9 - (($8 >>> 16 | 0) & 255 | 0) | 0 | 0) / $7) + Math_fround(-.550000011920929)) / Math_fround(.26999998092651367));
         $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
         $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
-        $3 = Math_fround(Math_fround($24 * Math_fround($4 * Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3))))) * Math_fround(.9300000071525574));
-        $4 = Math_fround(Math_fround(Math_fround($20 - $9 | 0 | 0) * $3) + Math_fround($9 >>> 0));
-        $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-        $9 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 8 | 0;
-        $11 = $18 & 255 | 0;
-        $4 = Math_fround(Math_fround(Math_fround(($11 ^ 255 | 0) >>> 0) * $3) + Math_fround($11 >>> 0));
-        $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-        $5 = ($5 >>> 16 | 0) & 255 | 0;
-        $3 = Math_fround(Math_fround(Math_fround($19 - $5 | 0 | 0) * $3) + Math_fround($5 >>> 0));
+        $3 = Math_fround(Math_fround($26 * Math_fround($5 * Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3))))) * Math_fround(.9300000071525574));
+        $5 = Math_fround(Math_fround(Math_fround($21 - $11 | 0 | 0) * $3) + Math_fround($11 >>> 0));
+        $5 = $5 < Math_fround(0.0) ? Math_fround(0.0) : $5;
+        $11 = ~~($5 > Math_fround(255.0) ? Math_fround(255.0) : $5) >>> 0 << 8 | 0;
+        $8 = $19 & 255 | 0;
+        $5 = Math_fround(Math_fround(Math_fround(($8 ^ 255 | 0) >>> 0) * $3) + Math_fround($8 >>> 0));
+        $5 = $5 < Math_fround(0.0) ? Math_fround(0.0) : $5;
+        $4 = ($4 >>> 16 | 0) & 255 | 0;
+        $3 = Math_fround(Math_fround(Math_fround($20 - $4 | 0 | 0) * $3) + Math_fround($4 >>> 0));
         $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-        $5 = $9 | ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 | 0 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0;
+        $4 = $11 | ~~($5 > Math_fround(255.0) ? Math_fround(255.0) : $5) >>> 0 | 0 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0;
        }
-       HEAP32[$14 >> 2] = $5 | -16777216 | 0;
-       $5 = HEAP32[($1 + 8 | 0) >> 2];
+       HEAP32[$14 >> 2] = $4 | -16777216 | 0;
+       $8 = HEAP32[($1 + 8 | 0) >> 2];
+       $4 = HEAP32[($0 + 2761416 | 0) >> 2];
       }
-      $8 = $8 + 4 | 0;
-      $7 = $7 + 1 | 0;
-      if (($5 | 0) > ($7 | 0)) {
+      $6 = $4 + $6 | 0;
+      if (($8 | 0) > ($6 | 0)) {
        continue label
       }
       break label;
      };
-     $8 = HEAP32[($1 + 16 | 0) >> 2];
+     $9 = HEAP32[($1 + 16 | 0) >> 2];
     }
-    $13 = $13 + 768 | 0;
-    $10 = $10 + 1 | 0;
-    if (($8 | 0) > ($10 | 0)) {
+    $12 = $4 + $12 | 0;
+    if (($9 | 0) > ($12 | 0)) {
      continue label1
     }
     break label1;
@@ -2280,118 +2421,120 @@ function asmFunc(imports) {
  }
 
  function flame($0, $1) {
-  var $2 = Math_fround(0), $3 = Math_fround(0), $4 = Math_fround(0), $5 = 0, $6 = Math_fround(0), $7 = 0, $8 = 0, $9 = 0, $10 = 0, $11 = 0, $12 = Math_fround(0), $13 = Math_fround(0), $14 = 0, $15 = 0, $16 = 0, $17 = 0, $18 = 0, $19 = Math_fround(0), $20 = Math_fround(0), $21 = Math_fround(0), $22 = Math_fround(0), $23 = Math_fround(0), $24 = Math_fround(0), $25 = Math_fround(0), $26 = Math_fround(0), $27 = Math_fround(0), $28 = 0, $29 = 0, $30 = Math_fround(0), $31 = Math_fround(0), $32 = Math_fround(0), $33 = Math_fround(0), $34 = Math_fround(0), $35 = 0, $36 = Math_fround(0), $37 = Math_fround(0);
+  var $2 = Math_fround(0), $3 = Math_fround(0), $4 = Math_fround(0), $5 = 0, $6 = Math_fround(0), $7 = 0, $8 = 0, $9 = 0, $10 = 0, $11 = Math_fround(0), $12 = 0, $13 = Math_fround(0), $14 = 0, $15 = 0, $16 = 0, $17 = Math_fround(0), $18 = Math_fround(0), $19 = Math_fround(0), $20 = Math_fround(0), $21 = Math_fround(0), $22 = Math_fround(0), $23 = Math_fround(0), $24 = Math_fround(0), $25 = Math_fround(0), $26 = 0, $27 = 0, $28 = 0, $29 = Math_fround(0), $30 = Math_fround(0), $31 = Math_fround(0), $32 = Math_fround(0), $33 = Math_fround(0), $34 = 0, $35 = 0, $36 = Math_fround(0), $37 = 0, $38 = Math_fround(0);
   $13 = HEAPF32[($0 + 2655012 | 0) >> 2];
-  $22 = $13 > Math_fround(432.0) ? Math_fround(432.0) : $13;
-  $23 = HEAPF32[($0 + 2655020 | 0) >> 2];
-  $3 = Math_fround($13 - $23);
-  $11 = ~~($3 < Math_fround(0.0) ? Math_fround(0.0) : $3);
-  $12 = Math_fround($11 | 0);
-  if ($22 > $12) {
-   $28 = $0 + 2671408 | 0;
-   $29 = $0 + 3112256 | 0;
-   $18 = ($0 + Math_imul($11, 3072) | 0) + 1327104 | 0;
+  $20 = $13 > Math_fround(432.0) ? Math_fround(432.0) : $13;
+  $7 = HEAP32[($0 + 2761416 | 0) >> 2];
+  $21 = HEAPF32[($0 + 2655020 | 0) >> 2];
+  $3 = Math_fround($13 - $21);
+  $10 = (($7 + ~~($3 < Math_fround(0.0) ? Math_fround(0.0) : $3) | 0) - 1 | 0) & (0 - $7 | 0) | 0;
+  $11 = Math_fround($10 | 0);
+  if ($20 > $11) {
+   $26 = $0 + 2671408 | 0;
+   $27 = $0 + 1327104 | 0;
+   $28 = $0 + 3112256 | 0;
    label1 : while (1) {
-    $4 = Math_fround(Math_fround(Math_fround($13 - $12) / $23) * Math_fround(83.0));
+    $4 = Math_fround(Math_fround(Math_fround($13 - $11) / $21) * Math_fround(83.0));
     block1 : {
      if ($4 >= Math_fround(83.0)) {
       break block1
      }
-     $19 = HEAPF32[($0 + 2655016 | 0) >> 2];
-     $20 = HEAPF32[($0 + 2655008 | 0) >> 2];
-     $3 = Math_fround(Math_fround($19 * Math_fround(.5)) + $20);
-     $24 = $3 > Math_fround(768.0) ? Math_fround(768.0) : $3;
-     $3 = Math_fround(Math_fround($19 * Math_fround(-.5)) + $20);
-     $10 = ~~($3 < Math_fround(0.0) ? Math_fround(0.0) : $3);
-     $3 = Math_fround($10 | 0);
-     if (!($24 > $3)) {
+     $17 = HEAPF32[($0 + 2655016 | 0) >> 2];
+     $18 = HEAPF32[($0 + 2655008 | 0) >> 2];
+     $3 = Math_fround(Math_fround($17 * Math_fround(.5)) + $18);
+     $22 = $3 > Math_fround(768.0) ? Math_fround(768.0) : $3;
+     $3 = Math_fround(Math_fround($17 * Math_fround(-.5)) + $18);
+     $12 = ((~~($3 < Math_fround(0.0) ? Math_fround(0.0) : $3) + $7 | 0) - 1 | 0) & (0 - $7 | 0) | 0;
+     $3 = Math_fround($12 | 0);
+     if (!($22 > $3)) {
       break block1
      }
      $6 = Math_fround(Math_fround($4 + Math_fround(-7.0)) / Math_fround(46.0));
      $6 = $6 < Math_fround(0.0) ? Math_fround(0.0) : $6;
      $6 = $6 > Math_fround(1.0) ? Math_fround(1.0) : $6;
      $6 = Math_fround(Math_fround($6 * $6) * Math_fround(Math_fround(3.0) - Math_fround($6 + $6)));
-     $30 = Math_fround($6 * Math_fround(.5799999833106995));
-     $31 = Math_fround(Math_fround($6 * Math_fround(-1.4199999570846558)) + Math_fround(3.25));
-     $32 = Math_fround(Math_fround($6 * Math_fround(-.9100000262260437)) + Math_fround(1.0));
-     $33 = Math_fround(Math_fround($6 * Math_fround(-.8299999833106995)) + Math_fround(1.0));
+     $29 = Math_fround($6 * Math_fround(.5799999833106995));
+     $30 = Math_fround(Math_fround($6 * Math_fround(-1.4199999570846558)) + Math_fround(3.25));
+     $31 = Math_fround(Math_fround($6 * Math_fround(-.9100000262260437)) + Math_fround(1.0));
+     $32 = Math_fround(Math_fround($6 * Math_fround(-.8299999833106995)) + Math_fround(1.0));
      $4 = $4 < Math_fround(.009999999776482582) ? Math_fround(.009999999776482582) : $4;
      $4 = $4 > Math_fround(82.98999786376953) ? Math_fround(82.98999786376953) : $4;
-     $9 = ~~$4;
-     $34 = Math_fround($4 - Math_fround($9 | 0));
-     $35 = ($9 << 8 | 0) + $29 | 0;
-     $5 = $10 + 1 | 0;
-     $9 = ($10 << 2 | 0) + $18 | 0;
+     $5 = ~~$4;
+     $33 = Math_fround($4 - Math_fround($5 | 0));
+     $34 = ($5 << 8 | 0) + $28 | 0;
+     $35 = Math_imul($10, 3072) + $27 | 0;
      $6 = HEAPF32[($1 + 1568 | 0) >> 2];
      $36 = HEAPF32[($1 + 1564 | 0) >> 2];
      label : while (1) {
-      $10 = $5;
-      $3 = Math_fround($3 - $20);
+      $3 = Math_fround($3 - $18);
       block2 : {
-       if ($12 > Math_fround(Math_fround($3 * $6) + $36)) {
+       if ($11 > Math_fround(Math_fround($3 * $6) + $36)) {
         break block2
        }
-       $3 = Math_fround(Math_fround(Math_fround($3 / $19) + Math_fround(.5)) * Math_fround(63.0));
+       $3 = Math_fround(Math_fround(Math_fround($3 / $17) + Math_fround(.5)) * Math_fround(63.0));
        $3 = $3 < Math_fround(.009999999776482582) ? Math_fround(.009999999776482582) : $3;
        $3 = $3 > Math_fround(62.9900016784668) ? Math_fround(62.9900016784668) : $3;
-       $7 = ~~$3;
-       $5 = ($7 << 2 | 0) + $35 | 0;
+       $8 = ~~$3;
+       $5 = ($8 << 2 | 0) + $34 | 0;
        $4 = HEAPF32[($5 + 256 | 0) >> 2];
-       $3 = Math_fround($3 - Math_fround($7 | 0));
+       $3 = Math_fround($3 - Math_fround($8 | 0));
        $2 = Math_fround(Math_fround(Math_fround(HEAPF32[($5 + 260 | 0) >> 2] - $4) * $3) + $4);
        $4 = HEAPF32[$5 >> 2];
        $3 = Math_fround(Math_fround(Math_fround(HEAPF32[($5 + 4 | 0) >> 2] - $4) * $3) + $4);
-       $3 = Math_fround(Math_fround(Math_fround($2 - $3) * $34) + $3);
+       $3 = Math_fround(Math_fround(Math_fround($2 - $3) * $33) + $3);
        if ($3 < Math_fround(.012000000104308128)) {
         break block2
        }
-       $5 = HEAP32[$9 >> 2];
+       $5 = ($12 << 2 | 0) + $35 | 0;
+       $9 = $5;
+       $5 = HEAP32[$5 >> 2];
        $7 = ($5 >>> 16 | 0) & 255 | 0;
-       $25 = Math_fround($7 >>> 0);
+       $23 = Math_fround($7 >>> 0);
        $8 = ($5 >>> 8 | 0) & 255 | 0;
-       $26 = Math_fround($8 >>> 0);
+       $24 = Math_fround($8 >>> 0);
        $5 = $5 & 255 | 0;
-       $27 = Math_fround($5 >>> 0);
-       $4 = Math_fround(Math_fround($31 * $3) * Math_fround(256.0));
+       $25 = Math_fround($5 >>> 0);
+       $37 = $9;
+       $4 = Math_fround(Math_fround($30 * $3) * Math_fround(256.0));
        $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-       $4 = Math_fround(Math_fround(1.0) - HEAPF32[((~~($4 > Math_fround(4096.0) ? Math_fround(4096.0) : $4) << 2 | 0) + $28 | 0) >> 2]);
-       $2 = Math_fround(Math_fround(Math_fround($4 * Math_fround(($7 ^ 255 | 0) >>> 0)) * Math_fround(.15000000596046448)) + $25);
+       $4 = Math_fround(Math_fround(1.0) - HEAPF32[((~~($4 > Math_fround(4096.0) ? Math_fround(4096.0) : $4) << 2 | 0) + $26 | 0) >> 2]);
+       $2 = Math_fround(Math_fround(Math_fround($4 * Math_fround(($7 ^ 255 | 0) >>> 0)) * Math_fround(.15000000596046448)) + $23);
        $2 = $2 < Math_fround(0.0) ? Math_fround(0.0) : $2;
-       $14 = ~~($2 > Math_fround(255.0) ? Math_fround(255.0) : $2) >>> 0 << 16 | 0;
-       $2 = Math_fround(Math_fround(Math_fround($4 * Math_fround(($8 ^ 255 | 0) >>> 0)) * Math_fround(.699999988079071)) + $26);
+       $9 = ~~($2 > Math_fround(255.0) ? Math_fround(255.0) : $2) >>> 0 << 16 | 0;
+       $2 = Math_fround(Math_fround(Math_fround($4 * Math_fround(($8 ^ 255 | 0) >>> 0)) * Math_fround(.699999988079071)) + $24);
        $2 = $2 < Math_fround(0.0) ? Math_fround(0.0) : $2;
-       $15 = $14 | (~~($2 > Math_fround(255.0) ? Math_fround(255.0) : $2) >>> 0 << 8 | 0) | 0;
-       $2 = Math_fround(Math_fround(Math_fround(($5 ^ 255 | 0) >>> 0) * $4) + $27);
+       $14 = $9 | (~~($2 > Math_fround(255.0) ? Math_fround(255.0) : $2) >>> 0 << 8 | 0) | 0;
+       $2 = Math_fround(Math_fround(Math_fround(($5 ^ 255 | 0) >>> 0) * $4) + $25);
        $2 = $2 < Math_fround(0.0) ? Math_fround(0.0) : $2;
-       $14 = ~~($2 > Math_fround(255.0) ? Math_fround(255.0) : $2) >>> 0;
-       $15 = $15 | $14 | 0;
+       $9 = ~~($2 > Math_fround(255.0) ? Math_fround(255.0) : $2) >>> 0;
+       $14 = $14 | $9 | 0;
        $2 = Math_fround(Math_fround($3 + Math_fround(-.75)) / Math_fround(.75));
        $2 = $2 < Math_fround(0.0) ? Math_fround(0.0) : $2;
        $2 = $2 > Math_fround(1.0) ? Math_fround(1.0) : $2;
-       $37 = Math_fround(Math_fround(Math_fround(Math_fround($2 * $2) * Math_fround(Math_fround(3.0) - Math_fround($2 + $2))) * Math_fround(117.0)) * $32);
+       $38 = Math_fround(Math_fround(Math_fround(Math_fround($2 * $2) * Math_fround(Math_fround(3.0) - Math_fround($2 + $2))) * Math_fround(117.0)) * $31);
        $2 = Math_fround(Math_fround($3 + Math_fround(-.07999999821186066)) / Math_fround(.7599999904632568));
        $2 = $2 < Math_fround(0.0) ? Math_fround(0.0) : $2;
        $2 = $2 > Math_fround(1.0) ? Math_fround(1.0) : $2;
-       $21 = Math_fround(Math_fround($2 * $2) * Math_fround(Math_fround(3.0) - Math_fround($2 + $2)));
-       $2 = Math_fround($37 + Math_fround(Math_fround($21 * Math_fround(35.0)) + Math_fround(33.0)));
+       $19 = Math_fround(Math_fround($2 * $2) * Math_fround(Math_fround(3.0) - Math_fround($2 + $2)));
+       $2 = Math_fround($38 + Math_fround(Math_fround($19 * Math_fround(35.0)) + Math_fround(33.0)));
        $2 = $2 < Math_fround(0.0) ? Math_fround(0.0) : $2;
-       $16 = ~~($2 > Math_fround(255.0) ? Math_fround(255.0) : $2) >>> 0 << 16 | 0;
+       $15 = ~~($2 > Math_fround(255.0) ? Math_fround(255.0) : $2) >>> 0 << 16 | 0;
        $2 = Math_fround(Math_fround($3 + Math_fround(-.6499999761581421)) / Math_fround(.7799999713897705));
        $2 = $2 < Math_fround(0.0) ? Math_fround(0.0) : $2;
        $2 = $2 > Math_fround(1.0) ? Math_fround(1.0) : $2;
-       $2 = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround($2 * $2) * Math_fround(Math_fround(3.0) - Math_fround($2 + $2))) * Math_fround(57.0)) * $33) + Math_fround(Math_fround($21 * Math_fround(73.0)) + Math_fround(112.0)));
+       $2 = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround($2 * $2) * Math_fround(Math_fround(3.0) - Math_fround($2 + $2))) * Math_fround(57.0)) * $32) + Math_fround(Math_fround($19 * Math_fround(73.0)) + Math_fround(112.0)));
        $2 = $2 < Math_fround(0.0) ? Math_fround(0.0) : $2;
-       $17 = $16 | (~~($2 > Math_fround(255.0) ? Math_fround(255.0) : $2) >>> 0 << 8 | 0) | 0;
-       $2 = Math_fround(Math_fround($21 * Math_fround(5.0)) + Math_fround(250.0));
+       $16 = $15 | (~~($2 > Math_fround(255.0) ? Math_fround(255.0) : $2) >>> 0 << 8 | 0) | 0;
+       $2 = Math_fround(Math_fround($19 * Math_fround(5.0)) + Math_fround(250.0));
        $2 = $2 < Math_fround(0.0) ? Math_fround(0.0) : $2;
-       $16 = ~~($2 > Math_fround(255.0) ? Math_fround(255.0) : $2) >>> 0;
-       $17 = $17 | $16 | 0;
-       $2 = Math_fround(Math_fround(Math_fround((($17 >>> 16 | 0) & 255 | 0) - $7 | 0 | 0) * $4) + $25);
+       $15 = ~~($2 > Math_fround(255.0) ? Math_fround(255.0) : $2) >>> 0;
+       $16 = $16 | $15 | 0;
+       $2 = Math_fround(Math_fround(Math_fround((($16 >>> 16 | 0) & 255 | 0) - $7 | 0 | 0) * $4) + $23);
        $2 = $2 < Math_fround(0.0) ? Math_fround(0.0) : $2;
        $7 = ~~($2 > Math_fround(255.0) ? Math_fround(255.0) : $2) >>> 0 << 16 | 0;
-       $2 = Math_fround(Math_fround(Math_fround((($17 >>> 8 | 0) & 255 | 0) - $8 | 0 | 0) * $4) + $26);
+       $2 = Math_fround(Math_fround(Math_fround((($16 >>> 8 | 0) & 255 | 0) - $8 | 0 | 0) * $4) + $24);
        $2 = $2 < Math_fround(0.0) ? Math_fround(0.0) : $2;
-       $4 = Math_fround(Math_fround(Math_fround(($16 & 255 | 0) - $5 | 0 | 0) * $4) + $27);
+       $4 = Math_fround(Math_fround(Math_fround(($15 & 255 | 0) - $5 | 0 | 0) * $4) + $25);
        $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
        $5 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0;
        $7 = $7 | (~~($2 > Math_fround(255.0) ? Math_fround(255.0) : $2) >>> 0 << 8 | 0) | 0 | $5 | 0;
@@ -2399,31 +2542,30 @@ function asmFunc(imports) {
        $3 = Math_fround(Math_fround($3 + Math_fround(-.25)) / Math_fround(.6800000071525574));
        $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
        $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
-       $3 = Math_fround($30 * Math_fround(Math_fround(1.0) - Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)))));
-       $4 = Math_fround(Math_fround(Math_fround((($15 >>> 8 | 0) & 255 | 0) - $8 | 0 | 0) * $3) + Math_fround($8 >>> 0));
+       $3 = Math_fround($29 * Math_fround(Math_fround(1.0) - Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)))));
+       $4 = Math_fround(Math_fround(Math_fround((($14 >>> 8 | 0) & 255 | 0) - $8 | 0 | 0) * $3) + Math_fround($8 >>> 0));
        $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
        $8 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 8 | 0;
        $5 = $5 & 255 | 0;
-       $4 = Math_fround(Math_fround(Math_fround(($14 & 255 | 0) - $5 | 0 | 0) * $3) + Math_fround($5 >>> 0));
+       $4 = Math_fround(Math_fround(Math_fround(($9 & 255 | 0) - $5 | 0 | 0) * $3) + Math_fround($5 >>> 0));
        $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
        $5 = ($7 >>> 16 | 0) & 255 | 0;
-       $3 = Math_fround(Math_fround(Math_fround((($15 >>> 16 | 0) & 255 | 0) - $5 | 0 | 0) * $3) + Math_fround($5 >>> 0));
+       $3 = Math_fround(Math_fround(Math_fround((($14 >>> 16 | 0) & 255 | 0) - $5 | 0 | 0) * $3) + Math_fround($5 >>> 0));
        $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-       HEAP32[$9 >> 2] = $8 | ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 | 0 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
+       HEAP32[$37 >> 2] = $8 | ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 | 0 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
+       $7 = HEAP32[($0 + 2761416 | 0) >> 2];
       }
-      $9 = $9 + 4 | 0;
-      $5 = $10 + 1 | 0;
-      $3 = Math_fround($10 | 0);
-      if ($3 < $24) {
+      $12 = $7 + $12 | 0;
+      $3 = Math_fround($12 | 0);
+      if ($3 < $22) {
        continue label
       }
       break label;
      };
     }
-    $18 = $18 + 3072 | 0;
-    $11 = $11 + 1 | 0;
-    $12 = Math_fround($11 | 0);
-    if ($12 < $22) {
+    $10 = $7 + $10 | 0;
+    $11 = Math_fround($10 | 0);
+    if ($11 < $20) {
      continue label1
     }
     break label1;
@@ -2432,155 +2574,191 @@ function asmFunc(imports) {
  }
 
  function sparks($0, $1, $2) {
-  var $3 = Math_fround(0), $4 = Math_fround(0), $5 = 0, $6 = 0, $7 = 0, $8 = Math_fround(0), $9 = 0, $10 = 0, $11 = Math_fround(0), $12 = Math_fround(0), $13 = 0, $14 = 0, $15 = 0.0, $16 = Math_fround(0), $17 = 0, $18 = Math_fround(0), $19 = Math_fround(0), $20 = Math_fround(0), $21 = Math_fround(0), $22 = 0, $23 = 0, $24 = 0, $25 = 0.0, $26 = Math_fround(0), $27 = 0, $28 = Math_fround(0), $29 = 0;
+  var $3 = Math_fround(0), $4 = 0, $5 = Math_fround(0), $6 = 0, $7 = 0, $8 = Math_fround(0), $9 = 0, $10 = 0.0, $11 = Math_fround(0), $12 = Math_fround(0), $13 = Math_fround(0), $14 = 0, $15 = 0, $16 = 0, $17 = Math_fround(0), $18 = Math_fround(0), $19 = Math_fround(0), $20 = 0, $21 = 0, $22 = 0, $23 = 0.0, $24 = Math_fround(0), $25 = 0, $26 = 0, $27 = Math_fround(0), $28 = 0;
   if ((~~HEAPF32[($1 + 1580 | 0) >> 2] | 0) > (0 | 0)) {
-   $23 = $0 + 1327104 | 0;
-   $24 = $0 + 2671408 | 0;
-   $18 = HEAPF32[($1 + 1584 | 0) >> 2];
-   $14 = 0;
+   $21 = $0 + 2671408 | 0;
+   $22 = $0 + 1327104 | 0;
+   $17 = HEAPF32[($1 + 1584 | 0) >> 2];
+   $15 = 0;
    label2 : while (1) {
-    $5 = 0;
-    $15 = +($14 >>> 0);
-    $25 = $2 * (+noise($15, 56) * .29 + .21) + +noise($15, 21);
-    $15 = Math_floor($25);
-    $5 = (HEAP32[($0 + 2761400 | 0) >> 2] + Math_imul($14, 47) | 0) + ($18 != Math_fround(0.0) ? ~~HEAPF32[($1 + 1564 | 0) >> 2] : $5) | 0;
-    $8 = noise($15, $5);
+    $10 = +($15 >>> 0);
+    $6 = ~~($10 + Math_floor($10 * 2.3283064365386963e-10) * -4294967296.0) >>> 0;
+    $4 = $6 + 3670073 | 0;
+    $4 = Math_imul(($4 >>> 16 | 0) ^ $4 | 0, 2146121005);
+    $4 = Math_imul(($4 >>> 15 | 0) ^ $4 | 0, -2073254261);
+    $5 = Math_fround(Math_fround((($4 >>> 16 | 0) ^ ($4 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0));
+    $4 = $6 + 3670072 | 0;
+    $4 = Math_imul(($4 >>> 16 | 0) ^ $4 | 0, 2146121005);
+    $4 = Math_imul(($4 >>> 15 | 0) ^ $4 | 0, -2073254261);
+    $3 = Math_fround(Math_fround((($4 >>> 16 | 0) ^ ($4 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0));
+    $10 = $2 * (+Math_fround(Math_fround(Math_fround($5 - $3) * Math_fround(0.0)) + $3) * .29 + .21);
+    $4 = $6 + 1376278 | 0;
+    $4 = Math_imul(($4 >>> 16 | 0) ^ $4 | 0, 2146121005);
+    $4 = Math_imul(($4 >>> 15 | 0) ^ $4 | 0, -2073254261);
+    $6 = $6 + 1376277 | 0;
+    $6 = Math_imul(($6 >>> 16 | 0) ^ $6 | 0, 2146121005);
+    $6 = Math_imul(($6 >>> 15 | 0) ^ $6 | 0, -2073254261);
+    $3 = Math_fround(Math_fround((($6 >>> 16 | 0) ^ ($6 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0));
+    $23 = $10 + +Math_fround(Math_fround(Math_fround(Math_fround(Math_fround((($4 >>> 16 | 0) ^ ($4 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0)) - $3) * Math_fround(0.0)) + $3);
+    $10 = Math_floor($23);
+    $6 = 0;
+    $6 = (~~($10 + Math_floor($10 * 2.3283064365386963e-10) * -4294967296.0) >>> 0) + Math_imul((HEAP32[($0 + 2761400 | 0) >> 2] + Math_imul($15, 47) | 0) + ($17 != Math_fround(0.0) ? ~~HEAPF32[($1 + 1564 | 0) >> 2] : $6) | 0, 65537) | 0;
+    $4 = $6 + 1 | 0;
+    $4 = Math_imul(($4 >>> 16 | 0) ^ $4 | 0, 2146121005);
+    $4 = Math_imul(($4 >>> 15 | 0) ^ $4 | 0, -2073254261);
+    $8 = Math_fround(Math_fround((($4 >>> 16 | 0) ^ ($4 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0));
+    $4 = Math_imul($6 ^ ($6 >>> 16 | 0) | 0, 2146121005);
+    $4 = Math_imul(($4 >>> 15 | 0) ^ $4 | 0, -2073254261);
+    $5 = Math_fround(Math_fround((($4 >>> 16 | 0) ^ ($4 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0));
+    $3 = Math_fround($10 - $10);
+    $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+    $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
+    $18 = Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)));
+    $8 = Math_fround(Math_fround(Math_fround($8 - $5) * $18) + $5);
     block2 : {
      if ($8 < Math_fround(.3799999952316284)) {
       break block2
      }
-     $3 = Math_fround($25 - $15);
-     $4 = Math_fround($3 / Math_fround(.07999999821186066));
-     $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-     $4 = $4 > Math_fround(1.0) ? Math_fround(1.0) : $4;
-     $19 = Math_fround(Math_fround($4 * $4) * Math_fround(Math_fround(3.0) - Math_fround($4 + $4)));
-     $4 = Math_fround(Math_fround($3 + Math_fround(-.3400000035762787)) / Math_fround(.5700000524520874));
-     $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-     $4 = $4 > Math_fround(1.0) ? Math_fround(1.0) : $4;
-     $11 = Math_fround($19 * Math_fround(Math_fround(1.0) - Math_fround(Math_fround($4 * $4) * Math_fround(Math_fround(3.0) - Math_fround($4 + $4)))));
+     $3 = Math_fround($23 - $10);
+     $5 = Math_fround($3 / Math_fround(.07999999821186066));
+     $5 = $5 < Math_fround(0.0) ? Math_fround(0.0) : $5;
+     $5 = $5 > Math_fround(1.0) ? Math_fround(1.0) : $5;
+     $11 = Math_fround(Math_fround($5 * $5) * Math_fround(Math_fround(3.0) - Math_fround($5 + $5)));
+     $5 = Math_fround(Math_fround($3 + Math_fround(-.3400000035762787)) / Math_fround(.5700000524520874));
+     $5 = $5 < Math_fround(0.0) ? Math_fround(0.0) : $5;
+     $5 = $5 > Math_fround(1.0) ? Math_fround(1.0) : $5;
+     $11 = Math_fround($11 * Math_fround(Math_fround(1.0) - Math_fround(Math_fround($5 * $5) * Math_fround(Math_fround(3.0) - Math_fround($5 + $5)))));
      if ($11 < Math_fround(.019999999552965164)) {
       break block2
      }
-     $4 = HEAPF32[($1 + 1564 | 0) >> 2];
-     $21 = HEAPF32[($1 + 1572 | 0) >> 2];
-     $12 = noise($15, $5 + 7 | 0);
-     $16 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($3 * Math_fround(6.0)) + Math_fround($14 >>> 0)))));
-     $20 = Math_fround(HEAPF32[($1 + 1568 | 0) >> 2] - Math_fround(Math_fround($3 * HEAPF32[($1 + 1576 | 0) >> 2]) * Math_fround(Math_fround($8 * Math_fround(.550000011920929)) + Math_fround(.44999998807907104))));
-     $16 = Math_fround(Math_fround($3 * Math_fround(Math_fround($16 * Math_fround(9.0)) + Math_fround(Math_fround($8 + Math_fround(-.5)) * Math_fround(12.0)))) + Math_fround($4 + Math_fround($21 * Math_fround($12 + Math_fround(-.5)))));
-     $18 = HEAPF32[($1 + 1584 | 0) >> 2];
-     if ($18 != Math_fround(0.0)) {
-      $12 = Math_fround(Math_fround(Math_fround($3 * Math_fround(-.3499999940395355)) + Math_fround(1.0)) * Math_fround(Math_fround(Math_fround($8 * Math_fround(.44999998807907104)) + Math_fround(.550000011920929)) * $18));
-      $3 = Math_fround(Math_fround(Math_fround($12 * Math_fround(3.0)) + $20) + Math_fround(1.0));
-      $26 = $3 > Math_fround(432.0) ? Math_fround(432.0) : $3;
-      $3 = Math_fround(Math_fround($12 * Math_fround(-3.0)) + $20);
-      $17 = ~~($3 < Math_fround(0.0) ? Math_fround(0.0) : $3);
-      $3 = Math_fround($17 | 0);
-      if (!($26 > $3)) {
+     $5 = HEAPF32[($1 + 1572 | 0) >> 2];
+     $12 = HEAPF32[($1 + 1564 | 0) >> 2];
+     $4 = $6 + 458760 | 0;
+     $4 = Math_imul(($4 >>> 16 | 0) ^ $4 | 0, 2146121005);
+     $4 = Math_imul(($4 >>> 15 | 0) ^ $4 | 0, -2073254261);
+     $6 = $6 + 458759 | 0;
+     $6 = Math_imul(($6 >>> 16 | 0) ^ $6 | 0, 2146121005);
+     $6 = Math_imul(($6 >>> 15 | 0) ^ $6 | 0, -2073254261);
+     $13 = Math_fround(Math_fround((($6 >>> 16 | 0) ^ ($6 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0));
+     $13 = Math_fround(Math_fround($3 * Math_fround(Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($3 * Math_fround(6.0)) + Math_fround($15 >>> 0))))) * Math_fround(9.0)) + Math_fround(Math_fround($8 + Math_fround(-.5)) * Math_fround(12.0)))) + Math_fround($12 + Math_fround($5 * Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(Math_fround((($4 >>> 16 | 0) ^ ($4 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0)) - $13) * $18) + $13) + Math_fround(-.5)))));
+     $19 = Math_fround(HEAPF32[($1 + 1568 | 0) >> 2] - Math_fround(Math_fround($3 * HEAPF32[($1 + 1576 | 0) >> 2]) * Math_fround(Math_fround($8 * Math_fround(.550000011920929)) + Math_fround(.44999998807907104))));
+     $17 = HEAPF32[($1 + 1584 | 0) >> 2];
+     if ($17 != Math_fround(0.0)) {
+      $12 = Math_fround(Math_fround(Math_fround($3 * Math_fround(-.3499999940395355)) + Math_fround(1.0)) * Math_fround(Math_fround(Math_fround($8 * Math_fround(.44999998807907104)) + Math_fround(.550000011920929)) * $17));
+      $3 = Math_fround(Math_fround(Math_fround($12 * Math_fround(3.0)) + $19) + Math_fround(1.0));
+      $24 = $3 > Math_fround(432.0) ? Math_fround(432.0) : $3;
+      $4 = HEAP32[($0 + 2761416 | 0) >> 2];
+      $3 = Math_fround(Math_fround($12 * Math_fround(-3.0)) + $19);
+      $16 = (($4 + ~~($3 < Math_fround(0.0) ? Math_fround(0.0) : $3) | 0) - 1 | 0) & (0 - $4 | 0) | 0;
+      $5 = Math_fround($16 | 0);
+      if (!($24 > $5)) {
        break block2
       }
-      $4 = Math_fround(Math_fround($11 * Math_fround(110.0)) + Math_fround(118.0));
-      $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-      $5 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0;
-      $4 = Math_fround(Math_fround($11 * Math_fround(68.0)) + Math_fround(50.0));
-      $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-      $10 = (($5 << 8 | 0 | (~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 16 | 0) | 0) >>> 16 | 0) & 255 | 0;
-      $27 = $5 & 255 | 0;
-      $4 = Math_fround($12 + $12);
-      $8 = Math_fround(Math_fround($4 + $16) + Math_fround(1.0));
+      $3 = Math_fround(Math_fround($11 * Math_fround(110.0)) + Math_fround(118.0));
+      $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+      $6 = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0;
+      $3 = Math_fround(Math_fround($11 * Math_fround(68.0)) + Math_fround(50.0));
+      $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+      $20 = (($6 << 8 | 0 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0) >>> 16 | 0) & 255 | 0;
+      $25 = $6 & 255 | 0;
+      $3 = Math_fround($12 + $12);
+      $8 = Math_fround(Math_fround($3 + $13) + Math_fround(1.0));
       $8 = $8 > Math_fround(768.0) ? Math_fround(768.0) : $8;
-      $4 = Math_fround($16 - $4);
-      $5 = ~~($4 < Math_fround(0.0) ? Math_fround(0.0) : $4);
-      $13 = $5 + 1 | 0;
-      $22 = (Math_imul($17, 3072) + ($5 << 2 | 0) | 0) + $23 | 0;
-      $19 = Math_fround($5 | 0);
-      $28 = Math_fround($12 * Math_fround(1.399999976158142));
+      $3 = Math_fround($13 - $3);
+      $26 = ~~($3 < Math_fround(0.0) ? Math_fround(0.0) : $3) - 1 | 0;
+      $27 = Math_fround($12 * Math_fround(1.399999976158142));
       label1 : while (1) {
-       if ($8 > $19) {
-        $3 = Math_fround(Math_fround($3 - $20) / $28);
-        $21 = Math_fround($3 * $3);
-        $5 = $22;
-        $6 = $13;
-        $3 = $19;
+       $6 = ($4 + $26 | 0) & (0 - $4 | 0) | 0;
+       $3 = Math_fround($6 | 0);
+       if ($8 > $3) {
+        $9 = Math_imul($16, 3072) + $22 | 0;
+        $5 = Math_fround(Math_fround($5 - $19) / $27);
+        $18 = Math_fround($5 * $5);
         label : while (1) {
-         $7 = HEAP32[$5 >> 2];
-         $9 = ($7 >>> 8 | 0) & 255 | 0;
-         $3 = Math_fround(Math_fround($3 - $16) / $12);
-         $3 = Math_fround($21 + Math_fround($3 * $3));
-         $4 = Math_fround(Math_fround($3 * Math_fround(1.899999976158142)) * Math_fround(256.0));
+         $4 = ($6 << 2 | 0) + $9 | 0;
+         $14 = $4;
+         $4 = HEAP32[$4 >> 2];
+         $7 = ($4 >>> 8 | 0) & 255 | 0;
+         $3 = Math_fround(Math_fround($3 - $13) / $12);
+         $3 = Math_fround($18 + Math_fround($3 * $3));
+         $5 = Math_fround(Math_fround($3 * Math_fround(1.899999976158142)) * Math_fround(256.0));
          $3 = Math_fround(Math_fround($3 * Math_fround(.550000011920929)) * Math_fround(256.0));
-         $3 = Math_fround($11 * Math_fround(Math_fround(HEAPF32[((~~($4 > Math_fround(4096.0) ? Math_fround(4096.0) : $4) << 2 | 0) + $24 | 0) >> 2] * Math_fround(.7799999713897705)) + Math_fround(HEAPF32[((~~($3 > Math_fround(4096.0) ? Math_fround(4096.0) : $3) << 2 | 0) + $24 | 0) >> 2] * Math_fround(.2199999988079071))));
-         $4 = Math_fround(Math_fround(Math_fround($27 - $9 | 0 | 0) * $3) + Math_fround($9 >>> 0));
-         $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-         $29 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 8 | 0;
-         $9 = $7 & 255 | 0;
-         $4 = Math_fround(Math_fround(Math_fround(($9 ^ 255 | 0) >>> 0) * $3) + Math_fround($9 >>> 0));
-         $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-         $7 = ($7 >>> 16 | 0) & 255 | 0;
-         $3 = Math_fround(Math_fround(Math_fround($10 - $7 | 0 | 0) * $3) + Math_fround($7 >>> 0));
+         $3 = Math_fround($11 * Math_fround(Math_fround(HEAPF32[((~~($5 > Math_fround(4096.0) ? Math_fround(4096.0) : $5) << 2 | 0) + $21 | 0) >> 2] * Math_fround(.7799999713897705)) + Math_fround(HEAPF32[((~~($3 > Math_fround(4096.0) ? Math_fround(4096.0) : $3) << 2 | 0) + $21 | 0) >> 2] * Math_fround(.2199999988079071))));
+         $5 = Math_fround(Math_fround(Math_fround($25 - $7 | 0 | 0) * $3) + Math_fround($7 >>> 0));
+         $5 = $5 < Math_fround(0.0) ? Math_fround(0.0) : $5;
+         $28 = ~~($5 > Math_fround(255.0) ? Math_fround(255.0) : $5) >>> 0 << 8 | 0;
+         $7 = $4 & 255 | 0;
+         $5 = Math_fround(Math_fround(Math_fround(($7 ^ 255 | 0) >>> 0) * $3) + Math_fround($7 >>> 0));
+         $5 = $5 < Math_fround(0.0) ? Math_fround(0.0) : $5;
+         $4 = ($4 >>> 16 | 0) & 255 | 0;
+         $3 = Math_fround(Math_fround(Math_fround($20 - $4 | 0 | 0) * $3) + Math_fround($4 >>> 0));
          $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-         HEAP32[$5 >> 2] = $29 | ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 | 0 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
-         $5 = $5 + 4 | 0;
+         HEAP32[$14 >> 2] = $28 | ~~($5 > Math_fround(255.0) ? Math_fround(255.0) : $5) >>> 0 | 0 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
+         $4 = HEAP32[($0 + 2761416 | 0) >> 2];
+         $6 = $6 + $4 | 0;
          $3 = Math_fround($6 | 0);
-         $6 = $6 + 1 | 0;
          if ($3 < $8) {
           continue label
          }
          break label;
         };
        }
-       $22 = $22 + 3072 | 0;
-       $17 = $17 + 1 | 0;
-       $3 = Math_fround($17 | 0);
-       if ($3 < $26) {
+       $16 = $4 + $16 | 0;
+       $5 = Math_fround($16 | 0);
+       if ($5 < $24) {
         continue label1
        }
        break label1;
       };
       break block2;
      }
-     $5 = ~~$16;
-     if (($5 - 767 | 0) >>> 0 < -766 >>> 0) {
+     $6 = ~~$13;
+     if (($6 - 767 | 0) >>> 0 < -766 >>> 0) {
       break block2
      }
-     $6 = ~~$20;
-     if (($6 - 430 | 0) >>> 0 < -429 >>> 0) {
+     $4 = ~~$19;
+     if (($4 - 430 | 0) >>> 0 < -429 >>> 0) {
       break block2
      }
+     $7 = 0 - HEAP32[($0 + 2761416 | 0) >> 2] | 0;
+     $6 = (Math_imul($4 & $7 | 0, 3072) + $22 | 0) + (($6 & $7 | 0) << 2 | 0) | 0;
      $3 = Math_fround(Math_fround($8 * Math_fround(85.0)) + Math_fround(132.0));
      $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
      $7 = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0;
-     $9 = $7 & 255 | 0;
-     $5 = (Math_imul($6, 3072) + $23 | 0) + ($5 << 2 | 0) | 0;
-     $6 = HEAP32[$5 >> 2];
-     $10 = ($6 >>> 8 | 0) & 255 | 0;
-     $3 = Math_fround(Math_fround(Math_fround($9 - $10 | 0 | 0) * $11) + Math_fround($10 >>> 0));
+     $20 = $7 & 255 | 0;
+     $4 = HEAP32[$6 >> 2];
+     $9 = ($4 >>> 8 | 0) & 255 | 0;
+     $3 = Math_fround(Math_fround(Math_fround($20 - $9 | 0 | 0) * $11) + Math_fround($9 >>> 0));
      $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-     $13 = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 8 | 0;
-     $10 = $6 & 255 | 0;
-     $3 = Math_fround(Math_fround(Math_fround(($10 ^ 255 | 0) >>> 0) * $11) + Math_fround($10 >>> 0));
+     $14 = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 8 | 0;
+     $9 = $4 & 255 | 0;
+     $3 = Math_fround(Math_fround(Math_fround(($9 ^ 255 | 0) >>> 0) * $11) + Math_fround($9 >>> 0));
      $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-     $13 = $13 | ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 | 0;
+     $14 = $14 | ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 | 0;
      $7 = ($7 >>> 8 | 0) & 189 | 0 | 66 | 0;
-     $6 = ($6 >>> 16 | 0) & 255 | 0;
-     $3 = Math_fround(Math_fround(Math_fround($7 - $6 | 0 | 0) * $11) + Math_fround($6 >>> 0));
+     $4 = ($4 >>> 16 | 0) & 255 | 0;
+     $3 = Math_fround(Math_fround(Math_fround($7 - $4 | 0 | 0) * $11) + Math_fround($4 >>> 0));
      $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-     HEAP32[$5 >> 2] = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0 | $13 | 0 | -16777216 | 0;
-     $6 = HEAP32[($5 + 3072 | 0) >> 2];
-     $10 = ($6 >>> 8 | 0) & 255 | 0;
+     HEAP32[$6 >> 2] = $14 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
+     if ((HEAP32[($0 + 2761416 | 0) >> 2] | 0) != (1 | 0)) {
+      break block2
+     }
+     $4 = HEAP32[($6 + 3072 | 0) >> 2];
+     $9 = ($4 >>> 8 | 0) & 255 | 0;
      $3 = Math_fround($11 * Math_fround(.5600000023841858));
-     $4 = Math_fround(Math_fround(Math_fround($9 - $10 | 0 | 0) * $3) + Math_fround($10 >>> 0));
-     $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-     $13 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 8 | 0;
-     $9 = $6 & 255 | 0;
-     $4 = Math_fround(Math_fround(Math_fround(($9 ^ 255 | 0) >>> 0) * $3) + Math_fround($9 >>> 0));
-     $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-     $6 = ($6 >>> 16 | 0) & 255 | 0;
-     $3 = Math_fround(Math_fround(Math_fround($7 - $6 | 0 | 0) * $3) + Math_fround($6 >>> 0));
+     $5 = Math_fround(Math_fround(Math_fround($20 - $9 | 0 | 0) * $3) + Math_fround($9 >>> 0));
+     $5 = $5 < Math_fround(0.0) ? Math_fround(0.0) : $5;
+     $14 = ~~($5 > Math_fround(255.0) ? Math_fround(255.0) : $5) >>> 0 << 8 | 0;
+     $9 = $4 & 255 | 0;
+     $5 = Math_fround(Math_fround(Math_fround(($9 ^ 255 | 0) >>> 0) * $3) + Math_fround($9 >>> 0));
+     $5 = $5 < Math_fround(0.0) ? Math_fround(0.0) : $5;
+     $4 = ($4 >>> 16 | 0) & 255 | 0;
+     $3 = Math_fround(Math_fround(Math_fround($7 - $4 | 0 | 0) * $3) + Math_fround($4 >>> 0));
      $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-     HEAP32[($5 + 3072 | 0) >> 2] = $13 | ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 | 0 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
+     HEAP32[($6 + 3072 | 0) >> 2] = $14 | ~~($5 > Math_fround(255.0) ? Math_fround(255.0) : $5) >>> 0 | 0 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
     }
-    $14 = $14 + 1 | 0;
-    if (($14 | 0) < (~~HEAPF32[($1 + 1580 | 0) >> 2] | 0)) {
+    $15 = $15 + 1 | 0;
+    if (($15 | 0) < (~~HEAPF32[($1 + 1580 | 0) >> 2] | 0)) {
      continue label2
     }
     break label2;
@@ -2589,314 +2767,365 @@ function asmFunc(imports) {
  }
 
  function cutout($0, $1, $2) {
-  var $3 = Math_fround(0), $4 = 0, $5 = Math_fround(0), $6 = Math_fround(0), $7 = 0.0, $8 = 0, $9 = Math_fround(0), $10 = Math_fround(0), $11 = Math_fround(0), $12 = 0, $13 = 0, $14 = Math_fround(0), $15 = Math_fround(0), $16 = 0, $17 = 0;
+  var $3 = Math_fround(0), $4 = 0, $5 = 0, $6 = Math_fround(0), $7 = 0.0, $8 = Math_fround(0), $9 = Math_fround(0), $10 = 0, $11 = Math_fround(0), $12 = Math_fround(0), $13 = Math_fround(0), $14 = Math_fround(0), $15 = 0, $16 = 0, $17 = 0;
   $3 = HEAPF32[($1 + 1564 | 0) >> 2];
   $7 = $2 * .113;
   $6 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($7 - Math_floor($7)) * Math_fround(6.2831854820251465)))));
-  $5 = HEAPF32[($1 + 1568 | 0) >> 2];
+  $8 = HEAPF32[($1 + 1568 | 0) >> 2];
   $7 = $2 * .164 + .11;
-  $10 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($7 - Math_floor($7)) * Math_fround(6.2831854820251465)))));
+  $11 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($7 - Math_floor($7)) * Math_fround(6.2831854820251465)))));
   $7 = $2 * .167 + .064;
   $2 = $2 * .059;
   $9 = Math_fround(Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($7 - Math_floor($7)) * Math_fround(6.2831854820251465))))) * Math_fround(.026000000536441803)) + Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($2 - Math_floor($2)) * Math_fround(6.2831854820251465))))) * Math_fround(.03999999910593033)));
-  $14 = Math_fround(cosf(Math_fround($9)));
+  $13 = Math_fround(cosf(Math_fround($9)));
   $9 = Math_fround(sinf(Math_fround($9)));
-  $11 = Math_fround($3 + Math_fround($6 * Math_fround(2.5)));
+  $12 = Math_fround($3 + Math_fround($6 * Math_fround(2.5)));
   $6 = Math_fround(Math_fround(HEAPF32[($0 + 3176772 | 0) >> 2] * Math_fround(100.0)) + HEAPF32[($1 + 1572 | 0) >> 2]);
   $3 = HEAPF32[($1 + 1584 | 0) >> 2];
-  $15 = Math_fround(Math_fround(Math_fround($11 - $6) * $3) + $6);
-  $6 = Math_fround($5 + Math_fround($10 * Math_fround(1.399999976158142)));
-  $5 = Math_fround(HEAPF32[($1 + 1576 | 0) >> 2] + Math_fround(HEAPF32[($0 + 3176768 | 0) >> 2] * Math_fround(-9.0)));
-  stamp($0, $1, $15, Math_fround(Math_fround(Math_fround($6 - $5) * $3) + $5), Math_fround($3 * HEAPF32[($1 + 1580 | 0) >> 2]), $14, $9, 1);
-  $3 = Math_fround(51.0);
-  $5 = Math_fround($6 + Math_fround(-12.0));
-  $5 = $5 > Math_fround(432.0) ? Math_fround(432.0) : $5;
-  if ($5 > Math_fround(51.0)) {
-   $12 = $0 + 1483776 | 0;
-   $10 = Math_fround($11 + Math_fround(-9.0));
-   $13 = 52;
+  $14 = Math_fround(Math_fround(Math_fround($12 - $6) * $3) + $6);
+  $6 = Math_fround($8 + Math_fround($11 * Math_fround(1.399999976158142)));
+  $8 = Math_fround(HEAPF32[($1 + 1576 | 0) >> 2] + Math_fround(HEAPF32[($0 + 3176768 | 0) >> 2] * Math_fround(-9.0)));
+  stamp($0, $1, $14, Math_fround(Math_fround(Math_fround($6 - $8) * $3) + $8), Math_fround($3 * HEAPF32[($1 + 1580 | 0) >> 2]), $13, $9, 1);
+  $3 = Math_fround($6 + Math_fround(-12.0));
+  $8 = $3 > Math_fround(432.0) ? Math_fround(432.0) : $3;
+  $4 = HEAP32[($0 + 2761416 | 0) >> 2];
+  $10 = ($4 + 50 | 0) & (0 - $4 | 0) | 0;
+  $3 = Math_fround($10 | 0);
+  if ($8 > $3) {
+   $15 = $0 + 1327104 | 0;
+   $11 = Math_fround($12 + Math_fround(-9.0));
    label : while (1) {
-    $4 = ~~Math_fround(Math_fround(Math_fround($3 - $6) * Math_fround(.023000000044703484)) + $10);
-    if ($4 >>> 0 <= 767 >>> 0) {
-     $4 = ($4 << 2 | 0) + $12 | 0;
+    $5 = ~~Math_fround(Math_fround(Math_fround($3 - $6) * Math_fround(.023000000044703484)) + $11);
+    if ($5 >>> 0 <= 767 >>> 0) {
+     $4 = (Math_imul($10, 3072) + $15 | 0) + (($5 & (0 - $4 | 0) | 0) << 2 | 0) | 0;
      $16 = $4;
      $4 = HEAP32[$4 >> 2];
-     $8 = ($4 >>> 8 | 0) & 255 | 0;
-     $3 = Math_fround(Math_fround(Math_fround(38 - $8 | 0 | 0) * Math_fround(.6499999761581421)) + Math_fround($8 >>> 0));
+     $5 = ($4 >>> 8 | 0) & 255 | 0;
+     $3 = Math_fround(Math_fround(Math_fround(38 - $5 | 0 | 0) * Math_fround(.6499999761581421)) + Math_fround($5 >>> 0));
      $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
      $17 = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 8 | 0;
-     $8 = $4 & 255 | 0;
-     $3 = Math_fround(Math_fround(Math_fround(65 - $8 | 0 | 0) * Math_fround(.6499999761581421)) + Math_fround($8 >>> 0));
+     $5 = $4 & 255 | 0;
+     $3 = Math_fround(Math_fround(Math_fround(65 - $5 | 0 | 0) * Math_fround(.6499999761581421)) + Math_fround($5 >>> 0));
      $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-     $8 = $17 | ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 | 0;
+     $5 = $17 | ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 | 0;
      $4 = ($4 >>> 16 | 0) & 255 | 0;
      $3 = Math_fround(Math_fround(Math_fround(44 - $4 | 0 | 0) * Math_fround(.6499999761581421)) + Math_fround($4 >>> 0));
      $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-     HEAP32[$16 >> 2] = $8 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
+     HEAP32[$16 >> 2] = $5 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
+     $4 = HEAP32[($0 + 2761416 | 0) >> 2];
     }
-    $12 = $12 + 3072 | 0;
-    $3 = Math_fround($13 >>> 0);
-    $13 = $13 + 1 | 0;
-    if ($3 < $5) {
+    $10 = $4 + $10 | 0;
+    $3 = Math_fround($10 | 0);
+    if ($3 < $8) {
      continue label
     }
     break label;
    };
   }
-  stamp($0, $1, $11, $6, HEAPF32[($1 + 1580 | 0) >> 2], $14, $9, 0);
+  stamp($0, $1, $12, $6, HEAPF32[($1 + 1580 | 0) >> 2], $13, $9, 0);
  }
 
  function glass($0, $1, $2) {
-  var $3 = Math_fround(0), $4 = Math_fround(0), $5 = Math_fround(0), $6 = 0, $7 = 0, $8 = 0, $9 = Math_fround(0), $10 = 0, $11 = 0, $12 = Math_fround(0), $13 = 0, $14 = 0, $15 = 0, $16 = Math_fround(0), $17 = 0, $18 = 0, $19 = Math_fround(0), $20 = Math_fround(0), $21 = Math_fround(0), $22 = 0.0, $23 = Math_fround(0), $24 = 0.0, $25 = Math_fround(0), $26 = Math_fround(0), $27 = 0.0, $28 = 0.0;
-  $14 = ~~HEAPF32[($1 + 1580 | 0) >> 2];
-  $6 = ($14 + 7 | 0 | 0) / (8 | 0) | 0;
-  $7 = Math_imul($6, 97) + 97 | 0;
-  if (($7 | 0) > (0 | 0)) {
-   $11 = $0 + 2791048 | 0;
-   label : while (1) {
-    HEAP32[$11 >> 2] = 0;
-    $11 = $11 + 4 | 0;
+  var $3 = Math_fround(0), $4 = Math_fround(0), $5 = Math_fround(0), $6 = 0, $7 = 0, $8 = 0, $9 = 0, $10 = Math_fround(0), $11 = 0, $12 = 0, $13 = Math_fround(0), $14 = 0, $15 = 0, $16 = 0, $17 = 0.0, $18 = Math_fround(0), $19 = 0, $20 = 0.0, $21 = Math_fround(0), $22 = Math_fround(0), $23 = Math_fround(0), $24 = 0, $25 = Math_fround(0), $26 = Math_fround(0), $27 = Math_fround(0), $28 = 0.0;
+  $19 = ~~HEAPF32[($1 + 1580 | 0) >> 2];
+  $12 = ($19 + 7 | 0 | 0) / (8 | 0) | 0;
+  $9 = Math_imul($12, 97);
+  $6 = $9 + 97 | 0;
+  block : {
+   if (($6 | 0) <= (0 | 0)) {
+    break block
+   }
+   $7 = $6 & 7 | 0;
+   $8 = 0;
+   if (($9 + 96 | 0) >>> 0 >= 7 >>> 0) {
+    $9 = $6 & 2147483640 | 0;
+    $8 = 0;
+    $6 = $0;
+    label : while (1) {
+     $11 = $6 + 2791076 | 0;
+     HEAP32[$11 >> 2] = 0;
+     HEAP32[($11 + 4 | 0) >> 2] = 0;
+     $11 = $6 + 2791068 | 0;
+     HEAP32[$11 >> 2] = 0;
+     HEAP32[($11 + 4 | 0) >> 2] = 0;
+     $11 = $6 + 2791060 | 0;
+     HEAP32[$11 >> 2] = 0;
+     HEAP32[($11 + 4 | 0) >> 2] = 0;
+     $11 = $6 + 2791052 | 0;
+     HEAP32[$11 >> 2] = 0;
+     HEAP32[($11 + 4 | 0) >> 2] = 0;
+     $6 = $6 + 32 | 0;
+     $8 = $8 + 8 | 0;
+     if (($8 | 0) != ($9 | 0)) {
+      continue label
+     }
+     break label;
+    };
+    if (!$7) {
+     break block
+    }
+   }
+   $6 = ($0 + ($8 << 2 | 0) | 0) + 2791052 | 0;
+   label1 : while (1) {
+    HEAP32[$6 >> 2] = 0;
+    $6 = $6 + 4 | 0;
     $7 = $7 - 1 | 0;
     if ($7) {
-     continue label
+     continue label1
     }
-    break label;
+    break label1;
    };
   }
-  $8 = 0;
-  $10 = ($6 | 0) > (0 | 0) ? $6 : 0;
-  $17 = $0 + 2791048 | 0;
-  $6 = $0 + 2671408 | 0;
-  $27 = $2 * .67;
-  $21 = Math_fround($14 - 22 | 0 | 0);
-  $24 = 0.0;
+  $17 = $2 * .67;
+  $20 = $17;
+  $17 = Math_floor($17);
+  $3 = Math_fround($20 - $17);
+  $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+  $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
+  $23 = Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)));
+  $24 = (~~($17 + Math_floor($17 * 2.3283064365386963e-10) * -4294967296.0) >>> 0) + 589833 | 0;
+  $15 = 0;
+  $14 = ($12 | 0) > (0 | 0) ? $12 : 0;
+  $11 = $0 + 2791052 | 0;
+  $8 = $0 + 2671408 | 0;
+  $25 = Math_fround($19 - 22 | 0 | 0);
+  $17 = 0.0;
   $28 = $2 * .10663;
-  $18 = ($14 | 0) < (-14 | 0);
-  label3 : while (1) {
+  $16 = ($19 | 0) < (-14 | 0);
+  label4 : while (1) {
    $4 = HEAPF32[($1 + 1564 | 0) >> 2];
-   $12 = HEAPF32[($1 + 1572 | 0) >> 2];
-   $22 = $2 * (+(($8 & 1 | 0) >>> 0) * .036 + .13) + $24 * .237;
-   $3 = Math_fround($22 - Math_floor($22));
-   $19 = Math_fround($8 >>> 0);
-   $22 = $28 + +Math_fround(Math_fround($3 * Math_fround(5.0)) + $19) / 6.2831853;
-   $23 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($22 - Math_floor($22)) * Math_fround(6.2831854820251465)))));
-   $9 = noise($27, $8 + 9 | 0);
-   if (!$18) {
+   $13 = HEAPF32[($1 + 1572 | 0) >> 2];
+   $20 = $2 * (+(($15 & 1 | 0) >>> 0) * .036 + .13) + $17 * .237;
+   $3 = Math_fround($20 - Math_floor($20));
+   $21 = Math_fround($15 >>> 0);
+   $20 = $28 + +Math_fround(Math_fround($3 * Math_fround(5.0)) + $21) / 6.2831853;
+   $26 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($20 - Math_floor($20)) * Math_fround(6.2831854820251465)))));
+   if (!$16) {
     $5 = Math_fround(Math_fround($3 + Math_fround(-.6700000166893005)) / Math_fround(.32999998331069946));
     $5 = $5 < Math_fround(0.0) ? Math_fround(0.0) : $5;
     $5 = $5 > Math_fround(1.0) ? Math_fround(1.0) : $5;
-    $16 = Math_fround(Math_fround(1.0) - Math_fround(Math_fround($5 * $5) * Math_fround(Math_fround(3.0) - Math_fround($5 + $5))));
+    $18 = Math_fround(Math_fround(1.0) - Math_fround(Math_fround($5 * $5) * Math_fround(Math_fround(3.0) - Math_fround($5 + $5))));
     $5 = Math_fround($3 / Math_fround(.12999999523162842));
     $5 = $5 < Math_fround(0.0) ? Math_fround(0.0) : $5;
     $5 = $5 > Math_fround(1.0) ? Math_fround(1.0) : $5;
-    $9 = Math_fround($16 * Math_fround(Math_fround(Math_fround($5 * $5) * Math_fround(Math_fround(3.0) - Math_fround($5 + $5))) * Math_fround($9 + Math_fround(.6000000238418579))));
-    $4 = Math_fround(Math_fround(Math_fround($3 * Math_fround(28.0)) * $23) + Math_fround(Math_fround(Math_fround(Math_fround($19 + Math_fround(-2.5)) * $12) * Math_fround(.23999999463558197)) + $4));
-    $12 = Math_fround($21 - Math_fround($3 * Math_fround((Math_imul($8 >>> 0 < 3 >>> 0 ? $8 : $8 - 3 | 0, 29) + 160 | 0) >>> 0)));
-    $13 = 0;
-    $15 = $17;
-    label2 : while (1) {
-     $3 = Math_fround(Math_fround(Math_fround(($13 << 3 | 0) >>> 0) - $12) / Math_fround(72.0));
+    $10 = Math_fround(Math_fround($5 * $5) * Math_fround(Math_fround(3.0) - Math_fround($5 + $5)));
+    $6 = Math_imul($15, 65537) + $24 | 0;
+    $7 = $6 + 1 | 0;
+    $7 = Math_imul(($7 >>> 16 | 0) ^ $7 | 0, 2146121005);
+    $7 = Math_imul(($7 >>> 15 | 0) ^ $7 | 0, -2073254261);
+    $6 = Math_imul($6 ^ ($6 >>> 16 | 0) | 0, 2146121005);
+    $6 = Math_imul(($6 >>> 15 | 0) ^ $6 | 0, -2073254261);
+    $5 = Math_fround(Math_fround((($6 >>> 16 | 0) ^ ($6 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0));
+    $10 = Math_fround($18 * Math_fround($10 * Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(Math_fround((($7 >>> 16 | 0) ^ ($7 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0)) - $5) * $23) + $5) + Math_fround(.6000000238418579))));
+    $4 = Math_fround(Math_fround(Math_fround($3 * Math_fround(28.0)) * $26) + Math_fround(Math_fround(Math_fround(Math_fround($21 + Math_fround(-2.5)) * $13) * Math_fround(.23999999463558197)) + $4));
+    $13 = Math_fround($25 - Math_fround($3 * Math_fround((Math_imul($15 >>> 0 < 3 >>> 0 ? $15 : $15 - 3 | 0, 29) + 160 | 0) >>> 0)));
+    $9 = 0;
+    $12 = $11;
+    label3 : while (1) {
+     $3 = Math_fround(Math_fround(Math_fround(($9 << 3 | 0) >>> 0) - $13) / Math_fround(72.0));
      $5 = Math_fround($3 * $3);
-     $11 = $15;
+     $6 = $12;
      $7 = 0;
-     label1 : while (1) {
+     label2 : while (1) {
       $3 = Math_fround(Math_fround(Math_fround($7 >>> 0) - $4) / Math_fround(43.0));
       $3 = Math_fround(Math_fround(Math_fround($3 * $3) + $5) * Math_fround(256.0));
-      HEAPF32[$11 >> 2] = Math_fround(Math_fround($9 * HEAPF32[((~~($3 > Math_fround(4096.0) ? Math_fround(4096.0) : $3) << 2 | 0) + $6 | 0) >> 2]) + HEAPF32[$11 >> 2]);
-      $11 = $11 + 4 | 0;
+      HEAPF32[$6 >> 2] = Math_fround(Math_fround($10 * HEAPF32[((~~($3 > Math_fround(4096.0) ? Math_fround(4096.0) : $3) << 2 | 0) + $8 | 0) >> 2]) + HEAPF32[$6 >> 2]);
+      $6 = $6 + 4 | 0;
       $7 = $7 + 8 | 0;
       if (($7 | 0) != (776 | 0)) {
-       continue label1
+       continue label2
       }
-      break label1;
+      break label2;
      };
-     $15 = $15 + 388 | 0;
-     $11 = ($10 | 0) == ($13 | 0);
-     $13 = $13 + 1 | 0;
-     if (!$11) {
-      continue label2
+     $12 = $12 + 388 | 0;
+     $6 = ($9 | 0) == ($14 | 0);
+     $9 = $9 + 1 | 0;
+     if (!$6) {
+      continue label3
      }
-     break label2;
+     break label3;
     };
    }
-   $24 = $24 + 1.0;
-   $8 = $8 + 1 | 0;
-   if (($8 | 0) != (6 | 0)) {
-    continue label3
+   $17 = $17 + 1.0;
+   $15 = $15 + 1 | 0;
+   if (($15 | 0) != (6 | 0)) {
+    continue label4
    }
-   break label3;
+   break label4;
   };
-  $20 = Math_fround($14 | 0);
+  $8 = HEAP32[($0 + 2761416 | 0) >> 2];
+  $6 = 0 - $8 | 0;
+  $22 = Math_fround($19 | 0);
   $7 = HEAP32[($1 + 16 | 0) >> 2];
   $3 = Math_fround($7 | 0);
-  $12 = $3 > $20 ? $20 : $3;
-  $10 = HEAP32[($1 + 12 | 0) >> 2];
-  $3 = Math_fround($10 | 0);
-  if ($12 > $3) {
-   $8 = ($0 + Math_imul($10, 3072) | 0) + 1327104 | 0;
-   $13 = HEAP32[($1 + 8 | 0) >> 2];
-   label5 : while (1) {
-    $11 = HEAP32[($1 + 4 | 0) >> 2];
-    if (($11 | 0) < ($13 | 0)) {
-     $7 = ($11 << 2 | 0) + $8 | 0;
-     $15 = Math_imul($10 >> 3 | 0, 388) + $17 | 0;
-     $25 = Math_fround(Math_fround(($10 & 7 | 0) >>> 0) * Math_fround(.125));
+  $13 = $3 > $22 ? $22 : $3;
+  $16 = $6 & (($8 + HEAP32[($1 + 12 | 0) >> 2] | 0) - 1 | 0) | 0;
+  $3 = Math_fround($16 | 0);
+  if ($13 > $3) {
+   $24 = $0 + 1327104 | 0;
+   $9 = HEAP32[($1 + 8 | 0) >> 2];
+   label6 : while (1) {
+    $6 = (($8 + HEAP32[($1 + 4 | 0) >> 2] | 0) - 1 | 0) & (0 - $8 | 0) | 0;
+    if (($6 | 0) < ($9 | 0)) {
+     $14 = Math_imul($16, 3072) + $24 | 0;
+     $15 = Math_imul($16 >> 3 | 0, 388) + $11 | 0;
+     $25 = Math_fround(Math_fround(($16 & 7 | 0) >>> 0) * Math_fround(.125));
      $3 = Math_fround(Math_fround($3 - HEAPF32[($1 + 1568 | 0) >> 2]) / HEAPF32[($1 + 1576 | 0) >> 2]);
-     $19 = Math_fround($3 * $3);
-     $23 = HEAPF32[($1 + 1572 | 0) >> 2];
-     $21 = HEAPF32[($1 + 1564 | 0) >> 2];
-     label4 : while (1) {
-      $6 = HEAP32[$7 >> 2];
-      $3 = Math_fround(($6 & 255 | 0) >>> 0);
-      $5 = Math_fround((($6 >>> 8 | 0) & 255 | 0) >>> 0);
-      $9 = Math_fround((($6 >>> 16 | 0) & 255 | 0) >>> 0);
-      $4 = $5 > $9 ? $5 : $9;
-      $12 = $3 > $4 ? $3 : $4;
-      $4 = Math_fround(Math_fround($12 + Math_fround(-17.0)) / Math_fround(46.0));
+     $21 = Math_fround($3 * $3);
+     $26 = HEAPF32[($1 + 1572 | 0) >> 2];
+     $23 = HEAPF32[($1 + 1564 | 0) >> 2];
+     label5 : while (1) {
+      $12 = ($6 << 2 | 0) + $14 | 0;
+      $7 = HEAP32[$12 >> 2];
+      $3 = Math_fround(($7 & 255 | 0) >>> 0);
+      $5 = Math_fround((($7 >>> 8 | 0) & 255 | 0) >>> 0);
+      $10 = Math_fround((($7 >>> 16 | 0) & 255 | 0) >>> 0);
+      $4 = $5 > $10 ? $5 : $10;
+      $13 = $3 > $4 ? $3 : $4;
+      $4 = Math_fround(Math_fround($13 + Math_fround(-17.0)) / Math_fround(46.0));
       $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
       $4 = $4 > Math_fround(1.0) ? Math_fround(1.0) : $4;
-      $16 = Math_fround(Math_fround($4 * $4) * Math_fround(Math_fround(3.0) - Math_fround($4 + $4)));
-      $4 = Math_fround(Math_fround(Math_fround($11 | 0) - $21) / $23);
-      $4 = Math_fround(Math_fround(Math_fround(Math_fround($4 * $4) + $19) + Math_fround(-.949999988079071)) / Math_fround(.06999999284744263));
+      $18 = Math_fround(Math_fround($4 * $4) * Math_fround(Math_fround(3.0) - Math_fround($4 + $4)));
+      $4 = Math_fround(Math_fround(Math_fround($6 | 0) - $23) / $26);
+      $4 = Math_fround(Math_fround(Math_fround(Math_fround($4 * $4) + $21) + Math_fround(-.949999988079071)) / Math_fround(.06999999284744263));
       $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
       $4 = $4 > Math_fround(1.0) ? Math_fround(1.0) : $4;
-      $16 = Math_fround($16 * Math_fround(Math_fround(1.0) - Math_fround(Math_fround($4 * $4) * Math_fround(Math_fround(3.0) - Math_fround($4 + $4)))));
-      $4 = $5 < $9 ? $5 : $9;
-      $4 = Math_fround(Math_fround(Math_fround(Math_fround($12 - ($3 < $4 ? $3 : $4)) / Math_fround($12 + Math_fround(1.0))) + Math_fround(-.12999999523162842)) / Math_fround(.3700000047683716));
+      $18 = Math_fround($18 * Math_fround(Math_fround(1.0) - Math_fround(Math_fround($4 * $4) * Math_fround(Math_fround(3.0) - Math_fround($4 + $4)))));
+      $4 = $5 < $10 ? $5 : $10;
+      $4 = Math_fround(Math_fround(Math_fround(Math_fround($13 - ($3 < $4 ? $3 : $4)) / Math_fround($13 + Math_fround(1.0))) + Math_fround(-.12999999523162842)) / Math_fround(.3700000047683716));
       $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
       $4 = $4 > Math_fround(1.0) ? Math_fround(1.0) : $4;
-      $4 = Math_fround($16 * Math_fround(Math_fround($4 * $4) * Math_fround(Math_fround(3.0) - Math_fround($4 + $4))));
+      $4 = Math_fround($18 * Math_fround(Math_fround($4 * $4) * Math_fround(Math_fround(3.0) - Math_fround($4 + $4))));
       if (!($4 <= Math_fround(0.0))) {
-       $12 = Math_fround($4 * Math_fround(.9599999785423279));
-       $6 = (($11 >> 3 | 0) << 2 | 0) + $15 | 0;
-       $4 = HEAPF32[($6 + 388 | 0) >> 2];
-       $16 = $12;
-       $12 = Math_fround(Math_fround(($11 & 7 | 0) >>> 0) * Math_fround(.125));
-       $26 = Math_fround(Math_fround(Math_fround(HEAPF32[($6 + 392 | 0) >> 2] - $4) * $12) + $4);
-       $4 = HEAPF32[$6 >> 2];
-       $4 = Math_fround(Math_fround(Math_fround(HEAPF32[($6 + 4 | 0) >> 2] - $4) * $12) + $4);
-       $4 = Math_fround(Math_fround($16 * Math_fround(Math_fround(Math_fround($26 - $4) * $25) + $4)) + Math_fround(1.0));
+       $13 = Math_fround($4 * Math_fround(.9599999785423279));
+       $7 = (($6 >> 3 | 0) << 2 | 0) + $15 | 0;
+       $4 = HEAPF32[($7 + 388 | 0) >> 2];
+       $18 = $13;
+       $13 = Math_fround(Math_fround(($6 & 7 | 0) >>> 0) * Math_fround(.125));
+       $27 = Math_fround(Math_fround(Math_fround(HEAPF32[($7 + 392 | 0) >> 2] - $4) * $13) + $4);
+       $4 = HEAPF32[$7 >> 2];
+       $4 = Math_fround(Math_fround(Math_fround(HEAPF32[($7 + 4 | 0) >> 2] - $4) * $13) + $4);
+       $4 = Math_fround(Math_fround($18 * Math_fround(Math_fround(Math_fround($27 - $4) * $25) + $4)) + Math_fround(1.0));
        $5 = Math_fround($4 * $5);
        $5 = $5 < Math_fround(0.0) ? Math_fround(0.0) : $5;
        $3 = Math_fround($4 * $3);
        $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-       $6 = ~~($5 > Math_fround(255.0) ? Math_fround(255.0) : $5) >>> 0 << 8 | 0 | ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 | 0;
-       $3 = Math_fround($4 * $9);
+       $7 = ~~($5 > Math_fround(255.0) ? Math_fround(255.0) : $5) >>> 0 << 8 | 0 | ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 | 0;
+       $3 = Math_fround($4 * $10);
        $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-       HEAP32[$7 >> 2] = $6 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
-       $13 = HEAP32[($1 + 8 | 0) >> 2];
+       HEAP32[$12 >> 2] = $7 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
+       $9 = HEAP32[($1 + 8 | 0) >> 2];
+       $8 = HEAP32[($0 + 2761416 | 0) >> 2];
       }
-      $7 = $7 + 4 | 0;
-      $11 = $11 + 1 | 0;
-      if (($13 | 0) > ($11 | 0)) {
-       continue label4
+      $6 = $6 + $8 | 0;
+      if (($9 | 0) > ($6 | 0)) {
+       continue label5
       }
-      break label4;
+      break label5;
      };
      $7 = HEAP32[($1 + 16 | 0) >> 2];
     }
-    $8 = $8 + 3072 | 0;
     $3 = Math_fround($7 | 0);
-    $12 = $3 > $20 ? $20 : $3;
-    $10 = $10 + 1 | 0;
-    $3 = Math_fround($10 | 0);
-    if ($12 > $3) {
-     continue label5
+    $13 = $3 > $22 ? $22 : $3;
+    $16 = $8 + $16 | 0;
+    $3 = Math_fround($16 | 0);
+    if ($13 > $3) {
+     continue label6
     }
-    break label5;
+    break label6;
    };
+   $6 = 0 - $8 | 0;
   }
-  if (($14 | 0) <= (431 | 0)) {
-   $15 = $0 + 1327104 | 0;
-   $0 = $15 + Math_imul($14, 3072) | 0;
-   $16 = Math_fround($14 - 12 | 0 | 0);
-   $26 = Math_fround((432 - $14 | 0) >>> 0);
-   $17 = $14;
-   label7 : while (1) {
-    $3 = Math_fround(Math_fround($17 - $14 | 0 | 0) / $26);
-    $9 = Math_fround($3 * Math_fround(-.2199999988079071));
+  $11 = $6 & (($8 + $19 | 0) - 1 | 0) | 0;
+  if (($11 | 0) <= (431 | 0)) {
+   $24 = $0 + 1327104 | 0;
+   $18 = Math_fround($19 - 12 | 0 | 0);
+   $27 = Math_fround(432 - $19 | 0 | 0);
+   label8 : while (1) {
+    $3 = Math_fround(Math_fround($11 - $19 | 0 | 0) / $27);
+    $10 = Math_fround($3 * Math_fround(-.2199999988079071));
     $5 = Math_fround($3 / Math_fround(.07999999821186066));
     $5 = $5 < Math_fround(0.0) ? Math_fround(0.0) : $5;
     $5 = $5 > Math_fround(1.0) ? Math_fround(1.0) : $5;
-    $19 = Math_fround(Math_fround($9 + Math_fround(.47999998927116394)) * Math_fround(Math_fround($5 * $5) * Math_fround(Math_fround(3.0) - Math_fround($5 + $5))));
-    $12 = Math_fround($16 + Math_fround($3 * Math_fround(-158.0)));
+    $21 = Math_fround(Math_fround($10 + Math_fround(.47999998927116394)) * Math_fround(Math_fround($5 * $5) * Math_fround(Math_fround(3.0) - Math_fround($5 + $5))));
+    $13 = Math_fround($18 + Math_fround($3 * Math_fround(-158.0)));
     $5 = Math_fround(Math_fround($3 * Math_fround(9.0)) + Math_fround(2.0));
-    $23 = Math_fround($12 - $5);
-    $21 = Math_fround($12 + $5);
-    $25 = Math_fround(Math_fround($17 | 0) * Math_fround(.1599999964237213));
-    $20 = Math_fround($9 + Math_fround(1.0));
-    $13 = 0;
-    $11 = $0;
-    label6 : while (1) {
+    $26 = Math_fround($13 - $5);
+    $23 = Math_fround($13 + $5);
+    $16 = Math_imul($11, 3072) + $24 | 0;
+    $25 = Math_fround(Math_fround($11 | 0) * Math_fround(.1599999964237213));
+    $22 = Math_fround($10 + Math_fround(1.0));
+    $6 = 0;
+    label7 : while (1) {
      $3 = HEAPF32[($1 + 1564 | 0) >> 2];
-     $9 = Math_fround($13 >>> 0);
-     $4 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($9 * Math_fround(.04699999839067459)) + $25))));
-     $3 = Math_fround(Math_fround($4 + $4) + Math_fround($3 + Math_fround(Math_fround($9 - $3) * $20)));
-     $7 = sample($15, $3, $12);
-     $6 = sample($15, Math_fround($5 + $3), $21);
-     $10 = sample($15, Math_fround($3 - $5), $23);
-     $8 = ($6 >>> 16 | 0) & 255 | 0;
-     $3 = Math_fround(Math_fround(Math_fround((($10 >>> 16 | 0) & 255 | 0) - $8 | 0 | 0) * Math_fround(.5)) + Math_fround($8 >>> 0));
+     $10 = Math_fround($6 | 0);
+     $4 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($10 * Math_fround(.04699999839067459)) + $25))));
+     $3 = Math_fround(Math_fround($4 + $4) + Math_fround($3 + Math_fround(Math_fround($10 - $3) * $22)));
+     $7 = sampleReflection($0, $3, $13);
+     $8 = sampleReflection($0, Math_fround($5 + $3), $23);
+     $9 = sampleReflection($0, Math_fround($3 - $5), $26);
+     $14 = ($8 >>> 16 | 0) & 255 | 0;
+     $3 = Math_fround(Math_fround(Math_fround((($9 >>> 16 | 0) & 255 | 0) - $14 | 0 | 0) * Math_fround(.5)) + Math_fround($14 >>> 0));
      $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-     $18 = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0;
-     $8 = ($6 >>> 8 | 0) & 255 | 0;
-     $3 = Math_fround(Math_fround(Math_fround((($10 >>> 8 | 0) & 255 | 0) - $8 | 0 | 0) * Math_fround(.5)) + Math_fround($8 >>> 0));
+     $12 = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0;
+     $14 = ($8 >>> 8 | 0) & 255 | 0;
+     $3 = Math_fround(Math_fround(Math_fround((($9 >>> 8 | 0) & 255 | 0) - $14 | 0 | 0) * Math_fround(.5)) + Math_fround($14 >>> 0));
      $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-     $8 = $18 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 8 | 0) | 0;
-     $6 = $6 & 255 | 0;
-     $3 = Math_fround(Math_fround(Math_fround(($10 & 255 | 0) - $6 | 0 | 0) * Math_fround(.5)) + Math_fround($6 >>> 0));
-     $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-     $6 = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0;
-     $10 = $8 | $6 | 0;
-     $8 = ($7 >>> 16 | 0) & 255 | 0;
-     $3 = Math_fround(Math_fround(Math_fround((($10 >>> 16 | 0) & 255 | 0) - $8 | 0 | 0) * Math_fround(.6499999761581421)) + Math_fround($8 >>> 0));
-     $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-     $8 = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0;
-     $18 = ($10 >>> 8 | 0) & 255 | 0;
-     $10 = ($7 >>> 8 | 0) & 255 | 0;
-     $3 = Math_fround(Math_fround(Math_fround($18 - $10 | 0 | 0) * Math_fround(.6499999761581421)) + Math_fround($10 >>> 0));
-     $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-     $10 = $8 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 8 | 0) | 0;
-     $7 = $7 & 255 | 0;
-     $3 = Math_fround(Math_fround(Math_fround(($6 & 255 | 0) - $7 | 0 | 0) * Math_fround(.6499999761581421)) + Math_fround($7 >>> 0));
+     $12 = $12 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 8 | 0) | 0;
+     $8 = $8 & 255 | 0;
+     $3 = Math_fround(Math_fround(Math_fround(($9 & 255 | 0) - $8 | 0 | 0) * Math_fround(.5)) + Math_fround($8 >>> 0));
      $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
      $8 = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0;
-     $18 = $10 | $8 | 0;
-     $7 = HEAP32[$11 >> 2];
-     $6 = ($7 >>> 8 | 0) & 255 | 0;
-     $10 = $7 & 255 | 0;
-     $3 = Math_fround(Math_fround(($6 + $10 | 0) - 2 | 0 | 0) / Math_fround(18.0));
+     $9 = $12 | $8 | 0;
+     $14 = ($7 >>> 16 | 0) & 255 | 0;
+     $3 = Math_fround(Math_fround(Math_fround((($9 >>> 16 | 0) & 255 | 0) - $14 | 0 | 0) * Math_fround(.6499999761581421)) + Math_fround($14 >>> 0));
+     $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+     $12 = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0;
+     $14 = ($9 >>> 8 | 0) & 255 | 0;
+     $9 = ($7 >>> 8 | 0) & 255 | 0;
+     $3 = Math_fround(Math_fround(Math_fround($14 - $9 | 0 | 0) * Math_fround(.6499999761581421)) + Math_fround($9 >>> 0));
+     $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+     $12 = $12 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 8 | 0) | 0;
+     $7 = $7 & 255 | 0;
+     $3 = Math_fround(Math_fround(Math_fround(($8 & 255 | 0) - $7 | 0 | 0) * Math_fround(.6499999761581421)) + Math_fround($7 >>> 0));
+     $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+     $14 = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0;
+     $15 = $12 | $14 | 0;
+     $12 = ($6 << 2 | 0) + $16 | 0;
+     $7 = HEAP32[$12 >> 2];
+     $8 = ($7 >>> 8 | 0) & 255 | 0;
+     $9 = $7 & 255 | 0;
+     $3 = Math_fround(Math_fround(($8 + $9 | 0) - 2 | 0 | 0) / Math_fround(18.0));
      $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
      $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
-     $3 = Math_fround($19 * Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3))));
-     $9 = Math_fround(Math_fround(Math_fround((($18 >>> 8 | 0) & 255 | 0) - $6 | 0 | 0) * $3) + Math_fround($6 >>> 0));
-     $9 = $9 < Math_fround(0.0) ? Math_fround(0.0) : $9;
-     $6 = ~~($9 > Math_fround(255.0) ? Math_fround(255.0) : $9) >>> 0 << 8 | 0;
-     $9 = Math_fround(Math_fround(Math_fround(($8 & 255 | 0) - $10 | 0 | 0) * $3) + Math_fround($10 >>> 0));
-     $9 = $9 < Math_fround(0.0) ? Math_fround(0.0) : $9;
+     $3 = Math_fround($21 * Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3))));
+     $10 = Math_fround(Math_fround(Math_fround((($15 >>> 8 | 0) & 255 | 0) - $8 | 0 | 0) * $3) + Math_fround($8 >>> 0));
+     $10 = $10 < Math_fround(0.0) ? Math_fround(0.0) : $10;
+     $8 = ~~($10 > Math_fround(255.0) ? Math_fround(255.0) : $10) >>> 0 << 8 | 0;
+     $10 = Math_fround(Math_fround(Math_fround(($14 & 255 | 0) - $9 | 0 | 0) * $3) + Math_fround($9 >>> 0));
+     $10 = $10 < Math_fround(0.0) ? Math_fround(0.0) : $10;
      $7 = ($7 >>> 16 | 0) & 255 | 0;
-     $3 = Math_fround(Math_fround(Math_fround((($18 >>> 16 | 0) & 255 | 0) - $7 | 0 | 0) * $3) + Math_fround($7 >>> 0));
+     $3 = Math_fround(Math_fround(Math_fround((($15 >>> 16 | 0) & 255 | 0) - $7 | 0 | 0) * $3) + Math_fround($7 >>> 0));
      $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-     HEAP32[$11 >> 2] = $6 | ~~($9 > Math_fround(255.0) ? Math_fround(255.0) : $9) >>> 0 | 0 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
-     $11 = $11 + 4 | 0;
-     $13 = $13 + 1 | 0;
-     if (($13 | 0) != (768 | 0)) {
-      continue label6
+     HEAP32[$12 >> 2] = ~~($10 > Math_fround(255.0) ? Math_fround(255.0) : $10) >>> 0 | $8 | 0 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
+     $7 = HEAP32[($0 + 2761416 | 0) >> 2];
+     $6 = $6 + $7 | 0;
+     if (($6 | 0) < (768 | 0)) {
+      continue label7
      }
-     break label6;
+     break label7;
     };
-    $0 = $0 + 3072 | 0;
-    $17 = $17 + 1 | 0;
-    if (($17 | 0) != (432 | 0)) {
-     continue label7
+    $11 = $7 + $11 | 0;
+    if (($11 | 0) < (432 | 0)) {
+     continue label8
     }
-    break label7;
+    break label8;
    };
   }
  }
 
  function water($0, $1, $2) {
-  var $3 = Math_fround(0), $4 = Math_fround(0), $5 = 0, $6 = 0.0, $7 = Math_fround(0), $8 = Math_fround(0), $9 = 0, $10 = 0, $11 = 0, $12 = 0, $13 = 0, $14 = 0, $15 = Math_fround(0), $16 = 0, $17 = Math_fround(0), $18 = 0, $19 = 0, $20 = Math_fround(0), $21 = 0, $22 = 0, $23 = 0, $24 = 0, $25 = 0.0, $26 = 0.0, $27 = 0.0, $28 = 0.0, $29 = 0.0, $30 = 0.0, $31 = Math_fround(0), $32 = 0.0, $33 = Math_fround(0), $34 = 0.0, $35 = Math_fround(0), $36 = Math_fround(0), $37 = Math_fround(0), $38 = Math_fround(0), $39 = Math_fround(0), $40 = Math_fround(0), $41 = Math_fround(0);
+  var $3 = Math_fround(0), $4 = 0, $5 = Math_fround(0), $6 = Math_fround(0), $7 = Math_fround(0), $8 = 0, $9 = 0, $10 = 0, $11 = 0.0, $12 = 0, $13 = 0, $14 = 0, $15 = Math_fround(0), $16 = 0, $17 = 0, $18 = Math_fround(0), $19 = 0, $20 = 0, $21 = Math_fround(0), $22 = 0, $23 = 0, $24 = 0, $25 = 0.0, $26 = 0.0, $27 = 0.0, $28 = 0.0, $29 = 0.0, $30 = 0.0, $31 = Math_fround(0), $32 = 0.0, $33 = Math_fround(0), $34 = 0.0, $35 = Math_fround(0), $36 = Math_fround(0), $37 = Math_fround(0), $38 = Math_fround(0), $39 = Math_fround(0), $40 = Math_fround(0), $41 = 0, $42 = Math_fround(0), $43 = Math_fround(0), $44 = 0;
   block1 : {
    block : {
     if (HEAP32[($0 + 2761404 | 0) >> 2]) {
@@ -2910,26 +3139,31 @@ function asmFunc(imports) {
    }
    $3 = HEAPF32[($0 + 3176768 | 0) >> 2];
   }
-  $9 = 28;
-  $21 = $1 + 28 | 0;
-  $10 = 432;
+  $9 = HEAP32[($0 + 2761416 | 0) >> 2];
+  $16 = $9 << 1 | 0;
+  $17 = 432;
+  $4 = 0;
+  $19 = $1 + 28 | 0;
+  $12 = $19;
   label : while (1) {
-   $13 = HEAPU16[($1 + $9 | 0) >> 1];
-   $10 = $10 >>> 0 < $13 >>> 0 ? $10 : $13;
-   $9 = $9 + 2 | 0;
-   if (($9 | 0) != (1564 | 0)) {
+   $8 = HEAPU16[$12 >> 1];
+   $17 = $8 >>> 0 > $17 >>> 0 ? $17 : $8;
+   $12 = $12 + $16 | 0;
+   $4 = $4 + $9 | 0;
+   if (($4 | 0) < (768 | 0)) {
     continue label
    }
    break label;
   };
-  if ($10 >>> 0 <= 431 >>> 0) {
-   $4 = Math_fround(Math_fround(($3 > Math_fround(1.2999999523162842) ? Math_fround(1.2999999523162842) : $3) * Math_fround(61.0)) + Math_fround(132.0));
-   $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-   $9 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0;
-   $22 = $9 & 255 | 0;
-   $23 = ($9 >>> 8 | 0) & 198 | 0 | 57 | 0;
-   $19 = $0 + 1327104 | 0;
-   $16 = $19 + Math_imul($10, 3072) | 0;
+  $12 = $17 - 1 | 0;
+  $14 = ($12 + $9 | 0) & (0 - $9 | 0) | 0;
+  if (($14 | 0) <= (431 | 0)) {
+   $7 = Math_fround(Math_fround(($3 > Math_fround(1.2999999523162842) ? Math_fround(1.2999999523162842) : $3) * Math_fround(61.0)) + Math_fround(132.0));
+   $7 = $7 < Math_fround(0.0) ? Math_fround(0.0) : $7;
+   $4 = ~~($7 > Math_fround(255.0) ? Math_fround(255.0) : $7) >>> 0;
+   $22 = $4 & 255 | 0;
+   $23 = ($4 >>> 8 | 0) & 198 | 0 | 57 | 0;
+   $20 = $0 + 1327104 | 0;
    $24 = $0 + 2671408 | 0;
    $25 = $2 * -.44723;
    $26 = $2 * .31831;
@@ -2937,113 +3171,162 @@ function asmFunc(imports) {
    $28 = $2 * -.23714;
    $29 = $2 * .27056;
    $30 = $2 * -.17507;
-   $20 = Math_fround(($10 - 1 | 0) >>> 0);
-   $31 = Math_fround((432 - $10 | 0) >>> 0);
+   $31 = Math_fround((432 - $17 | 0) >>> 0);
+   $21 = Math_fround($12 >>> 0);
    $2 = -$2;
    $32 = $2 * .33104;
    $33 = Math_fround($3 * Math_fround(8.0));
    $34 = $2 * .17507;
-   $14 = $10;
    label2 : while (1) {
-    $2 = +($14 >>> 0);
-    $6 = $2 * .03358 + $30;
-    $4 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($6 - Math_floor($6)) * Math_fround(6.2831854820251465)))));
-    $6 = $2 * .07639 + $29;
-    $8 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($6 - Math_floor($6)) * Math_fround(6.2831854820251465)))));
-    $6 = $2 * .04934 + $28;
-    $7 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($6 - Math_floor($6)) * Math_fround(6.2831854820251465)))));
-    $15 = HEAPF32[($1 + 1564 | 0) >> 2];
-    $6 = $2 * .05252 + $27;
-    $17 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($6 - Math_floor($6)) * Math_fround(6.2831854820251465)))));
-    $3 = Math_fround(Math_fround(($14 - $10 | 0) >>> 0) / $31);
+    $3 = Math_fround(Math_fround($14 - $17 | 0 | 0) / $31);
+    $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
     $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
-    $6 = $2 * .13846 + $26;
-    $17 = Math_fround(Math_fround(Math_fround($3 * Math_fround(6.0)) * Math_fround(sinf(Math_fround(Math_fround(Math_fround($6 - Math_floor($6)) * Math_fround(6.2831854820251465)))))) + Math_fround(Math_fround($17 * Math_fround(Math_fround($3 * Math_fround(16.0)) + Math_fround(5.0))) + Math_fround($15 + Math_fround($3 * Math_fround(10.0)))));
-    $35 = Math_fround(Math_fround($3 + Math_fround(.36000001430511475)) * Math_fround(Math_fround($4 * Math_fround(2.5999999046325684)) + Math_fround($8 * Math_fround(1.2000000476837158))));
-    $15 = Math_fround($14 >>> 0);
-    $6 = $32 + +Math_fround(Math_fround(Math_fround($3 * Math_fround(-.18000000715255737)) + Math_fround(1.149999976158142)) * $15) / 6.2831853;
+    $2 = +($14 | 0);
+    $11 = $2 * .03358 + $30;
+    $5 = Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($11 - Math_floor($11)) * Math_fround(6.2831854820251465))))) * Math_fround(2.5999999046325684));
+    $11 = $2 * .07639 + $29;
+    $35 = Math_fround(Math_fround($3 + Math_fround(.36000001430511475)) * Math_fround($5 + Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($11 - Math_floor($11)) * Math_fround(6.2831854820251465))))) * Math_fround(1.2000000476837158))));
+    $11 = $2 * .04934 + $28;
+    $7 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($11 - Math_floor($11)) * Math_fround(6.2831854820251465)))));
+    $15 = HEAPF32[($1 + 1564 | 0) >> 2];
+    $11 = $2 * .05252 + $27;
+    $5 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($11 - Math_floor($11)) * Math_fround(6.2831854820251465)))));
+    $11 = $2 * .13846 + $26;
+    $36 = Math_fround(Math_fround(Math_fround($3 * Math_fround(6.0)) * Math_fround(sinf(Math_fround(Math_fround(Math_fround($11 - Math_floor($11)) * Math_fround(6.2831854820251465)))))) + Math_fround(Math_fround($5 * Math_fround(Math_fround($3 * Math_fround(16.0)) + Math_fround(5.0))) + Math_fround($15 + Math_fround($3 * Math_fround(10.0)))));
+    $18 = Math_fround($14 | 0);
+    $11 = $32 + +Math_fround(Math_fround(Math_fround($3 * Math_fround(-.18000000715255737)) + Math_fround(1.149999976158142)) * $18) / 6.2831853;
     $2 = $2 * .28011 + $25;
-    $36 = Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($6 - Math_floor($6)) * Math_fround(6.2831854820251465))))) + Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($2 - Math_floor($2)) * Math_fround(6.2831854820251465))))) * Math_fround(.47999998927116394)));
-    $37 = Math_fround(Math_fround($3 * Math_fround(-.46000000834465027)) + Math_fround(1.0));
-    $38 = Math_fround($33 + Math_fround(Math_fround($3 * Math_fround(47.0)) + Math_fround(12.0)));
-    $39 = Math_fround($7 * Math_fround(.7099999785423279));
-    $40 = Math_fround($15 * Math_fround(.1599999964237213));
-    $13 = 0;
-    $41 = Math_fround($3 * Math_fround(-54.0));
-    $18 = $16;
-    $9 = $21;
+    $37 = Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($11 - Math_floor($11)) * Math_fround(6.2831854820251465))))) + Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($2 - Math_floor($2)) * Math_fround(6.2831854820251465))))) * Math_fround(.47999998927116394)));
+    $38 = Math_fround(Math_fround($3 * Math_fround(-.46000000834465027)) + Math_fround(1.0));
+    $39 = Math_fround($33 + Math_fround(Math_fround($3 * Math_fround(47.0)) + Math_fround(12.0)));
+    $40 = Math_fround($7 * Math_fround(.7099999785423279));
+    $41 = Math_imul($14, 3072) + $20 | 0;
+    $42 = Math_fround($18 * Math_fround(.1599999964237213));
+    $12 = 0;
+    $43 = Math_fround($3 * Math_fround(-54.0));
     label1 : while (1) {
-     $5 = $14 - HEAPU16[$9 >> 1] | 0;
-     if (($5 | 0) > (0 | 0)) {
-      $3 = Math_fround(Math_fround($5 >>> 0) / Math_fround(6.0));
+     $4 = $14 - HEAPU16[(($12 << 1 | 0) + $19 | 0) >> 1] | 0;
+     if (($4 | 0) > (0 | 0)) {
+      $3 = Math_fround(Math_fround($4 >>> 0) / Math_fround(6.0));
       $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
-      $3 = Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)));
-      $4 = Math_fround($13 >>> 0);
-      $5 = sample($0, Math_fround(Math_fround($35 * $3) + $4), Math_fround(Math_fround($39 * $3) + $15));
-      $7 = Math_fround($4 - $17);
-      $8 = Math_fround($7 / $38);
+      $7 = Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)));
+      $3 = Math_fround(Math_fround($40 * $7) + $18);
+      $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+      $5 = $3 > Math_fround(430.9989929199219) ? Math_fround(430.9989929199219) : $3;
+      $16 = ~~$5;
+      $15 = Math_fround($12 | 0);
+      $3 = Math_fround(Math_fround($35 * $7) + $15);
+      $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+      $3 = $3 > Math_fround(766.9990234375) ? Math_fround(766.9990234375) : $3;
+      $13 = ~~$3;
+      $4 = (Math_imul($16, 3072) + $0 | 0) + ($13 << 2 | 0) | 0;
+      $8 = HEAP32[($4 + 3076 | 0) >> 2];
+      $9 = HEAP32[($4 + 3072 | 0) >> 2];
+      $10 = ($9 >>> 8 | 0) & 255 | 0;
+      $3 = Math_fround($3 - Math_fround($13 | 0));
+      $6 = Math_fround(Math_fround(Math_fround((($8 >>> 8 | 0) & 255 | 0) - $10 | 0 | 0) * $3) + Math_fround($10 >>> 0));
+      $6 = $6 < Math_fround(0.0) ? Math_fround(0.0) : $6;
+      $10 = ~~($6 > Math_fround(255.0) ? Math_fround(255.0) : $6) >>> 0 << 8 | 0;
+      $13 = ($9 >>> 16 | 0) & 255 | 0;
+      $6 = Math_fround(Math_fround(Math_fround((($8 >>> 16 | 0) & 255 | 0) - $13 | 0 | 0) * $3) + Math_fround($13 >>> 0));
+      $6 = $6 < Math_fround(0.0) ? Math_fround(0.0) : $6;
+      $10 = $10 | (~~($6 > Math_fround(255.0) ? Math_fround(255.0) : $6) >>> 0 << 16 | 0) | 0;
+      $13 = $8 & 255 | 0;
+      $8 = $9 & 255 | 0;
+      $6 = Math_fround(Math_fround(Math_fround($13 - $8 | 0 | 0) * $3) + Math_fround($8 >>> 0));
+      $6 = $6 < Math_fround(0.0) ? Math_fround(0.0) : $6;
+      $9 = ~~($6 > Math_fround(255.0) ? Math_fround(255.0) : $6) >>> 0;
+      $13 = $10 | $9 | 0;
+      $8 = HEAP32[($4 + 4 | 0) >> 2];
+      $4 = HEAP32[$4 >> 2];
+      $10 = ($4 >>> 8 | 0) & 255 | 0;
+      $6 = Math_fround(Math_fround(Math_fround((($8 >>> 8 | 0) & 255 | 0) - $10 | 0 | 0) * $3) + Math_fround($10 >>> 0));
+      $6 = $6 < Math_fround(0.0) ? Math_fround(0.0) : $6;
+      $44 = ~~($6 > Math_fround(255.0) ? Math_fround(255.0) : $6) >>> 0 << 8 | 0;
+      $10 = ($4 >>> 16 | 0) & 255 | 0;
+      $6 = Math_fround(Math_fround(Math_fround((($8 >>> 16 | 0) & 255 | 0) - $10 | 0 | 0) * $3) + Math_fround($10 >>> 0));
+      $6 = $6 < Math_fround(0.0) ? Math_fround(0.0) : $6;
+      $4 = $4 & 255 | 0;
+      $3 = Math_fround(Math_fround(Math_fround(($8 & 255 | 0) - $4 | 0 | 0) * $3) + Math_fround($4 >>> 0));
+      $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+      $4 = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0;
+      $8 = $44 | (~~($6 > Math_fround(255.0) ? Math_fround(255.0) : $6) >>> 0 << 16 | 0) | 0 | $4 | 0;
+      $10 = ($8 >>> 16 | 0) & 255 | 0;
+      $3 = Math_fround($5 - Math_fround($16 | 0));
+      $5 = Math_fround(Math_fround(Math_fround((($13 >>> 16 | 0) & 255 | 0) - $10 | 0 | 0) * $3) + Math_fround($10 >>> 0));
+      $5 = $5 < Math_fround(0.0) ? Math_fround(0.0) : $5;
+      $10 = ~~($5 > Math_fround(255.0) ? Math_fround(255.0) : $5) >>> 0 << 16 | 0;
+      $8 = ($8 >>> 8 | 0) & 255 | 0;
+      $5 = Math_fround(Math_fround(Math_fround((($13 >>> 8 | 0) & 255 | 0) - $8 | 0 | 0) * $3) + Math_fround($8 >>> 0));
+      $5 = $5 < Math_fround(0.0) ? Math_fround(0.0) : $5;
+      $4 = $4 & 255 | 0;
+      $3 = Math_fround(Math_fround(Math_fround(($9 & 255 | 0) - $4 | 0 | 0) * $3) + Math_fround($4 >>> 0));
+      $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+      $8 = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0;
+      $4 = $10 | (~~($5 > Math_fround(255.0) ? Math_fround(255.0) : $5) >>> 0 << 8 | 0) | 0 | $8 | 0;
+      $5 = Math_fround($15 - $36);
+      $3 = Math_fround($5 / $39);
       block4 : {
-       if (!(Math_fround(Math_abs($8)) < Math_fround(2.200000047683716))) {
+       if (!(Math_fround(Math_abs($3)) < Math_fround(2.200000047683716))) {
         break block4
        }
-       if (!$10) {
+       if (!$17) {
         break block4
        }
-       $11 = ($5 >>> 16 | 0) & 255 | 0;
-       $8 = Math_fround(Math_fround($8 * $8) * Math_fround(256.0));
-       $8 = Math_fround($37 * Math_fround($3 * HEAPF32[((~~($8 > Math_fround(4096.0) ? Math_fround(4096.0) : $8) << 2 | 0) + $24 | 0) >> 2]));
-       $3 = Math_fround($41 + Math_fround(HEAPF32[($1 + 1568 | 0) >> 2] + Math_fround(-8.0)));
+       $9 = ($4 >>> 16 | 0) & 255 | 0;
+       $3 = Math_fround(Math_fround($3 * $3) * Math_fround(256.0));
+       $6 = Math_fround($38 * Math_fround($7 * HEAPF32[((~~($3 > Math_fround(4096.0) ? Math_fround(4096.0) : $3) << 2 | 0) + $24 | 0) >> 2]));
+       $16 = 0 - HEAP32[($0 + 2761416 | 0) >> 2] | 0;
+       $3 = Math_fround($43 + Math_fround(HEAPF32[($1 + 1568 | 0) >> 2] + Math_fround(-8.0)));
        $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-       $12 = Math_imul(~~($3 > $20 ? $20 : $3), 3072) + $19 | 0;
-       $3 = Math_fround(Math_fround($7 * Math_fround(.8100000023841858)) + HEAPF32[($1 + 1564 | 0) >> 2]);
+       $10 = Math_imul($16 & ~~($3 > $21 ? $21 : $3) | 0, 3072) + $20 | 0;
+       $3 = Math_fround(Math_fround($5 * Math_fround(.8100000023841858)) + HEAPF32[($1 + 1564 | 0) >> 2]);
        $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-       $8 = Math_fround($8 * Math_fround(Math_fround(Math_fround(Math_fround(HEAPU8[($12 + (~~($3 > Math_fround(767.0) ? Math_fround(767.0) : $3) << 2 | 0) | 0) >> 0] >>> 0) * Math_fround(.4399999976158142)) / Math_fround(255.0)) + Math_fround(.44999998807907104)));
-       $2 = $34 + +Math_fround(Math_fround($4 * Math_fround(.027000000700354576)) + $40) / 6.2831853;
-       $4 = Math_fround(Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($2 - Math_floor($2)) * Math_fround(6.2831854820251465))))) * Math_fround(.3400000035762787)) + $36);
-       $3 = Math_fround(Math_fround($4 + Math_fround(.3199999928474426)) / Math_fround(1.1399999856948853));
-       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-       $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
-       $3 = Math_fround($8 * Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3))));
-       $7 = Math_fround(Math_fround(Math_fround($23 - $11 | 0 | 0) * $3) + Math_fround($11 >>> 0));
-       $7 = $7 < Math_fround(0.0) ? Math_fround(0.0) : $7;
-       $12 = ~~($7 > Math_fround(255.0) ? Math_fround(255.0) : $7) >>> 0 << 16 | 0;
-       $11 = ($5 >>> 8 | 0) & 255 | 0;
-       $7 = Math_fround(Math_fround(Math_fround($22 - $11 | 0 | 0) * $3) + Math_fround($11 >>> 0));
-       $7 = $7 < Math_fround(0.0) ? Math_fround(0.0) : $7;
-       $5 = $5 & 255 | 0;
-       $3 = Math_fround(Math_fround(Math_fround(253 - $5 | 0 | 0) * $3) + Math_fround($5 >>> 0));
-       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-       $5 = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0;
-       $11 = $12 | (~~($7 > Math_fround(255.0) ? Math_fround(255.0) : $7) >>> 0 << 8 | 0) | 0 | $5 | 0;
-       $12 = ($11 >>> 8 | 0) & 255 | 0;
-       $3 = Math_fround(Math_fround($4 + Math_fround(-.6700000166893005)) / Math_fround(.5999999642372131));
+       $7 = Math_fround($6 * Math_fround(Math_fround(Math_fround(Math_fround(HEAPU8[($10 + (($16 & ~~($3 > Math_fround(767.0) ? Math_fround(767.0) : $3) | 0) << 2 | 0) | 0) >> 0] >>> 0) * Math_fround(.4399999976158142)) / Math_fround(255.0)) + Math_fround(.44999998807907104)));
+       $2 = $34 + +Math_fround(Math_fround($15 * Math_fround(.027000000700354576)) + $42) / 6.2831853;
+       $15 = Math_fround(Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($2 - Math_floor($2)) * Math_fround(6.2831854820251465))))) * Math_fround(.3400000035762787)) + $37);
+       $3 = Math_fround(Math_fround($15 + Math_fround(.3199999928474426)) / Math_fround(1.1399999856948853));
        $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
        $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
-       $3 = Math_fround(Math_fround($8 * Math_fround(.6299999952316284)) * Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3))));
-       $4 = Math_fround(Math_fround(Math_fround(215 - $12 | 0 | 0) * $3) + Math_fround($12 >>> 0));
-       $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-       $12 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 8 | 0;
-       $5 = $5 & 255 | 0;
-       $4 = Math_fround(Math_fround(Math_fround(($5 ^ 255 | 0) >>> 0) * $3) + Math_fround($5 >>> 0));
-       $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-       $5 = ($11 >>> 16 | 0) & 255 | 0;
-       $3 = Math_fround(Math_fround(Math_fround(132 - $5 | 0 | 0) * $3) + Math_fround($5 >>> 0));
+       $3 = Math_fround($7 * Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3))));
+       $5 = Math_fround(Math_fround(Math_fround($23 - $9 | 0 | 0) * $3) + Math_fround($9 >>> 0));
+       $5 = $5 < Math_fround(0.0) ? Math_fround(0.0) : $5;
+       $9 = ~~($5 > Math_fround(255.0) ? Math_fround(255.0) : $5) >>> 0 << 16 | 0;
+       $4 = ($4 >>> 8 | 0) & 255 | 0;
+       $5 = Math_fround(Math_fround(Math_fround($22 - $4 | 0 | 0) * $3) + Math_fround($4 >>> 0));
+       $5 = $5 < Math_fround(0.0) ? Math_fround(0.0) : $5;
+       $4 = $8 & 255 | 0;
+       $3 = Math_fround(Math_fround(Math_fround(253 - $4 | 0 | 0) * $3) + Math_fround($4 >>> 0));
        $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-       $5 = $12 | ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 | 0 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
+       $4 = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0;
+       $8 = $9 | (~~($5 > Math_fround(255.0) ? Math_fround(255.0) : $5) >>> 0 << 8 | 0) | 0 | $4 | 0;
+       $9 = ($8 >>> 8 | 0) & 255 | 0;
+       $3 = Math_fround(Math_fround($15 + Math_fround(-.6700000166893005)) / Math_fround(.5999999642372131));
+       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+       $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
+       $3 = Math_fround(Math_fround($7 * Math_fround(.6299999952316284)) * Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3))));
+       $7 = Math_fround(Math_fround(Math_fround(215 - $9 | 0 | 0) * $3) + Math_fround($9 >>> 0));
+       $7 = $7 < Math_fround(0.0) ? Math_fround(0.0) : $7;
+       $9 = ~~($7 > Math_fround(255.0) ? Math_fround(255.0) : $7) >>> 0 << 8 | 0;
+       $4 = $4 & 255 | 0;
+       $7 = Math_fround(Math_fround(Math_fround(($4 ^ 255 | 0) >>> 0) * $3) + Math_fround($4 >>> 0));
+       $7 = $7 < Math_fround(0.0) ? Math_fround(0.0) : $7;
+       $4 = ($8 >>> 16 | 0) & 255 | 0;
+       $3 = Math_fround(Math_fround(Math_fround(132 - $4 | 0 | 0) * $3) + Math_fround($4 >>> 0));
+       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+       $4 = $9 | ~~($7 > Math_fround(255.0) ? Math_fround(255.0) : $7) >>> 0 | 0 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0;
       }
-      HEAP32[$18 >> 2] = $5;
+      HEAP32[(($12 << 2 | 0) + $41 | 0) >> 2] = $4 | -16777216 | 0;
      }
-     $18 = $18 + 4 | 0;
-     $9 = $9 + 2 | 0;
-     $13 = $13 + 1 | 0;
-     if (($13 | 0) != (768 | 0)) {
+     $4 = HEAP32[($0 + 2761416 | 0) >> 2];
+     $12 = $12 + $4 | 0;
+     if (($12 | 0) < (768 | 0)) {
       continue label1
      }
      break label1;
     };
-    $16 = $16 + 3072 | 0;
-    $14 = $14 + 1 | 0;
-    if (($14 | 0) != (432 | 0)) {
+    $14 = $4 + $14 | 0;
+    if (($14 | 0) < (432 | 0)) {
      continue label2
     }
     break label2;
@@ -3052,65 +3335,116 @@ function asmFunc(imports) {
  }
 
  function displace($0, $1, $2) {
-  var $3 = Math_fround(0), $4 = 0, $5 = Math_fround(0), $6 = 0, $7 = 0, $8 = Math_fround(0), $9 = 0, $10 = 0, $11 = 0.0, $12 = Math_fround(0), $13 = 0, $14 = Math_fround(0), $15 = Math_fround(0), $16 = Math_fround(0), wasm2js_i32$0 = 0, wasm2js_i32$1 = 0;
+  var $3 = Math_fround(0), $4 = Math_fround(0), $5 = 0, $6 = 0, $7 = 0, $8 = 0, $9 = 0, $10 = 0, $11 = Math_fround(0), $12 = 0, $13 = Math_fround(0), $14 = 0.0, $15 = Math_fround(0), $16 = 0, $17 = 0, $18 = 0, $19 = 0, $20 = Math_fround(0), $21 = Math_fround(0), $22 = Math_fround(0), $23 = 0;
   block2 : {
    block1 : {
     if ((HEAP32[$1 >> 2] | 0) == (7 | 0)) {
-     $11 = $2 * .23714 + -.035;
+     $14 = $2 * .23714 + -.035;
      $2 = $2 * .47428 + .097;
-     $8 = Math_fround(Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($11 - Math_floor($11)) * Math_fround(6.2831854820251465))))) * Math_fround(.6600000262260437)) + Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($2 - Math_floor($2)) * Math_fround(6.2831854820251465))))) * Math_fround(.27000001072883606)));
+     $13 = Math_fround(Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($14 - Math_floor($14)) * Math_fround(6.2831854820251465))))) * Math_fround(.6600000262260437)) + Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($2 - Math_floor($2)) * Math_fround(6.2831854820251465))))) * Math_fround(.27000001072883606)));
      break block1;
     }
-    $4 = $0 + 2671408 | 0;
+    $10 = $0 + 2671408 | 0;
     $2 = $2 * .0625 + .4;
     $3 = Math_fround($2 - Math_floor($2));
-    $5 = Math_fround(Math_fround($3 + Math_fround(-.6140000224113464)) / Math_fround(.008999999612569809));
-    $5 = Math_fround(Math_fround($5 * $5) * Math_fround(256.0));
+    $4 = Math_fround(Math_fround($3 + Math_fround(-.6140000224113464)) / Math_fround(.008999999612569809));
+    $4 = Math_fround(Math_fround($4 * $4) * Math_fround(256.0));
     $3 = Math_fround(Math_fround($3 + Math_fround(-.6000000238418579)) / Math_fround(.00800000037997961));
     $3 = Math_fround(Math_fround($3 * $3) * Math_fround(256.0));
-    $8 = Math_fround(Math_fround(HEAPF32[($4 + (~~($5 > Math_fround(4096.0) ? Math_fround(4096.0) : $5) << 2 | 0) | 0) >> 2] * Math_fround(-.5099999904632568)) + HEAPF32[((~~($3 > Math_fround(4096.0) ? Math_fround(4096.0) : $3) << 2 | 0) + $4 | 0) >> 2]);
+    $13 = Math_fround(Math_fround(HEAPF32[($10 + (~~($4 > Math_fround(4096.0) ? Math_fround(4096.0) : $4) << 2 | 0) | 0) >> 2] * Math_fround(-.5099999904632568)) + HEAPF32[((~~($3 > Math_fround(4096.0) ? Math_fround(4096.0) : $3) << 2 | 0) + $10 | 0) >> 2]);
    }
-   if (Math_fround(Math_abs($8)) < Math_fround(.017999999225139618)) {
+   if (Math_fround(Math_abs($13)) < Math_fround(.017999999225139618)) {
     break block2
    }
-   $7 = HEAP32[($1 + 12 | 0) >> 2];
-   $6 = HEAP32[($1 + 16 | 0) >> 2];
-   if (($7 | 0) >= ($6 | 0)) {
+   $5 = HEAP32[($0 + 2761416 | 0) >> 2];
+   $12 = (($5 + HEAP32[($1 + 12 | 0) >> 2] | 0) - 1 | 0) & (0 - $5 | 0) | 0;
+   $8 = HEAP32[($1 + 16 | 0) >> 2];
+   if (($12 | 0) >= ($8 | 0)) {
     break block2
    }
-   $13 = $0 + 2671408 | 0;
-   $9 = ($0 + Math_imul($7, 3072) | 0) + 1327104 | 0;
-   $10 = HEAP32[($1 + 8 | 0) >> 2];
+   $17 = $0 + 1327104 | 0;
+   $18 = $0 + 2671408 | 0;
+   $6 = HEAP32[($1 + 8 | 0) >> 2];
    label1 : while (1) {
-    $4 = HEAP32[($1 + 4 | 0) >> 2];
-    if (($4 | 0) < ($10 | 0)) {
-     $6 = ($4 << 2 | 0) + $9 | 0;
-     $12 = Math_fround($7 | 0);
-     $3 = Math_fround(Math_fround($12 - HEAPF32[($1 + 1568 | 0) >> 2]) / HEAPF32[($1 + 1576 | 0) >> 2]);
-     $14 = Math_fround($3 * $3);
-     $15 = HEAPF32[($1 + 1572 | 0) >> 2];
-     $16 = HEAPF32[($1 + 1564 | 0) >> 2];
+    $10 = (($5 + HEAP32[($1 + 4 | 0) >> 2] | 0) - 1 | 0) & (0 - $5 | 0) | 0;
+    if (($10 | 0) < ($6 | 0)) {
+     $19 = Math_imul($12, 3072) + $17 | 0;
+     $15 = Math_fround($12 | 0);
+     $3 = Math_fround(Math_fround($15 - HEAPF32[($1 + 1568 | 0) >> 2]) / HEAPF32[($1 + 1576 | 0) >> 2]);
+     $20 = Math_fround($3 * $3);
+     $21 = HEAPF32[($1 + 1572 | 0) >> 2];
+     $22 = HEAPF32[($1 + 1564 | 0) >> 2];
      label : while (1) {
-      $5 = Math_fround($4 | 0);
-      $3 = Math_fround(Math_fround($5 - $16) / $15);
-      $3 = Math_fround(Math_fround(Math_fround($3 * $3) + $14) * Math_fround(256.0));
-      $3 = HEAPF32[((~~($3 > Math_fround(4096.0) ? Math_fround(4096.0) : $3) << 2 | 0) + $13 | 0) >> 2];
+      $4 = Math_fround($10 | 0);
+      $3 = Math_fround(Math_fround($4 - $22) / $21);
+      $3 = Math_fround(Math_fround(Math_fround($3 * $3) + $20) * Math_fround(256.0));
+      $3 = HEAPF32[((~~($3 > Math_fround(4096.0) ? Math_fround(4096.0) : $3) << 2 | 0) + $18 | 0) >> 2];
       if (!($3 < Math_fround(.02500000037252903))) {
-       (wasm2js_i32$0 = $6, wasm2js_i32$1 = sample($0, Math_fround(Math_fround(Math_fround($8 * HEAPF32[($1 + 1580 | 0) >> 2]) * $3) + $5), Math_fround(Math_fround(Math_fround($8 * HEAPF32[($1 + 1584 | 0) >> 2]) * $3) + $12))), HEAP32[wasm2js_i32$0 >> 2] = wasm2js_i32$1;
-       $10 = HEAP32[($1 + 8 | 0) >> 2];
+       $11 = Math_fround(Math_fround(Math_fround($13 * HEAPF32[($1 + 1584 | 0) >> 2]) * $3) + $15);
+       $11 = $11 < Math_fround(0.0) ? Math_fround(0.0) : $11;
+       $11 = $11 > Math_fround(430.9989929199219) ? Math_fround(430.9989929199219) : $11;
+       $16 = ~~$11;
+       $3 = Math_fround(Math_fround(Math_fround($13 * HEAPF32[($1 + 1580 | 0) >> 2]) * $3) + $4);
+       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+       $3 = $3 > Math_fround(766.9990234375) ? Math_fround(766.9990234375) : $3;
+       $9 = ~~$3;
+       $5 = (Math_imul($16, 3072) + $0 | 0) + ($9 << 2 | 0) | 0;
+       $6 = HEAP32[($5 + 3076 | 0) >> 2];
+       $8 = HEAP32[($5 + 3072 | 0) >> 2];
+       $7 = ($8 >>> 8 | 0) & 255 | 0;
+       $3 = Math_fround($3 - Math_fround($9 | 0));
+       $4 = Math_fround(Math_fround(Math_fround((($6 >>> 8 | 0) & 255 | 0) - $7 | 0 | 0) * $3) + Math_fround($7 >>> 0));
+       $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
+       $7 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 8 | 0;
+       $9 = ($8 >>> 16 | 0) & 255 | 0;
+       $4 = Math_fround(Math_fround(Math_fround((($6 >>> 16 | 0) & 255 | 0) - $9 | 0 | 0) * $3) + Math_fround($9 >>> 0));
+       $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
+       $7 = $7 | (~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 16 | 0) | 0;
+       $9 = $6 & 255 | 0;
+       $6 = $8 & 255 | 0;
+       $4 = Math_fround(Math_fround(Math_fround($9 - $6 | 0 | 0) * $3) + Math_fround($6 >>> 0));
+       $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
+       $8 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0;
+       $9 = $7 | $8 | 0;
+       $6 = HEAP32[($5 + 4 | 0) >> 2];
+       $5 = HEAP32[$5 >> 2];
+       $7 = ($5 >>> 8 | 0) & 255 | 0;
+       $4 = Math_fround(Math_fround(Math_fround((($6 >>> 8 | 0) & 255 | 0) - $7 | 0 | 0) * $3) + Math_fround($7 >>> 0));
+       $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
+       $23 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 8 | 0;
+       $7 = ($5 >>> 16 | 0) & 255 | 0;
+       $4 = Math_fround(Math_fround(Math_fround((($6 >>> 16 | 0) & 255 | 0) - $7 | 0 | 0) * $3) + Math_fround($7 >>> 0));
+       $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
+       $5 = $5 & 255 | 0;
+       $3 = Math_fround(Math_fround(Math_fround(($6 & 255 | 0) - $5 | 0 | 0) * $3) + Math_fround($5 >>> 0));
+       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+       $5 = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0;
+       $6 = $23 | (~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 16 | 0) | 0 | $5 | 0;
+       $7 = ($6 >>> 8 | 0) & 255 | 0;
+       $3 = Math_fround($11 - Math_fround($16 | 0));
+       $4 = Math_fround(Math_fround(Math_fround((($9 >>> 8 | 0) & 255 | 0) - $7 | 0 | 0) * $3) + Math_fround($7 >>> 0));
+       $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
+       $7 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 8 | 0;
+       $5 = $5 & 255 | 0;
+       $4 = Math_fround(Math_fround(Math_fround(($8 & 255 | 0) - $5 | 0 | 0) * $3) + Math_fround($5 >>> 0));
+       $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
+       $5 = ($6 >>> 16 | 0) & 255 | 0;
+       $3 = Math_fround(Math_fround(Math_fround((($9 >>> 16 | 0) & 255 | 0) - $5 | 0 | 0) * $3) + Math_fround($5 >>> 0));
+       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+       HEAP32[(($10 << 2 | 0) + $19 | 0) >> 2] = $7 | ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 | 0 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
+       $6 = HEAP32[($1 + 8 | 0) >> 2];
+       $5 = HEAP32[($0 + 2761416 | 0) >> 2];
       }
-      $6 = $6 + 4 | 0;
-      $4 = $4 + 1 | 0;
-      if (($10 | 0) > ($4 | 0)) {
+      $10 = $5 + $10 | 0;
+      if (($6 | 0) > ($10 | 0)) {
        continue label
       }
       break label;
      };
-     $6 = HEAP32[($1 + 16 | 0) >> 2];
+     $8 = HEAP32[($1 + 16 | 0) >> 2];
     }
-    $9 = $9 + 3072 | 0;
-    $7 = $7 + 1 | 0;
-    if (($6 | 0) > ($7 | 0)) {
+    $12 = $5 + $12 | 0;
+    if (($8 | 0) > ($12 | 0)) {
      continue label1
     }
     break label1;
@@ -3119,7 +3453,7 @@ function asmFunc(imports) {
  }
 
  function glint($0, $1, $2) {
-  var $3 = Math_fround(0), $4 = Math_fround(0), $5 = 0, $6 = 0, $7 = 0, $8 = 0, $9 = 0, $10 = 0.0, $11 = Math_fround(0), $12 = 0, $13 = 0, $14 = Math_fround(0), $15 = Math_fround(0), $16 = Math_fround(0), $17 = Math_fround(0), $18 = Math_fround(0), $19 = Math_fround(0), $20 = Math_fround(0);
+  var $3 = Math_fround(0), $4 = Math_fround(0), $5 = 0, $6 = 0, $7 = 0, $8 = 0, $9 = 0, $10 = 0.0, $11 = Math_fround(0), $12 = 0, $13 = 0, $14 = Math_fround(0), $15 = 0, $16 = Math_fround(0), $17 = Math_fround(0), $18 = Math_fround(0), $19 = Math_fround(0), $20 = 0, $21 = Math_fround(0), $22 = Math_fround(0);
   $10 = $2 * .17825;
   $3 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($10 - Math_floor($10)) * Math_fround(6.2831854820251465)))));
   $2 = $2 * .38356;
@@ -3129,63 +3463,65 @@ function asmFunc(imports) {
   } else {
    $11 = Math_fround(.800000011920929)
   }
-  $6 = HEAP32[($1 + 12 | 0) >> 2];
-  $5 = HEAP32[($1 + 16 | 0) >> 2];
-  if (($6 | 0) < ($5 | 0)) {
+  $5 = HEAP32[($0 + 2761416 | 0) >> 2];
+  $7 = (($5 + HEAP32[($1 + 12 | 0) >> 2] | 0) - 1 | 0) & (0 - $5 | 0) | 0;
+  $8 = HEAP32[($1 + 16 | 0) >> 2];
+  if (($7 | 0) < ($8 | 0)) {
    $12 = $0 + 2671408 | 0;
-   $9 = ($0 + Math_imul($6, 3072) | 0) + 1327104 | 0;
-   $0 = HEAP32[($1 + 8 | 0) >> 2];
+   $13 = $0 + 1327104 | 0;
+   $6 = HEAP32[($1 + 8 | 0) >> 2];
    $14 = Math_fround(Math_fround(Math_fround($4 * Math_fround(.5400000214576721)) + $3) * Math_fround(-5.0));
    label1 : while (1) {
-    $7 = HEAP32[($1 + 4 | 0) >> 2];
-    if (($7 | 0) < ($0 | 0)) {
-     $5 = ($7 << 2 | 0) + $9 | 0;
-     $3 = Math_fround(Math_fround($6 | 0) - HEAPF32[($1 + 1568 | 0) >> 2]);
+    $9 = (($5 + HEAP32[($1 + 4 | 0) >> 2] | 0) - 1 | 0) & (0 - $5 | 0) | 0;
+    if (($9 | 0) < ($6 | 0)) {
+     $15 = Math_imul($7, 3072) + $13 | 0;
+     $3 = Math_fround(Math_fround($7 | 0) - HEAPF32[($1 + 1568 | 0) >> 2]);
      $4 = Math_fround($3 / HEAPF32[($1 + 1576 | 0) >> 2]);
-     $15 = Math_fround($4 * $4);
-     $16 = HEAPF32[($1 + 1572 | 0) >> 2];
-     $17 = HEAPF32[($1 + 1564 | 0) >> 2];
-     $18 = Math_fround($3 * Math_fround(-.20999999344348907));
+     $16 = Math_fround($4 * $4);
+     $17 = HEAPF32[($1 + 1572 | 0) >> 2];
+     $18 = HEAPF32[($1 + 1564 | 0) >> 2];
+     $19 = Math_fround($3 * Math_fround(-.20999999344348907));
      label : while (1) {
-      $4 = Math_fround(Math_fround($7 | 0) - $17);
-      $3 = Math_fround(Math_fround($14 + Math_fround($18 + $4)) / Math_fround(3.4000000953674316));
+      $5 = ($9 << 2 | 0) + $15 | 0;
+      $20 = $5;
+      $4 = Math_fround(Math_fround($9 | 0) - $18);
+      $3 = Math_fround(Math_fround($14 + Math_fround($19 + $4)) / Math_fround(3.4000000953674316));
       $3 = Math_fround(Math_fround($3 * $3) * Math_fround(256.0));
-      $19 = Math_fround(Math_fround(HEAPF32[((~~($3 > Math_fround(4096.0) ? Math_fround(4096.0) : $3) << 2 | 0) + $12 | 0) >> 2] * Math_fround(1.399999976158142)) + Math_fround(.15000000596046448));
-      $8 = HEAP32[$5 >> 2];
-      $0 = $8 & 255 | 0;
-      $3 = Math_fround(Math_fround($0 - 65 | 0 | 0) / Math_fround(120.0));
+      $21 = Math_fround(Math_fround(HEAPF32[((~~($3 > Math_fround(4096.0) ? Math_fround(4096.0) : $3) << 2 | 0) + $12 | 0) >> 2] * Math_fround(1.399999976158142)) + Math_fround(.15000000596046448));
+      $6 = HEAP32[$5 >> 2];
+      $5 = $6 & 255 | 0;
+      $3 = Math_fround(Math_fround($5 - 65 | 0 | 0) / Math_fround(120.0));
       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
       $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
-      $20 = Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)));
-      $3 = Math_fround($4 / $16);
-      $3 = Math_fround(Math_fround(Math_fround($3 * $3) + $15) * Math_fround(256.0));
+      $22 = Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)));
+      $3 = Math_fround($4 / $17);
+      $3 = Math_fround(Math_fround(Math_fround($3 * $3) + $16) * Math_fround(256.0));
       $4 = HEAPF32[((~~($3 > Math_fround(4096.0) ? Math_fround(4096.0) : $3) << 2 | 0) + $12 | 0) >> 2];
-      $13 = ($8 >>> 16 | 0) & 255 | 0;
-      $3 = Math_fround(Math_fround(Math_fround(Math_fround($0 - $13 | 0 | 0) / Math_fround(($0 + 1 | 0) >>> 0)) + Math_fround(-.36000001430511475)) / Math_fround(.3999999761581421));
+      $8 = ($6 >>> 16 | 0) & 255 | 0;
+      $3 = Math_fround(Math_fround(Math_fround(Math_fround($5 - $8 | 0 | 0) / Math_fround(($5 + 1 | 0) >>> 0)) + Math_fround(-.36000001430511475)) / Math_fround(.3999999761581421));
       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
       $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
-      $3 = Math_fround($19 * Math_fround($11 * Math_fround($20 * Math_fround($4 * Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)))))));
-      $4 = Math_fround(Math_fround($3 * Math_fround(83.0)) + Math_fround((($8 >>> 8 | 0) & 255 | 0) >>> 0));
+      $3 = Math_fround($21 * Math_fround($11 * Math_fround($22 * Math_fround($4 * Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)))))));
+      $4 = Math_fround(Math_fround($3 * Math_fround(83.0)) + Math_fround((($6 >>> 8 | 0) & 255 | 0) >>> 0));
       $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-      $8 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 8 | 0;
-      $4 = Math_fround(Math_fround($3 * Math_fround(94.0)) + Math_fround($0 >>> 0));
+      $6 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 8 | 0;
+      $4 = Math_fround(Math_fround($3 * Math_fround(94.0)) + Math_fround($5 >>> 0));
       $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-      $3 = Math_fround(Math_fround($3 * Math_fround(56.0)) + Math_fround($13 >>> 0));
+      $3 = Math_fround(Math_fround($3 * Math_fround(56.0)) + Math_fround($8 >>> 0));
       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-      HEAP32[$5 >> 2] = $8 | ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 | 0 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
-      $5 = $5 + 4 | 0;
-      $7 = $7 + 1 | 0;
-      $0 = HEAP32[($1 + 8 | 0) >> 2];
-      if (($7 | 0) < ($0 | 0)) {
+      HEAP32[$20 >> 2] = $6 | ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 | 0 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
+      $5 = HEAP32[($0 + 2761416 | 0) >> 2];
+      $9 = $9 + $5 | 0;
+      $6 = HEAP32[($1 + 8 | 0) >> 2];
+      if (($9 | 0) < ($6 | 0)) {
        continue label
       }
       break label;
      };
-     $5 = HEAP32[($1 + 16 | 0) >> 2];
+     $8 = HEAP32[($1 + 16 | 0) >> 2];
     }
-    $9 = $9 + 3072 | 0;
-    $6 = $6 + 1 | 0;
-    if (($5 | 0) > ($6 | 0)) {
+    $7 = $5 + $7 | 0;
+    if (($8 | 0) > ($7 | 0)) {
      continue label1
     }
     break label1;
@@ -3194,273 +3530,390 @@ function asmFunc(imports) {
  }
 
  function contours($0, $1, $2) {
-  var $3 = Math_fround(0), $4 = Math_fround(0), $5 = 0, $6 = 0, $7 = Math_fround(0), $8 = Math_fround(0), $9 = Math_fround(0), $10 = 0.0, $11 = 0, $12 = 0, $13 = 0.0, $14 = Math_fround(0), $15 = Math_fround(0), $16 = 0, $17 = 0.0, $18 = 0, $19 = Math_fround(0), $20 = 0, $21 = 0, $22 = 0, $23 = 0, $24 = Math_fround(0), $25 = 0, $26 = 0, $27 = 0, $28 = 0, $29 = 0, $30 = 0.0, $31 = 0.0, $32 = 0.0, $33 = Math_fround(0), $34 = 0, wasm2js_i32$0 = 0, wasm2js_f32$0 = Math_fround(0);
-  $23 = __stack_pointer - 176 | 0;
-  __stack_pointer = $23;
-  $10 = $2 * .0625;
-  $17 = $10 + $10;
-  $14 = HEAPF32[($1 + 1576 | 0) >> 2];
-  $8 = HEAPF32[($1 + 1568 | 0) >> 2];
-  $15 = HEAPF32[($1 + 1572 | 0) >> 2];
-  $9 = HEAPF32[($1 + 1564 | 0) >> 2];
+  var $3 = Math_fround(0), $4 = Math_fround(0), $5 = Math_fround(0), $6 = Math_fround(0), $7 = 0, $8 = Math_fround(0), $9 = 0, $10 = 0, $11 = 0, $12 = 0, $13 = Math_fround(0), $14 = 0.0, $15 = 0.0, $16 = 0, $17 = 0.0, $18 = Math_fround(0), $19 = 0, $20 = 0, $21 = 0, $22 = 0, $23 = 0, $24 = 0, $25 = Math_fround(0), $26 = Math_fround(0), $27 = Math_fround(0), $28 = Math_fround(0), $29 = Math_fround(0), $30 = 0, $31 = Math_fround(0), $32 = Math_fround(0), $33 = 0, $34 = Math_fround(0), $35 = Math_fround(0), $36 = Math_fround(0), $37 = Math_fround(0), $38 = Math_fround(0), $39 = Math_fround(0), $40 = Math_fround(0), $41 = Math_fround(0), $42 = Math_fround(0), $43 = 0, $44 = 0.0, $45 = 0.0, $46 = 0.0, $47 = Math_fround(0), $48 = Math_fround(0), $49 = Math_fround(0), $50 = Math_fround(0), $51 = Math_fround(0), $52 = Math_fround(0), $53 = Math_fround(0), $54 = Math_fround(0), $55 = Math_fround(0), $56 = Math_fround(0), $57 = Math_fround(0), $58 = Math_fround(0), $59 = Math_fround(0), $60 = Math_fround(0), $61 = Math_fround(0), $62 = Math_fround(0), $63 = 0, $64 = 0, $65 = 0, $66 = 0, wasm2js_i32$0 = 0, wasm2js_f32$0 = Math_fround(0);
+  $7 = __stack_pointer - 176 | 0;
+  __stack_pointer = $7;
+  $17 = $2 * .0625;
+  $14 = $17 + $17;
+  $8 = HEAPF32[($1 + 1576 | 0) >> 2];
+  $5 = HEAPF32[($1 + 1568 | 0) >> 2];
+  $18 = HEAPF32[($1 + 1572 | 0) >> 2];
+  $6 = HEAPF32[($1 + 1564 | 0) >> 2];
+  $20 = HEAP32[($0 + 2761416 | 0) >> 2];
   $2 = 0.0;
-  $11 = 0;
-  $5 = 0;
+  $10 = -3;
+  $12 = 0;
   label : while (1) {
    $4 = HEAPF32[($1 + 1564 | 0) >> 2];
    $3 = HEAPF32[($1 + 1572 | 0) >> 2];
-   $6 = $11 + $23 | 0;
-   $13 = $17 + $2 * .39;
-   (wasm2js_i32$0 = $6, wasm2js_f32$0 = Math_fround(Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($13 - Math_floor($13)) * Math_fround(6.2831854820251465))))) * Math_fround(18.0)) + Math_fround($4 + Math_fround(Math_fround($3 * Math_fround($5 - 3 | 0 | 0)) * Math_fround(.10999999940395355))))), HEAPF32[wasm2js_i32$0 >> 2] = wasm2js_f32$0;
-   $12 = $5 & 1 | 0;
-   $13 = $10 * +(($12 | 2 | 0) >>> 0) + $2 * .391;
-   $4 = Math_fround($13 - Math_floor($13));
-   HEAPF32[($6 + 4 | 0) >> 2] = Math_fround(Math_fround(HEAPF32[($1 + 1568 | 0) >> 2] + Math_fround(-6.0)) + Math_fround(Math_fround($4 * HEAPF32[($1 + 1576 | 0) >> 2]) * Math_fround(-.8999999761581421)));
-   $13 = $2 * .21 + $17;
-   (wasm2js_i32$0 = $6 + 8 | 0, wasm2js_f32$0 = Math_fround(Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($13 - Math_floor($13)) * Math_fround(6.2831854820251465))))) * Math_fround(6.0)) + Math_fround(Math_fround($4 * Math_fround(17.0)) + Math_fround(22.0)))), HEAPF32[wasm2js_i32$0 >> 2] = wasm2js_f32$0;
+   $9 = $7 + $12 | 0;
+   $15 = $14 + $2 * .39;
+   (wasm2js_i32$0 = $9, wasm2js_f32$0 = Math_fround(Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($15 - Math_floor($15)) * Math_fround(6.2831854820251465))))) * Math_fround(18.0)) + Math_fround($4 + Math_fround(Math_fround($3 * Math_fround($10 | 0)) * Math_fround(.10999999940395355))))), HEAPF32[wasm2js_i32$0 >> 2] = wasm2js_f32$0;
+   $11 = ($10 - 1 | 0) & 1 | 0;
+   $15 = $17 * +(($11 | 2 | 0) >>> 0) + $2 * .391;
+   $4 = Math_fround($15 - Math_floor($15));
+   HEAPF32[($9 + 4 | 0) >> 2] = Math_fround(Math_fround(HEAPF32[($1 + 1568 | 0) >> 2] + Math_fround(-6.0)) + Math_fround(Math_fround($4 * HEAPF32[($1 + 1576 | 0) >> 2]) * Math_fround(-.8999999761581421)));
+   $15 = $2 * .21 + $14;
+   (wasm2js_i32$0 = $9 + 8 | 0, wasm2js_f32$0 = Math_fround(Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($15 - Math_floor($15)) * Math_fround(6.2831854820251465))))) * Math_fround(6.0)) + Math_fround(Math_fround($4 * Math_fround(17.0)) + Math_fround(22.0)))), HEAPF32[wasm2js_i32$0 >> 2] = wasm2js_f32$0;
    $3 = Math_fround($4 / Math_fround(.15000000596046448));
    $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
    $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
    $4 = Math_fround(Math_fround($4 + Math_fround(-.75)) * Math_fround(4.0));
    $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
    $4 = $4 > Math_fround(1.0) ? Math_fround(1.0) : $4;
-   HEAPF32[($6 + 12 | 0) >> 2] = Math_fround(Math_fround(Math_fround(Math_fround(($12 ? 1 : -1) | 0) * Math_fround(2.25)) * Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)))) * Math_fround(Math_fround(1.0) - Math_fround(Math_fround($4 * $4) * Math_fround(Math_fround(3.0) - Math_fround($4 + $4)))));
-   $5 = $5 + 1 | 0;
+   HEAPF32[($9 + 12 | 0) >> 2] = Math_fround(Math_fround(Math_fround(Math_fround(($11 ? 1 : -1) | 0) * Math_fround(2.25)) * Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)))) * Math_fround(Math_fround(1.0) - Math_fround(Math_fround($4 * $4) * Math_fround(Math_fround(3.0) - Math_fround($4 + $4)))));
+   $12 = $12 + 16 | 0;
    $2 = $2 + 1.0;
-   $11 = $11 + 16 | 0;
-   if (($11 | 0) != (112 | 0)) {
+   $10 = $10 + 1 | 0;
+   if (($10 | 0) != (4 | 0)) {
     continue label
    }
    break label;
   };
+  HEAPF32[($7 + 112 | 0) >> 2] = Math_fround(Math_fround(Math_fround(HEAPF32[($1 + 1572 | 0) >> 2] * Math_fround(-2.0)) * Math_fround(.17000000178813934)) + HEAPF32[($1 + 1564 | 0) >> 2]);
+  $4 = HEAPF32[($1 + 1576 | 0) >> 2];
+  $2 = $17 * 3.0;
+  $14 = $2 + 0.0;
+  $3 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($14 - Math_floor($14)) * Math_fround(6.2831854820251465)))));
+  $13 = HEAPF32[($1 + 1572 | 0) >> 2];
+  HEAPF32[($7 + 120 | 0) >> 2] = Math_fround($13 * Math_fround(.08799999952316284));
+  HEAPF32[($7 + 116 | 0) >> 2] = Math_fround(Math_fround($4 * Math_fround(.47999998927116394)) * Math_fround(Math_fround($3 * Math_fround(.12999999523162842)) + Math_fround(.949999988079071)));
+  HEAPF32[($7 + 124 | 0) >> 2] = Math_fround(HEAPF32[($1 + 1564 | 0) >> 2] - Math_fround($13 * Math_fround(.17000000178813934)));
+  $4 = HEAPF32[($1 + 1576 | 0) >> 2];
+  $14 = $17 * 4.0;
+  $15 = $14 + .27;
+  $3 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($15 - Math_floor($15)) * Math_fround(6.2831854820251465)))));
+  $13 = HEAPF32[($1 + 1572 | 0) >> 2];
+  HEAPF32[($7 + 132 | 0) >> 2] = Math_fround($13 * Math_fround(.10099999606609344));
+  HEAPF32[($7 + 128 | 0) >> 2] = Math_fround(Math_fround($4 * Math_fround(.7799999713897705)) * Math_fround(Math_fround($3 * Math_fround(.12999999523162842)) + Math_fround(.949999988079071)));
+  HEAPF32[($7 + 136 | 0) >> 2] = Math_fround(Math_fround(Math_fround($13 * Math_fround(0.0)) * Math_fround(.17000000178813934)) + HEAPF32[($1 + 1564 | 0) >> 2]);
+  $4 = HEAPF32[($1 + 1576 | 0) >> 2];
+  $15 = $2 + .54;
+  $3 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($15 - Math_floor($15)) * Math_fround(6.2831854820251465)))));
+  $13 = HEAPF32[($1 + 1572 | 0) >> 2];
+  HEAPF32[($7 + 144 | 0) >> 2] = Math_fround($13 * Math_fround(.11400000005960464));
+  HEAPF32[($7 + 140 | 0) >> 2] = Math_fround($4 * Math_fround(Math_fround($3 * Math_fround(.12999999523162842)) + Math_fround(.949999988079071)));
+  HEAPF32[($7 + 148 | 0) >> 2] = Math_fround(Math_fround($13 * Math_fround(.17000000178813934)) + HEAPF32[($1 + 1564 | 0) >> 2]);
+  $3 = HEAPF32[($1 + 1576 | 0) >> 2];
+  $14 = $14 + .81;
+  $13 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($14 - Math_floor($14)) * Math_fround(6.2831854820251465)))));
   $4 = HEAPF32[($1 + 1572 | 0) >> 2];
-  $2 = 0.0;
-  $5 = -2;
-  $6 = $23 + 112 | 0;
-  $11 = 65584;
-  label1 : while (1) {
-   HEAPF32[$6 >> 2] = Math_fround(Math_fround(Math_fround($4 * Math_fround($5 | 0)) * Math_fround(.17000000178813934)) + HEAPF32[($1 + 1564 | 0) >> 2]);
-   $3 = HEAPF32[($1 + 1576 | 0) >> 2];
-   $12 = $5 + 2 | 0;
-   $17 = $10 * +((($12 & 1 | 0) + 3 | 0) >>> 0) + $2 * .27;
-   $7 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($17 - Math_floor($17)) * Math_fround(6.2831854820251465)))));
-   $4 = HEAPF32[($1 + 1572 | 0) >> 2];
-   HEAPF32[($6 + 8 | 0) >> 2] = Math_fround(Math_fround(Math_fround(Math_fround(($12 >>> 0 < 3 >>> 0 ? $12 : $5 - 1 | 0) >>> 0) * Math_fround(.013000000268220901)) + Math_fround(.08799999952316284)) * $4);
-   HEAPF32[($6 + 4 | 0) >> 2] = Math_fround(Math_fround($3 * HEAPF32[$11 >> 2]) * Math_fround(Math_fround($7 * Math_fround(.12999999523162842)) + Math_fround(.949999988079071)));
-   $11 = $11 + 4 | 0;
-   $6 = $6 + 12 | 0;
-   $2 = $2 + 1.0;
-   $5 = $5 + 1 | 0;
-   if (($5 | 0) != (3 | 0)) {
-    continue label1
-   }
-   break label1;
-  };
-  $4 = Math_fround($15 * Math_fround(.7400000095367432));
-  $3 = Math_fround(Math_fround($9 - $4) * Math_fround(.25));
+  HEAPF32[($7 + 156 | 0) >> 2] = Math_fround($4 * Math_fround(.08799999952316284));
+  HEAPF32[($7 + 152 | 0) >> 2] = Math_fround(Math_fround($3 * Math_fround(.7699999809265137)) * Math_fround(Math_fround($13 * Math_fround(.12999999523162842)) + Math_fround(.949999988079071)));
+  HEAPF32[($7 + 160 | 0) >> 2] = Math_fround(Math_fround(Math_fround($4 + $4) * Math_fround(.17000000178813934)) + HEAPF32[($1 + 1564 | 0) >> 2]);
+  $4 = HEAPF32[($1 + 1576 | 0) >> 2];
+  $2 = $2 + 1.08;
+  $3 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($2 - Math_floor($2)) * Math_fround(6.2831854820251465)))));
+  HEAPF32[($7 + 168 | 0) >> 2] = Math_fround(HEAPF32[($1 + 1572 | 0) >> 2] * Math_fround(.10099999606609344));
+  HEAPF32[($7 + 164 | 0) >> 2] = Math_fround(Math_fround($4 * Math_fround(.47999998927116394)) * Math_fround(Math_fround($3 * Math_fround(.12999999523162842)) + Math_fround(.949999988079071)));
+  $10 = ($20 | 0) == (2 | 0);
+  $9 = ($20 | 0) > (3 | 0);
+  $19 = $9 ? 4 : $10 ? 3 : 2;
+  $4 = Math_fround((768 >>> $19 | 0) >>> 0);
+  $3 = Math_fround($18 * Math_fround(.7400000095367432));
+  $20 = $9 ? 16 : $10 ? 8 : 4;
+  $18 = Math_fround($20 >>> 0);
+  $13 = Math_fround(Math_fround($6 - $3) / $18);
+  $13 = $13 < Math_fround(0.0) ? Math_fround(0.0) : $13;
+  $22 = ~~($4 < $13 ? $4 : $13);
+  $3 = Math_fround(Math_fround(Math_fround($3 + $6) / $18) + Math_fround(1.0));
   $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-  $20 = ~~($3 > Math_fround(192.0) ? Math_fround(192.0) : $3);
-  $4 = Math_fround(Math_fround(Math_fround($4 + $9) * Math_fround(.25)) + Math_fround(1.0));
-  $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-  $25 = ~~($4 > Math_fround(192.0) ? Math_fround(192.0) : $4);
-  $4 = Math_fround(Math_fround($8 + Math_fround($14 * Math_fround(-1.1799999475479126))) * Math_fround(.25));
-  $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-  $18 = ~~($4 > Math_fround(108.0) ? Math_fround(108.0) : $4);
-  $4 = Math_fround(Math_fround(Math_fround($8 + Math_fround(9.0)) * Math_fround(.25)) + Math_fround(1.0));
-  $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-  $26 = ~~($4 > Math_fround(108.0) ? Math_fround(108.0) : $4);
-  if (($18 | 0) <= ($26 | 0)) {
-   $28 = $0 + 2791048 | 0;
-   $13 = $10 * -6.0;
-   $30 = $10 * -3.0;
-   $31 = $10 * -7.0;
-   $32 = $10 * -4.0;
-   $11 = $0 + 2671408 | 0;
-   $21 = $18;
+  $23 = ~~($4 < $3 ? $4 : $3);
+  $4 = Math_fround((432 >>> $19 | 0) >>> 0);
+  $3 = Math_fround(Math_fround($5 + Math_fround($8 * Math_fround(-1.1799999475479126))) / $18);
+  $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+  $16 = ~~($4 < $3 ? $4 : $3);
+  $3 = Math_fround(Math_fround(Math_fround($5 + Math_fround(9.0)) / $18) + Math_fround(1.0));
+  $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+  $24 = ~~($4 < $3 ? $4 : $3);
+  block : {
+   if (($16 | 0) > ($24 | 0)) {
+    break block
+   }
+   if (($22 | 0) > ($23 | 0)) {
+    break block
+   }
+   $33 = $0 + 2791052 | 0;
+   $44 = $17 * -6.0;
+   $45 = $17 * -3.0;
+   $46 = $17 * -7.0;
+   $17 = $17 * -4.0;
+   $12 = $0 + 2671408 | 0;
+   $4 = HEAPF32[($7 + 104 | 0) >> 2];
+   $47 = Math_fround($4 * $4);
+   $4 = HEAPF32[($7 + 88 | 0) >> 2];
+   $48 = Math_fround($4 * $4);
+   $4 = HEAPF32[($7 + 72 | 0) >> 2];
+   $49 = Math_fround($4 * $4);
+   $4 = HEAPF32[($7 + 56 | 0) >> 2];
+   $50 = Math_fround($4 * $4);
+   $4 = HEAPF32[($7 + 40 | 0) >> 2];
+   $51 = Math_fround($4 * $4);
+   $4 = HEAPF32[($7 + 24 | 0) >> 2];
+   $52 = Math_fround($4 * $4);
+   $4 = HEAPF32[($7 + 8 | 0) >> 2];
+   $53 = Math_fround($4 * $4);
+   $54 = HEAPF32[($7 + 108 | 0) >> 2];
+   $13 = HEAPF32[($7 + 100 | 0) >> 2];
+   $25 = HEAPF32[($7 + 96 | 0) >> 2];
+   $55 = HEAPF32[($7 + 92 | 0) >> 2];
+   $26 = HEAPF32[($7 + 84 | 0) >> 2];
+   $27 = HEAPF32[($7 + 80 | 0) >> 2];
+   $56 = HEAPF32[($7 + 76 | 0) >> 2];
+   $29 = HEAPF32[($7 + 68 | 0) >> 2];
+   $34 = HEAPF32[($7 + 64 | 0) >> 2];
+   $57 = HEAPF32[($7 + 60 | 0) >> 2];
+   $35 = HEAPF32[($7 + 52 | 0) >> 2];
+   $36 = HEAPF32[($7 + 48 | 0) >> 2];
+   $58 = HEAPF32[($7 + 44 | 0) >> 2];
+   $37 = HEAPF32[($7 + 36 | 0) >> 2];
+   $38 = HEAPF32[($7 + 32 | 0) >> 2];
+   $59 = HEAPF32[($7 + 28 | 0) >> 2];
+   $39 = HEAPF32[($7 + 20 | 0) >> 2];
+   $40 = HEAPF32[($7 + 16 | 0) >> 2];
+   $60 = HEAPF32[($7 + 12 | 0) >> 2];
+   $41 = HEAPF32[($7 + 4 | 0) >> 2];
+   $42 = HEAPF32[$7 >> 2];
+   $21 = $16;
+   label3 : while (1) {
+    $30 = Math_imul($21, 772) + $33 | 0;
+    $31 = Math_fround($21 << $19 | 0 | 0);
+    $32 = Math_fround($31 - $41);
+    $61 = Math_fround(-$32);
+    $62 = Math_fround($32 * $32);
+    $11 = $22;
+    label2 : while (1) {
+     $5 = $31;
+     $4 = Math_fround($11 << $19 | 0 | 0);
+     $3 = Math_fround($4 - $42);
+     $6 = Math_fround(Math_fround(Math_fround($3 * $3) + $62) / $53);
+     if (!($6 > Math_fround(5.5))) {
+      $4 = Math_fround($6 * Math_fround(256.0));
+      $5 = Math_fround($60 * HEAPF32[((~~($4 > Math_fround(4096.0) ? Math_fround(4096.0) : $4) << 2 | 0) + $12 | 0) >> 2]);
+      $4 = Math_fround(sinf(Math_fround($5)));
+      $6 = Math_fround(cosf(Math_fround($5)));
+      $5 = Math_fround(Math_fround($32 * $6) + Math_fround(Math_fround($3 * $4) + $41));
+      $4 = Math_fround(Math_fround($61 * $4) + Math_fround(Math_fround($3 * $6) + $42));
+     }
+     $3 = Math_fround($4 - $40);
+     $6 = Math_fround($5 - $39);
+     $8 = Math_fround(Math_fround(Math_fround($3 * $3) + Math_fround($6 * $6)) / $52);
+     if (!($8 > Math_fround(5.5))) {
+      $4 = Math_fround($8 * Math_fround(256.0));
+      $5 = Math_fround($59 * HEAPF32[((~~($4 > Math_fround(4096.0) ? Math_fround(4096.0) : $4) << 2 | 0) + $12 | 0) >> 2]);
+      $4 = Math_fround(sinf(Math_fround($5)));
+      $8 = Math_fround(cosf(Math_fround($5)));
+      $5 = Math_fround(Math_fround($6 * $8) + Math_fround(Math_fround($3 * $4) + $39));
+      $4 = Math_fround(Math_fround(Math_fround($3 * $8) + $40) - Math_fround($6 * $4));
+     }
+     $3 = Math_fround($4 - $38);
+     $6 = Math_fround($5 - $37);
+     $8 = Math_fround(Math_fround(Math_fround($3 * $3) + Math_fround($6 * $6)) / $51);
+     if (!($8 > Math_fround(5.5))) {
+      $4 = Math_fround($8 * Math_fround(256.0));
+      $5 = Math_fround($58 * HEAPF32[((~~($4 > Math_fround(4096.0) ? Math_fround(4096.0) : $4) << 2 | 0) + $12 | 0) >> 2]);
+      $4 = Math_fround(sinf(Math_fround($5)));
+      $8 = Math_fround(cosf(Math_fround($5)));
+      $5 = Math_fround(Math_fround($6 * $8) + Math_fround(Math_fround($3 * $4) + $37));
+      $4 = Math_fround(Math_fround(Math_fround($3 * $8) + $38) - Math_fround($6 * $4));
+     }
+     $3 = Math_fround($4 - $36);
+     $6 = Math_fround($5 - $35);
+     $8 = Math_fround(Math_fround(Math_fround($3 * $3) + Math_fround($6 * $6)) / $50);
+     if (!($8 > Math_fround(5.5))) {
+      $4 = Math_fround($8 * Math_fround(256.0));
+      $5 = Math_fround($57 * HEAPF32[((~~($4 > Math_fround(4096.0) ? Math_fround(4096.0) : $4) << 2 | 0) + $12 | 0) >> 2]);
+      $4 = Math_fround(sinf(Math_fround($5)));
+      $8 = Math_fround(cosf(Math_fround($5)));
+      $5 = Math_fround(Math_fround($6 * $8) + Math_fround(Math_fround($3 * $4) + $35));
+      $4 = Math_fround(Math_fround(Math_fround($3 * $8) + $36) - Math_fround($6 * $4));
+     }
+     $3 = Math_fround($4 - $34);
+     $6 = Math_fround($5 - $29);
+     $8 = Math_fround(Math_fround(Math_fround($3 * $3) + Math_fround($6 * $6)) / $49);
+     if (!($8 > Math_fround(5.5))) {
+      $4 = Math_fround($8 * Math_fround(256.0));
+      $5 = Math_fround($56 * HEAPF32[((~~($4 > Math_fround(4096.0) ? Math_fround(4096.0) : $4) << 2 | 0) + $12 | 0) >> 2]);
+      $4 = Math_fround(sinf(Math_fround($5)));
+      $8 = Math_fround(cosf(Math_fround($5)));
+      $5 = Math_fround(Math_fround($6 * $8) + Math_fround(Math_fround($3 * $4) + $29));
+      $4 = Math_fround(Math_fround(Math_fround($3 * $8) + $34) - Math_fround($6 * $4));
+     }
+     $3 = Math_fround($4 - $27);
+     $6 = Math_fround($5 - $26);
+     $8 = Math_fround(Math_fround(Math_fround($3 * $3) + Math_fround($6 * $6)) / $48);
+     if (!($8 > Math_fround(5.5))) {
+      $4 = Math_fround($8 * Math_fround(256.0));
+      $5 = Math_fround($55 * HEAPF32[((~~($4 > Math_fround(4096.0) ? Math_fround(4096.0) : $4) << 2 | 0) + $12 | 0) >> 2]);
+      $4 = Math_fround(sinf(Math_fround($5)));
+      $8 = Math_fround(cosf(Math_fround($5)));
+      $5 = Math_fround(Math_fround($6 * $8) + Math_fround(Math_fround($3 * $4) + $26));
+      $4 = Math_fround(Math_fround(Math_fround($3 * $8) + $27) - Math_fround($6 * $4));
+     }
+     $3 = Math_fround($4 - $25);
+     $6 = Math_fround($5 - $13);
+     $8 = Math_fround(Math_fround(Math_fround($3 * $3) + Math_fround($6 * $6)) / $47);
+     if (!($8 > Math_fround(5.5))) {
+      $4 = Math_fround($8 * Math_fround(256.0));
+      $5 = Math_fround($54 * HEAPF32[((~~($4 > Math_fround(4096.0) ? Math_fround(4096.0) : $4) << 2 | 0) + $12 | 0) >> 2]);
+      $4 = Math_fround(sinf(Math_fround($5)));
+      $8 = Math_fround(cosf(Math_fround($5)));
+      $5 = Math_fround(Math_fround($6 * $8) + Math_fround(Math_fround($3 * $4) + $13));
+      $4 = Math_fround(Math_fround(Math_fround($3 * $8) + $25) - Math_fround($6 * $4));
+     }
+     $3 = Math_fround(Math_fround(HEAPF32[($1 + 1568 | 0) >> 2] - $5) / HEAPF32[($1 + 1576 | 0) >> 2]);
+     $2 = +$3;
+     $14 = $2 * 1.12 + $17;
+     $6 = Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($14 - Math_floor($14)) * Math_fround(6.2831854820251465))))) * Math_fround(15.0));
+     $2 = $2 * 2.15 + $46;
+     $8 = Math_fround($4 - Math_fround($3 * Math_fround($6 + Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($2 - Math_floor($2)) * Math_fround(6.2831854820251465))))) * Math_fround(11.0)))));
+     $2 = 0.0;
+     $6 = Math_fround(0.0);
+     $10 = 0;
+     label1 : while (1) {
+      $9 = $10 + ($7 + 112 | 0) | 0;
+      $4 = Math_fround(Math_fround(HEAPF32[($1 + 1568 | 0) >> 2] - $5) / HEAPF32[($9 + 4 | 0) >> 2]);
+      block8 : {
+       if ($4 <= Math_fround(-.03700000047683716)) {
+        break block8
+       }
+       if ($4 >= Math_fround(1.1200000047683716)) {
+        break block8
+       }
+       $3 = Math_fround(Math_fround($4 + Math_fround(.03799999877810478)) / Math_fround(.07799999415874481));
+       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+       $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
+       $28 = Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)));
+       $3 = Math_fround(Math_fround($4 + Math_fround(-.6600000262260437)) / Math_fround(.4399999976158142));
+       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+       $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
+       $3 = Math_fround($28 * Math_fround(Math_fround(1.0) - Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)))));
+       $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
+       $4 = $4 > Math_fround(1.0) ? Math_fround(1.0) : $4;
+       $14 = +$4;
+       $15 = $2 * .26 + ($14 * 1.18 + $45);
+       $28 = $3;
+       $14 = $2 * .43 + ($14 * 1.63 + $44);
+       $3 = Math_fround(Math_fround($8 - Math_fround(Math_fround(Math_fround($4 * Math_fround(12.0)) * $4) + Math_fround(HEAPF32[$9 >> 2] + Math_fround($4 * Math_fround(Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($15 - Math_floor($15)) * Math_fround(6.2831854820251465))))) * Math_fround(19.0)) + Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($14 - Math_floor($14)) * Math_fround(6.2831854820251465))))) * Math_fround(13.0))))))) / Math_fround(Math_fround(HEAPF32[($9 + 8 | 0) >> 2] * Math_fround(Math_fround($4 * Math_fround(-.800000011920929)) + Math_fround(1.0))) + Math_fround(1.600000023841858)));
+       $3 = Math_fround(Math_fround($3 * $3) * Math_fround(256.0));
+       $6 = Math_fround(Math_fround(Math_fround($28 * HEAPF32[((~~($3 > Math_fround(4096.0) ? Math_fround(4096.0) : $3) << 2 | 0) + $12 | 0) >> 2]) * Math_fround(Math_fround($4 * Math_fround(-.6000000238418579)) + Math_fround(1.0))) + $6);
+      }
+      $2 = $2 + 1.0;
+      $10 = $10 + 12 | 0;
+      if (($10 | 0) != (60 | 0)) {
+       continue label1
+      }
+      break label1;
+     };
+     HEAPF32[(($11 << 2 | 0) + $30 | 0) >> 2] = $6;
+     $10 = ($11 | 0) == ($23 | 0);
+     $11 = $11 + 1 | 0;
+     if (!$10) {
+      continue label2
+     }
+     break label2;
+    };
+    $10 = ($21 | 0) == ($24 | 0);
+    $21 = $21 + 1 | 0;
+    if (!$10) {
+     continue label3
+    }
+    break label3;
+   };
+  }
+  $11 = HEAP32[($0 + 2761416 | 0) >> 2];
+  $16 = (($11 + ($16 << $19 | 0) | 0) - 1 | 0) & (0 - $11 | 0) | 0;
+  $43 = $24 << $19 | 0;
+  if (($16 | 0) < ($43 | 0)) {
+   $21 = $0 + 2671408 | 0;
+   $24 = $0 + 2654208 | 0;
+   $63 = $0 + 1327104 | 0;
+   $33 = $0 + 2655024 | 0;
+   $64 = $0 + 2791052 | 0;
+   $30 = $23 << $19 | 0;
+   $22 = ($22 << $19 | 0) - 1 | 0;
    label5 : while (1) {
-    if (($20 | 0) <= ($25 | 0)) {
-     $16 = Math_imul($21, 772) + $28 | 0;
-     $24 = Math_fround($21 << 2 | 0 | 0);
-     $12 = $20;
+    $10 = ($11 + $22 | 0) & (0 - $11 | 0) | 0;
+    if (($10 | 0) < ($30 | 0)) {
+     $23 = Math_imul($16, 3072) + $63 | 0;
+     $9 = ($16 | 0) / ($20 | 0) | 0;
+     $19 = Math_imul($9, 772) + $64 | 0;
+     $13 = Math_fround(Math_fround($16 - Math_imul($9, $20) | 0 | 0) / $18);
+     $29 = Math_fround($16 | 0);
      label4 : while (1) {
-      $27 = $12 << 2 | 0;
-      $9 = Math_fround($27 | 0);
-      $6 = 0;
-      $7 = $24;
-      label2 : while (1) {
-       $5 = $6 + $23 | 0;
-       $14 = HEAPF32[$5 >> 2];
-       $4 = Math_fround($9 - $14);
-       $15 = HEAPF32[($5 + 4 | 0) >> 2];
-       $3 = Math_fround($7 - $15);
-       $8 = HEAPF32[($5 + 8 | 0) >> 2];
-       $8 = Math_fround(Math_fround(Math_fround($4 * $4) + Math_fround($3 * $3)) / Math_fround($8 * $8));
-       if (!($8 > Math_fround(5.5))) {
-        $7 = Math_fround($8 * Math_fround(256.0));
-        $7 = Math_fround(HEAPF32[($5 + 12 | 0) >> 2] * HEAPF32[((~~($7 > Math_fround(4096.0) ? Math_fround(4096.0) : $7) << 2 | 0) + $11 | 0) >> 2]);
-        $8 = Math_fround(sinf(Math_fround($7)));
-        $9 = Math_fround(cosf(Math_fround($7)));
-        $7 = Math_fround(Math_fround($3 * $9) + Math_fround(Math_fround($4 * $8) + $15));
-        $9 = Math_fround(Math_fround(Math_fround($4 * $9) + $14) - Math_fround($3 * $8));
-       }
-       $6 = $6 + 16 | 0;
-       if (($6 | 0) != (112 | 0)) {
-        continue label2
-       }
-       break label2;
-      };
-      $4 = Math_fround(Math_fround(HEAPF32[($1 + 1568 | 0) >> 2] - $7) / HEAPF32[($1 + 1576 | 0) >> 2]);
-      $2 = +$4;
-      $10 = $2 * 1.12 + $32;
-      $3 = Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($10 - Math_floor($10)) * Math_fround(6.2831854820251465))))) * Math_fround(15.0));
-      $2 = $2 * 2.15 + $31;
-      $9 = Math_fround($9 - Math_fround($4 * Math_fround($3 + Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($2 - Math_floor($2)) * Math_fround(6.2831854820251465))))) * Math_fround(11.0)))));
-      $2 = 0.0;
-      $8 = Math_fround(0.0);
-      $5 = 0;
-      label3 : while (1) {
-       $6 = $5 + ($23 + 112 | 0) | 0;
-       $4 = Math_fround(Math_fround(HEAPF32[($1 + 1568 | 0) >> 2] - $7) / HEAPF32[($6 + 4 | 0) >> 2]);
-       block3 : {
-        if ($4 <= Math_fround(-.03700000047683716)) {
-         break block3
-        }
-        if ($4 >= Math_fround(1.1200000047683716)) {
-         break block3
-        }
-        $3 = Math_fround(Math_fround($4 + Math_fround(.03799999877810478)) / Math_fround(.07799999415874481));
-        $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-        $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
-        $19 = Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)));
-        $3 = Math_fround(Math_fround($4 + Math_fround(-.6600000262260437)) / Math_fround(.4399999976158142));
-        $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-        $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
-        $3 = Math_fround($19 * Math_fround(Math_fround(1.0) - Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)))));
-        $14 = HEAPF32[$6 >> 2];
-        $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-        $4 = $4 > Math_fround(1.0) ? Math_fround(1.0) : $4;
-        $10 = +$4;
-        $17 = $2 * .26 + ($10 * 1.18 + $30);
-        $15 = Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($17 - Math_floor($17)) * Math_fround(6.2831854820251465))))) * Math_fround(19.0));
-        $19 = $3;
-        $10 = $2 * .43 + ($10 * 1.63 + $13);
-        $3 = Math_fround(Math_fround($9 - Math_fround(Math_fround(Math_fround($4 * Math_fround(12.0)) * $4) + Math_fround($14 + Math_fround($4 * Math_fround($15 + Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($10 - Math_floor($10)) * Math_fround(6.2831854820251465))))) * Math_fround(13.0))))))) / Math_fround(Math_fround(HEAPF32[($6 + 8 | 0) >> 2] * Math_fround(Math_fround($4 * Math_fround(-.800000011920929)) + Math_fround(1.0))) + Math_fround(1.600000023841858)));
-        $3 = Math_fround(Math_fround($3 * $3) * Math_fround(256.0));
-        $8 = Math_fround(Math_fround(Math_fround($19 * HEAPF32[((~~($3 > Math_fround(4096.0) ? Math_fround(4096.0) : $3) << 2 | 0) + $11 | 0) >> 2]) * Math_fround(Math_fround($4 * Math_fround(-.6000000238418579)) + Math_fround(1.0))) + $8);
-       }
-       $2 = $2 + 1.0;
-       $5 = $5 + 12 | 0;
-       if (($5 | 0) != (60 | 0)) {
-        continue label3
-       }
-       break label3;
-      };
-      HEAPF32[($16 + $27 | 0) >> 2] = $8;
-      $5 = ($12 | 0) == ($25 | 0);
-      $12 = $12 + 1 | 0;
-      if (!$5) {
+      $12 = ($10 | 0) / ($20 | 0) | 0;
+      $9 = ($12 << 2 | 0) + $19 | 0;
+      $25 = HEAPF32[($9 + 776 | 0) >> 2];
+      $27 = HEAPF32[($9 + 4 | 0) >> 2];
+      $6 = HEAPF32[$9 >> 2];
+      $8 = Math_fround($27 - $6);
+      $5 = Math_fround(Math_fround($10 - Math_imul($12, $20) | 0 | 0) / $18);
+      $4 = Math_fround(Math_fround($8 * $5) + $6);
+      $3 = HEAPF32[($9 + 772 | 0) >> 2];
+      $26 = Math_fround($25 - $3);
+      $4 = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround($26 * $5) + $3) - $4) * $13) + $4);
+      if (!($4 < Math_fround(.007000000216066837))) {
+       $8 = Math_fround(Math_fround(Math_fround(Math_fround($26 - $8) * $13) + $8) / $18);
+       $3 = Math_fround($3 - $6);
+       $3 = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround($25 - $27) - $3) * $5) + $3) / $18);
+       $6 = Math_fround(Math_sqrt(Math_fround(Math_fround($8 * $8) + Math_fround($3 * $3))));
+       $12 = ($10 << 2 | 0) + $23 | 0;
+       $65 = $12;
+       $3 = Math_fround(Math_fround(Math_fround(Math_fround($8 + Math_fround($3 * Math_fround(-.47999998927116394))) / Math_fround($6 + Math_fround(9.999999747378752e-06))) * Math_fround(.699999988079071)) + Math_fround(.4399999976158142));
+       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+       $3 = Math_fround(Math_fround(($3 > Math_fround(1.0) ? Math_fround(1.0) : $3) * Math_fround(.4399999976158142)) + Math_fround(Math_fround($4 * Math_fround(.6000000238418579)) + Math_fround(Math_fround(Math_fround(HEAPF32[($1 + 1568 | 0) >> 2] - $29) * Math_fround(.25999999046325684)) / HEAPF32[($1 + 1576 | 0) >> 2])));
+       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+       $9 = HEAP32[((~~Math_fround(($3 > Math_fround(1.0) ? Math_fround(1.0) : $3) * Math_fround(127.0)) << 2 | 0) + $24 | 0) >> 2];
+       $12 = HEAP32[$12 >> 2];
+       $11 = ($12 >>> 8 | 0) & 255 | 0;
+       $3 = Math_fround($4 * Math_fround(1024.0));
+       $5 = HEAPF32[((~~($3 > Math_fround(4095.0) ? Math_fround(4095.0) : $3) << 2 | 0) + $33 | 0) >> 2];
+       $3 = Math_fround(Math_fround($5 + Math_fround(-.3199999928474426)) / Math_fround(.6000000238418579));
+       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+       $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
+       $31 = Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)));
+       $5 = Math_fround(Math_fround(Math_abs(Math_fround($5 - Math_fround(Math_floor(Math_fround($5 + Math_fround(.5))))))) / Math_fround(Math_fround(Math_fround($6 * Math_fround(38.0)) / Math_fround(Math_fround($4 * Math_fround(4.0)) + Math_fround(1.0))) + Math_fround(9.999999747378752e-05)));
+       $3 = Math_fround(Math_fround($5 + Math_fround(-.23000000417232513)) / Math_fround(.6800000071525574));
+       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+       $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
+       $28 = Math_fround($4 * Math_fround(.04399999976158142));
+       $4 = Math_fround(Math_fround(Math_fround($5 * $5) / Math_fround(6.0)) * Math_fround(256.0));
+       $4 = Math_fround(Math_fround(Math_fround($31 * Math_fround(Math_fround(1.0) - Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3))))) * Math_fround(.9100000262260437)) + Math_fround($28 + Math_fround(HEAPF32[((~~($4 > Math_fround(4096.0) ? Math_fround(4096.0) : $4) << 2 | 0) + $21 | 0) >> 2] * Math_fround(.14000000059604645))));
+       $4 = $4 > Math_fround(1.0) ? Math_fround(1.0) : $4;
+       $3 = Math_fround(Math_fround(Math_fround((($9 >>> 8 | 0) & 255 | 0) - $11 | 0 | 0) * $4) + Math_fround($11 >>> 0));
+       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+       $66 = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 8 | 0;
+       $11 = $12 & 255 | 0;
+       $3 = Math_fround(Math_fround(Math_fround(($9 & 255 | 0) - $11 | 0 | 0) * $4) + Math_fround($11 >>> 0));
+       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+       $11 = ($9 >>> 16 | 0) & 255 | 0;
+       $9 = ($12 >>> 16 | 0) & 255 | 0;
+       $4 = Math_fround(Math_fround(Math_fround($11 - $9 | 0 | 0) * $4) + Math_fround($9 >>> 0));
+       $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
+       HEAP32[$65 >> 2] = $66 | ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 | 0 | (~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
+       $11 = HEAP32[($0 + 2761416 | 0) >> 2];
+      }
+      $10 = $10 + $11 | 0;
+      if (($30 | 0) > ($10 | 0)) {
        continue label4
       }
       break label4;
      };
     }
-    $5 = ($21 | 0) == ($26 | 0);
-    $21 = $21 + 1 | 0;
-    if (!$5) {
+    $16 = $11 + $16 | 0;
+    if (($43 | 0) > ($16 | 0)) {
      continue label5
     }
     break label5;
    };
   }
-  $22 = $18 << 2 | 0;
-  $29 = $26 << 2 | 0;
-  if (($22 | 0) < ($29 | 0)) {
-   $18 = ($0 + (Math_imul($18, 12288) + ($20 << 4 | 0) | 0) | 0) + 1327104 | 0;
-   $21 = $0 + 2671408 | 0;
-   $26 = $0 + 2654208 | 0;
-   $28 = $0 + 2655024 | 0;
-   $0 = $0 + 2791048 | 0;
-   $27 = $25 << 2 | 0;
-   $20 = $20 << 2 | 0;
-   label7 : while (1) {
-    if (($20 | 0) < ($27 | 0)) {
-     $14 = Math_fround(Math_fround(($22 & 3 | 0) >>> 0) * Math_fround(.25));
-     $25 = Math_imul($22 >>> 2 | 0, 772) + $0 | 0;
-     $33 = Math_fround($22 | 0);
-     $11 = $18;
-     $5 = $20;
-     label6 : while (1) {
-      $6 = ($5 & -4 | 0) + $25 | 0;
-      $15 = HEAPF32[($6 + 776 | 0) >> 2];
-      $19 = HEAPF32[($6 + 4 | 0) >> 2];
-      $8 = HEAPF32[$6 >> 2];
-      $9 = Math_fround($19 - $8);
-      $7 = Math_fround(Math_fround(($5 & 3 | 0) >>> 0) * Math_fround(.25));
-      $4 = Math_fround(Math_fround($9 * $7) + $8);
-      $3 = HEAPF32[($6 + 772 | 0) >> 2];
-      $24 = Math_fround($15 - $3);
-      $4 = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround($24 * $7) + $3) - $4) * $14) + $4);
-      if (!($4 < Math_fround(.007000000216066837))) {
-       $9 = Math_fround(Math_fround(Math_fround(Math_fround($24 - $9) * $14) + $9) * Math_fround(.25));
-       $3 = Math_fround($3 - $8);
-       $3 = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround($15 - $19) - $3) * $7) + $3) * Math_fround(.25));
-       $8 = Math_fround(Math_sqrt(Math_fround(Math_fround($9 * $9) + Math_fround($3 * $3))));
-       $3 = Math_fround(Math_fround(Math_fround(Math_fround($9 + Math_fround($3 * Math_fround(-.47999998927116394))) / Math_fround($8 + Math_fround(9.999999747378752e-06))) * Math_fround(.699999988079071)) + Math_fround(.4399999976158142));
-       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-       $3 = Math_fround(Math_fround(($3 > Math_fround(1.0) ? Math_fround(1.0) : $3) * Math_fround(.4399999976158142)) + Math_fround(Math_fround($4 * Math_fround(.6000000238418579)) + Math_fround(Math_fround(Math_fround(HEAPF32[($1 + 1568 | 0) >> 2] - $33) * Math_fround(.25999999046325684)) / HEAPF32[($1 + 1576 | 0) >> 2])));
-       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-       $6 = HEAP32[((~~Math_fround(($3 > Math_fround(1.0) ? Math_fround(1.0) : $3) * Math_fround(127.0)) << 2 | 0) + $26 | 0) >> 2];
-       $12 = HEAP32[$11 >> 2];
-       $16 = ($12 >>> 8 | 0) & 255 | 0;
-       $3 = Math_fround($4 * Math_fround(1024.0));
-       $7 = HEAPF32[((~~($3 > Math_fround(4095.0) ? Math_fround(4095.0) : $3) << 2 | 0) + $28 | 0) >> 2];
-       $3 = Math_fround(Math_fround($7 + Math_fround(-.3199999928474426)) / Math_fround(.6000000238418579));
-       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-       $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
-       $24 = Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)));
-       $7 = Math_fround(Math_fround(Math_abs(Math_fround($7 - Math_fround(Math_floor(Math_fround($7 + Math_fround(.5))))))) / Math_fround(Math_fround(Math_fround($8 * Math_fround(38.0)) / Math_fround(Math_fround($4 * Math_fround(4.0)) + Math_fround(1.0))) + Math_fround(9.999999747378752e-05)));
-       $3 = Math_fround(Math_fround($7 + Math_fround(-.23000000417232513)) / Math_fround(.6800000071525574));
-       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-       $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
-       $19 = Math_fround($4 * Math_fround(.04399999976158142));
-       $4 = Math_fround(Math_fround(Math_fround($7 * $7) / Math_fround(6.0)) * Math_fround(256.0));
-       $4 = Math_fround(Math_fround(Math_fround($24 * Math_fround(Math_fround(1.0) - Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3))))) * Math_fround(.9100000262260437)) + Math_fround($19 + Math_fround(HEAPF32[((~~($4 > Math_fround(4096.0) ? Math_fround(4096.0) : $4) << 2 | 0) + $21 | 0) >> 2] * Math_fround(.14000000059604645))));
-       $4 = $4 > Math_fround(1.0) ? Math_fround(1.0) : $4;
-       $3 = Math_fround(Math_fround(Math_fround((($6 >>> 8 | 0) & 255 | 0) - $16 | 0 | 0) * $4) + Math_fround($16 >>> 0));
-       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-       $34 = ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 8 | 0;
-       $16 = $12 & 255 | 0;
-       $3 = Math_fround(Math_fround(Math_fround(($6 & 255 | 0) - $16 | 0 | 0) * $4) + Math_fround($16 >>> 0));
-       $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-       $16 = ($6 >>> 16 | 0) & 255 | 0;
-       $6 = ($12 >>> 16 | 0) & 255 | 0;
-       $4 = Math_fround(Math_fround(Math_fround($16 - $6 | 0 | 0) * $4) + Math_fround($6 >>> 0));
-       $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-       HEAP32[$11 >> 2] = $34 | ~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 | 0 | (~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
-      }
-      $11 = $11 + 4 | 0;
-      $5 = $5 + 1 | 0;
-      if (($5 | 0) != ($27 | 0)) {
-       continue label6
-      }
-      break label6;
-     };
-    }
-    $18 = $18 + 3072 | 0;
-    $22 = $22 + 1 | 0;
-    if (($29 | 0) != ($22 | 0)) {
-     continue label7
-    }
-    break label7;
-   };
-  }
-  __stack_pointer = $23 + 176 | 0;
+  __stack_pointer = $7 + 176 | 0;
  }
 
  function woodcut($0, $1, $2) {
-  var $3 = Math_fround(0), $4 = Math_fround(0), $5 = 0, $6 = 0, $7 = Math_fround(0), $8 = 0, $9 = Math_fround(0), $10 = 0, $11 = 0, $12 = Math_fround(0), $13 = Math_fround(0), $14 = 0, $15 = 0, $16 = 0, $17 = 0, $18 = Math_fround(0), $19 = Math_fround(0), $20 = Math_fround(0), $21 = Math_fround(0), $22 = Math_fround(0), $23 = 0, $24 = 0, $25 = Math_fround(0), $26 = 0, $27 = Math_fround(0), $28 = Math_fround(0), $29 = 0, $30 = 0, wasm2js_i32$0 = 0, wasm2js_f32$0 = Math_fround(0);
-  $14 = __stack_pointer - 3120 | 0;
-  __stack_pointer = $14;
+  var $3 = Math_fround(0), $4 = Math_fround(0), $5 = 0, $6 = 0, $7 = 0, $8 = Math_fround(0), $9 = Math_fround(0), $10 = 0, $11 = 0, $12 = Math_fround(0), $13 = 0, $14 = Math_fround(0), $15 = 0, $16 = 0, $17 = 0, $18 = Math_fround(0), $19 = Math_fround(0), $20 = Math_fround(0), $21 = Math_fround(0), $22 = Math_fround(0), $23 = 0, $24 = 0, $25 = Math_fround(0), $26 = 0, $27 = Math_fround(0), $28 = Math_fround(0), $29 = 0, wasm2js_i32$0 = 0, wasm2js_f32$0 = Math_fround(0);
+  $15 = __stack_pointer - 3120 | 0;
+  __stack_pointer = $15;
   $2 = $2 / 18.0;
   $9 = Math_fround($2 - Math_floor($2));
   $2 = +Math_fround(Math_fround($9 + $9) + Math_fround(.3199999928474426));
@@ -3471,58 +3924,61 @@ function asmFunc(imports) {
   $3 = Math_fround(Math_fround($3 * $3) * Math_fround(256.0));
   $20 = HEAPF32[(((~~($3 > Math_fround(4096.0) ? Math_fround(4096.0) : $3) << 2 | 0) + $0 | 0) + 2671408 | 0) >> 2];
   if ((HEAP32[($1 + 24 | 0) >> 2] | 0) > (0 | 0)) {
-   $6 = $1 + 1620 | 0;
-   $5 = 0;
-   $10 = $14;
-   $7 = Math_fround($9 * Math_fround(7.0));
-   $13 = Math_fround($9 * Math_fround(13.0));
+   $5 = $1 + 1620 | 0;
+   $6 = 0;
+   $7 = $15;
+   $8 = Math_fround($9 * Math_fround(7.0));
+   $14 = Math_fround($9 * Math_fround(13.0));
    label : while (1) {
-    $3 = HEAPF32[($6 - 12 | 0) >> 2];
+    $3 = HEAPF32[($5 - 12 | 0) >> 2];
     $4 = HEAPF32[($0 + 3176768 | 0) >> 2];
-    $2 = +Math_fround($7 + HEAPF32[$6 >> 2]);
+    $2 = +Math_fround($8 + HEAPF32[$5 >> 2]);
     $12 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($2 - Math_floor($2)) * Math_fround(6.2831854820251465)))));
-    $2 = +Math_fround($13 + Math_fround(HEAPF32[$6 >> 2] * Math_fround(3.0)));
-    (wasm2js_i32$0 = $10, wasm2js_f32$0 = Math_fround($3 * Math_fround(Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($2 - Math_floor($2)) * Math_fround(6.2831854820251465))))) * Math_fround(.09000000357627869)) + Math_fround(Math_fround($12 * Math_fround(.17000000178813934)) + Math_fround(Math_fround($4 * Math_fround(.47999998927116394)) + Math_fround(.6200000047683716)))))), HEAPF32[wasm2js_i32$0 >> 2] = wasm2js_f32$0;
-    $10 = $10 + 4 | 0;
-    $6 = $6 + 24 | 0;
-    $5 = $5 + 1 | 0;
-    if (($5 | 0) < (HEAP32[($1 + 24 | 0) >> 2] | 0)) {
+    $2 = +Math_fround($14 + Math_fround(HEAPF32[$5 >> 2] * Math_fround(3.0)));
+    (wasm2js_i32$0 = $7, wasm2js_f32$0 = Math_fround($3 * Math_fround(Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($2 - Math_floor($2)) * Math_fround(6.2831854820251465))))) * Math_fround(.09000000357627869)) + Math_fround(Math_fround($12 * Math_fround(.17000000178813934)) + Math_fround(Math_fround($4 * Math_fround(.47999998927116394)) + Math_fround(.6200000047683716)))))), HEAPF32[wasm2js_i32$0 >> 2] = wasm2js_f32$0;
+    $7 = $7 + 4 | 0;
+    $5 = $5 + 24 | 0;
+    $6 = $6 + 1 | 0;
+    if (($6 | 0) < (HEAP32[($1 + 24 | 0) >> 2] | 0)) {
      continue label
     }
     break label;
    };
   }
-  $15 = HEAP32[($1 + 12 | 0) >> 2];
-  if (($15 | 0) < (HEAP32[($1 + 16 | 0) >> 2] | 0)) {
-   $17 = Math_imul($15, 768);
+  $6 = HEAP32[($0 + 2761416 | 0) >> 2];
+  $16 = (($6 + HEAP32[($1 + 12 | 0) >> 2] | 0) - 1 | 0) & (0 - $6 | 0) | 0;
+  if (($16 | 0) < (HEAP32[($1 + 16 | 0) >> 2] | 0)) {
+   $23 = $0 + 1327104 | 0;
    $24 = $1 + 1564 | 0;
    $25 = Math_fround($9 * Math_fround(-12.0));
    $21 = Math_fround($9 * Math_fround(-7.0));
    $26 = $1 + 1600 | 0;
-   $8 = HEAP32[($1 + 8 | 0) >> 2];
+   $13 = HEAP32[($1 + 8 | 0) >> 2];
    $27 = Math_fround(Math_fround(Math_fround($20 * Math_fround(.6200000047683716)) + Math_fround(Math_fround($18 * Math_fround(.4399999976158142)) + Math_fround($19 * Math_fround(.23000000417232513)))) * Math_fround(22.399999618530273));
    $28 = Math_fround($9 * Math_fround(7.0));
    label5 : while (1) {
-    $11 = HEAP32[($1 + 4 | 0) >> 2];
-    if (($8 | 0) > ($11 | 0)) {
-     $10 = $8 - $11 | 0;
-     $6 = ($14 + 48 | 0) + ($11 << 2 | 0) | 0;
+    $17 = HEAP32[($1 + 4 | 0) >> 2];
+    $5 = (($6 + $17 | 0) - 1 | 0) & (0 - $6 | 0) | 0;
+    if (($5 | 0) < ($13 | 0)) {
+     $10 = $6 << 2 | 0;
+     $7 = ($15 + 48 | 0) + ($5 << 2 | 0) | 0;
+     $11 = $5;
      label1 : while (1) {
-      HEAP32[$6 >> 2] = 0;
-      $6 = $6 + 4 | 0;
-      $10 = $10 - 1 | 0;
-      if ($10) {
+      HEAP32[$7 >> 2] = 0;
+      $7 = $7 + $10 | 0;
+      $11 = $6 + $11 | 0;
+      if (($13 | 0) > ($11 | 0)) {
        continue label1
       }
       break label1;
      };
     }
     if ((HEAP32[($1 + 24 | 0) >> 2] | 0) > (0 | 0)) {
-     $18 = Math_fround($15 | 0);
-     $5 = 0;
+     $18 = Math_fround($16 | 0);
+     $10 = 0;
      label3 : while (1) {
-      $6 = Math_imul($5, 24) + $26 | 0;
-      $4 = Math_fround(Math_fround(HEAPF32[($6 + 4 | 0) >> 2] - $18) / HEAPF32[(($5 << 2 | 0) + $14 | 0) >> 2]);
+      $5 = Math_imul($10, 24) + $26 | 0;
+      $4 = Math_fround(Math_fround(HEAPF32[($5 + 4 | 0) >> 2] - $18) / HEAPF32[(($10 << 2 | 0) + $15 | 0) >> 2]);
       block4 : {
        if ($4 < Math_fround(0.0)) {
         break block4
@@ -3530,477 +3986,745 @@ function asmFunc(imports) {
        if ($4 >= Math_fround(1.0)) {
         break block4
        }
-       $12 = HEAPF32[$6 >> 2];
-       $7 = HEAPF32[($6 + 16 | 0) >> 2];
-       $3 = HEAPF32[($6 + 20 | 0) >> 2];
+       $12 = HEAPF32[$5 >> 2];
+       $8 = HEAPF32[($5 + 16 | 0) >> 2];
+       $3 = HEAPF32[($5 + 20 | 0) >> 2];
        $2 = +Math_fround(Math_fround(Math_fround($4 * Math_fround(.7699999809265137)) + $21) + $3);
-       $13 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($2 - Math_floor($2)) * Math_fround(6.2831854820251465)))));
+       $14 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($2 - Math_floor($2)) * Math_fround(6.2831854820251465)))));
        $2 = +Math_fround(Math_fround($3 * Math_fround(3.0)) + Math_fround(Math_fround($4 * Math_fround(1.2200000286102295)) + $25));
        $9 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($2 - Math_floor($2)) * Math_fround(6.2831854820251465)))));
-       $19 = HEAPF32[($6 + 12 | 0) >> 2];
+       $19 = HEAPF32[($5 + 12 | 0) >> 2];
        $2 = +Math_fround($3 + Math_fround(Math_fround($4 * Math_fround(1.149999976158142)) + $21));
        $20 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($2 - Math_floor($2)) * Math_fround(6.2831854820251465)))));
-       $8 = HEAP32[($1 + 8 | 0) >> 2];
-       $22 = Math_fround($8 | 0);
-       $12 = Math_fround(Math_fround($4 * Math_fround(Math_fround($13 * Math_fround(7.199999809265137)) + Math_fround($9 * Math_fround(4.0)))) + Math_fround($12 + Math_fround(Math_fround($4 * $4) * Math_fround($27 + $7))));
+       $13 = HEAP32[($1 + 8 | 0) >> 2];
+       $22 = Math_fround($13 | 0);
+       $12 = Math_fround(Math_fround($4 * Math_fround(Math_fround($14 * Math_fround(7.199999809265137)) + Math_fround($9 * Math_fround(4.0)))) + Math_fround($12 + Math_fround(Math_fround($4 * $4) * Math_fround($27 + $8))));
        $3 = Math_fround($4 / Math_fround(.15000000596046448));
        $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
        $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
-       $7 = Math_fround(Math_fround(Math_fround($19 * Math_fround(Math_fround(Math_fround(1.0) - $4) * Math_fround(Math_fround(Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3))) * Math_fround(.7400000095367432)) + Math_fround(.25999999046325684)))) * Math_fround(Math_fround($20 * Math_fround(.20000000298023224)) + Math_fround(.8999999761581421))) + Math_fround(.23999999463558197));
-       $3 = Math_fround(Math_fround($12 + $7) + Math_fround(1.0));
-       $13 = $3 > $22 ? $22 : $3;
-       $11 = HEAP32[($1 + 4 | 0) >> 2];
-       $3 = Math_fround($11 | 0);
-       $9 = Math_fround($12 - $7);
-       $6 = ~~($3 > $9 ? $3 : $9);
-       $3 = Math_fround($6 | 0);
-       if (!($13 > $3)) {
+       $8 = Math_fround(Math_fround(Math_fround($19 * Math_fround(Math_fround(Math_fround(1.0) - $4) * Math_fround(Math_fround(Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3))) * Math_fround(.7400000095367432)) + Math_fround(.25999999046325684)))) * Math_fround(Math_fround($20 * Math_fround(.20000000298023224)) + Math_fround(.8999999761581421))) + Math_fround(.23999999463558197));
+       $3 = Math_fround(Math_fround($12 + $8) + Math_fround(1.0));
+       $14 = $3 > $22 ? $22 : $3;
+       $6 = HEAP32[($0 + 2761416 | 0) >> 2];
+       $17 = HEAP32[($1 + 4 | 0) >> 2];
+       $3 = Math_fround($17 | 0);
+       $9 = Math_fround($12 - $8);
+       $5 = (($6 + ~~($3 > $9 ? $3 : $9) | 0) - 1 | 0) & (0 - $6 | 0) | 0;
+       $3 = Math_fround($5 | 0);
+       if (!($14 > $3)) {
         break block4
        }
-       $10 = $6 + 1 | 0;
+       $11 = $6 << 2 | 0;
+       $7 = $5 + $6 | 0;
        $9 = Math_fround(Math_fround($4 * Math_fround(-.5899999737739563)) + Math_fround(1.0));
-       $6 = ($14 + 48 | 0) + ($6 << 2 | 0) | 0;
+       $5 = ($15 + 48 | 0) + ($5 << 2 | 0) | 0;
        label2 : while (1) {
-        $4 = HEAPF32[$6 >> 2];
-        $3 = Math_fround($9 * Math_fround(Math_fround(1.0) - Math_fround(Math_fround(Math_abs(Math_fround($3 - $12))) / $7)));
-        HEAPF32[$6 >> 2] = $3 < $4 ? $4 : $3;
-        $6 = $6 + 4 | 0;
-        $3 = Math_fround($10 | 0);
-        $10 = $10 + 1 | 0;
-        if ($3 < $13) {
+        $4 = HEAPF32[$5 >> 2];
+        $3 = Math_fround($9 * Math_fround(Math_fround(1.0) - Math_fround(Math_fround(Math_abs(Math_fround($3 - $12))) / $8)));
+        HEAPF32[$5 >> 2] = $3 < $4 ? $4 : $3;
+        $5 = $5 + $11 | 0;
+        $3 = Math_fround($7 | 0);
+        $7 = $6 + $7 | 0;
+        if ($3 < $14) {
          continue label2
         }
         break label2;
        };
       }
-      $5 = $5 + 1 | 0;
-      if (($5 | 0) < (HEAP32[($1 + 24 | 0) >> 2] | 0)) {
+      $10 = $10 + 1 | 0;
+      if (($10 | 0) < (HEAP32[($1 + 24 | 0) >> 2] | 0)) {
        continue label3
       }
       break label3;
      };
+     $5 = (($6 + $17 | 0) - 1 | 0) & (0 - $6 | 0) | 0;
     }
-    if (($8 | 0) > ($11 | 0)) {
-     $6 = (($11 + $17 | 0) << 2 | 0) + $0 | 0;
-     $10 = ($14 + 48 | 0) + ($11 << 2 | 0) | 0;
-     $13 = Math_fround(Math_fround($15 | 0) * Math_fround(.17874999344348907));
+    if (($5 | 0) < ($13 | 0)) {
+     $17 = Math_imul($16, 768);
+     $14 = Math_fround(Math_fround($16 | 0) * Math_fround(.17874999344348907));
      label4 : while (1) {
-      $3 = HEAPF32[$10 >> 2];
+      $3 = HEAPF32[(($15 + 48 | 0) + ($5 << 2 | 0) | 0) >> 2];
       if (!($3 <= Math_fround(0.0))) {
-       $5 = HEAP32[$6 >> 2];
-       $4 = Math_fround($11 | 0);
+       $6 = $5 + $17 | 0;
+       $11 = $6 << 2 | 0;
+       $7 = HEAP32[($11 + $0 | 0) >> 2];
+       $4 = Math_fround($5 | 0);
        $2 = +Math_fround($4 * Math_fround(.07750000059604645));
-       $2 = +Math_fround(Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($2 - Math_floor($2)) * Math_fround(6.2831854820251465))))) * Math_fround(.18000000715255737)) + Math_fround($28 + Math_fround($13 + Math_fround($4 * Math_fround(.12250000238418579)))));
+       $2 = +Math_fround(Math_fround(Math_fround(sinf(Math_fround(Math_fround(Math_fround($2 - Math_floor($2)) * Math_fround(6.2831854820251465))))) * Math_fround(.18000000715255737)) + Math_fround($28 + Math_fround($14 + Math_fround($4 * Math_fround(.12250000238418579)))));
        $12 = Math_fround(sinf(Math_fround(Math_fround(Math_fround($2 - Math_floor($2)) * Math_fround(6.2831854820251465)))));
-       $16 = $6 + 1327104 | 0;
-       $29 = $16;
-       $8 = (($3 < Math_fround(.2199999988079071) ? 0 : $3 < Math_fround(.5299999713897705) ? 3 : 6) << 2 | 0) + $24 | 0;
-       $4 = Math_fround(Math_fround(Math_fround(Math_fround((($5 >>> 16 | 0) & 255 | 0) >>> 0) * Math_fround(.14000000059604645)) + Math_fround(Math_fround(Math_fround(($5 & 255 | 0) >>> 0) * Math_fround(.27000001072883606)) + Math_fround(Math_fround((($5 >>> 8 | 0) & 255 | 0) >>> 0) * Math_fround(.5899999737739563)))) * Math_fround(9.999999747378752e-05));
-       $5 = $11 + $17 | 0;
-       $5 = Math_imul(($5 >>> 16 | 0) ^ $5 | 0, 2146121005);
-       $5 = Math_imul(($5 >>> 15 | 0) ^ $5 | 0, -2073254261);
-       $4 = Math_fround($4 + Math_fround(Math_fround(Math_fround(Math_fround((($5 >>> 16 | 0) ^ ($5 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0)) * Math_fround(.06700000166893005)) + Math_fround(.9100000262260437)));
-       $7 = Math_fround(HEAPF32[($8 + 8 | 0) >> 2] * $4);
-       $7 = $7 < Math_fround(0.0) ? Math_fround(0.0) : $7;
-       $5 = ~~($7 > Math_fround(255.0) ? Math_fround(255.0) : $7) >>> 0 << 16 | 0;
-       $7 = Math_fround(HEAPF32[($8 + 4 | 0) >> 2] * $4);
-       $7 = $7 < Math_fround(0.0) ? Math_fround(0.0) : $7;
-       $4 = Math_fround(HEAPF32[$8 >> 2] * $4);
+       $10 = $11 + $23 | 0;
+       $13 = $10;
+       $11 = (($3 < Math_fround(.2199999988079071) ? 0 : $3 < Math_fround(.5299999713897705) ? 3 : 6) << 2 | 0) + $24 | 0;
+       $4 = Math_fround(Math_fround(Math_fround(Math_fround((($7 >>> 16 | 0) & 255 | 0) >>> 0) * Math_fround(.14000000059604645)) + Math_fround(Math_fround(Math_fround(($7 & 255 | 0) >>> 0) * Math_fround(.27000001072883606)) + Math_fround(Math_fround((($7 >>> 8 | 0) & 255 | 0) >>> 0) * Math_fround(.5899999737739563)))) * Math_fround(9.999999747378752e-05));
+       $7 = Math_imul($6 ^ ($6 >>> 16 | 0) | 0, 2146121005);
+       $7 = Math_imul(($7 >>> 15 | 0) ^ $7 | 0, -2073254261);
+       $4 = Math_fround($4 + Math_fround(Math_fround(Math_fround(Math_fround((($7 >>> 16 | 0) ^ ($7 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0)) * Math_fround(.06700000166893005)) + Math_fround(.9100000262260437)));
+       $8 = Math_fround(HEAPF32[($11 + 8 | 0) >> 2] * $4);
+       $8 = $8 < Math_fround(0.0) ? Math_fround(0.0) : $8;
+       $7 = ~~($8 > Math_fround(255.0) ? Math_fround(255.0) : $8) >>> 0 << 16 | 0;
+       $8 = Math_fround(HEAPF32[($11 + 4 | 0) >> 2] * $4);
+       $8 = $8 < Math_fround(0.0) ? Math_fround(0.0) : $8;
+       $4 = Math_fround(HEAPF32[$11 >> 2] * $4);
        $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-       $8 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0;
-       $23 = $5 | (~~($7 > Math_fround(255.0) ? Math_fround(255.0) : $7) >>> 0 << 8 | 0) | 0 | $8 | 0;
-       $5 = HEAP32[$16 >> 2];
-       $16 = ($5 >>> 8 | 0) & 255 | 0;
+       $6 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0;
+       $11 = $7 | (~~($8 > Math_fround(255.0) ? Math_fround(255.0) : $8) >>> 0 << 8 | 0) | 0 | $6 | 0;
+       $7 = HEAP32[$10 >> 2];
+       $10 = ($7 >>> 8 | 0) & 255 | 0;
        $4 = Math_fround($3 / Math_fround(.09000000357627869));
        $4 = $4 > Math_fround(1.0) ? Math_fround(1.0) : $4;
-       $7 = Math_fround(Math_fround($4 * $4) * Math_fround(Math_fround(3.0) - Math_fround($4 + $4)));
+       $8 = Math_fround(Math_fround($4 * $4) * Math_fround(Math_fround(3.0) - Math_fround($4 + $4)));
        $4 = Math_fround(Math_fround($12 + Math_fround(-.7699999809265137)) / Math_fround(.2200000286102295));
        $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
        $4 = $4 > Math_fround(1.0) ? Math_fround(1.0) : $4;
        $3 = Math_fround(Math_fround($3 + Math_fround(-.11999999731779099)) / Math_fround(.2199999988079071));
        $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
        $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
-       $3 = Math_fround($7 * Math_fround(Math_fround(Math_fround(Math_fround(Math_fround($4 * $4) * Math_fround(Math_fround(3.0) - Math_fround($4 + $4))) * Math_fround(-.699999988079071)) * Math_fround(Math_fround(1.0) - Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3))))) + Math_fround(1.0)));
-       $4 = Math_fround(Math_fround(Math_fround((($23 >>> 8 | 0) & 255 | 0) - $16 | 0 | 0) * $3) + Math_fround($16 >>> 0));
+       $3 = Math_fround($8 * Math_fround(Math_fround(Math_fround(Math_fround(Math_fround($4 * $4) * Math_fround(Math_fround(3.0) - Math_fround($4 + $4))) * Math_fround(-.699999988079071)) * Math_fround(Math_fround(1.0) - Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3))))) + Math_fround(1.0)));
+       $4 = Math_fround(Math_fround(Math_fround((($11 >>> 8 | 0) & 255 | 0) - $10 | 0 | 0) * $3) + Math_fround($10 >>> 0));
        $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-       $16 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 8 | 0;
-       $30 = $8 & 255 | 0;
-       $8 = $5 & 255 | 0;
-       $4 = Math_fround(Math_fround(Math_fround($30 - $8 | 0 | 0) * $3) + Math_fround($8 >>> 0));
+       $10 = ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 << 8 | 0;
+       $29 = $6 & 255 | 0;
+       $6 = $7 & 255 | 0;
+       $4 = Math_fround(Math_fround(Math_fround($29 - $6 | 0 | 0) * $3) + Math_fround($6 >>> 0));
        $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-       $5 = ($5 >>> 16 | 0) & 255 | 0;
-       $3 = Math_fround(Math_fround(Math_fround((($23 >>> 16 | 0) & 255 | 0) - $5 | 0 | 0) * $3) + Math_fround($5 >>> 0));
+       $7 = ($7 >>> 16 | 0) & 255 | 0;
+       $3 = Math_fround(Math_fround(Math_fround((($11 >>> 16 | 0) & 255 | 0) - $7 | 0 | 0) * $3) + Math_fround($7 >>> 0));
        $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
-       HEAP32[$29 >> 2] = $16 | ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 | 0 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
-       $8 = HEAP32[($1 + 8 | 0) >> 2];
+       HEAP32[$13 >> 2] = $10 | ~~($4 > Math_fround(255.0) ? Math_fround(255.0) : $4) >>> 0 | 0 | (~~($3 > Math_fround(255.0) ? Math_fround(255.0) : $3) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
+       $13 = HEAP32[($1 + 8 | 0) >> 2];
+       $6 = HEAP32[($0 + 2761416 | 0) >> 2];
       }
-      $6 = $6 + 4 | 0;
-      $10 = $10 + 4 | 0;
-      $11 = $11 + 1 | 0;
-      if (($8 | 0) > ($11 | 0)) {
+      $5 = $5 + $6 | 0;
+      if (($13 | 0) > ($5 | 0)) {
        continue label4
       }
       break label4;
      };
     }
-    $17 = $17 + 768 | 0;
-    $15 = $15 + 1 | 0;
-    if (($15 | 0) < (HEAP32[($1 + 16 | 0) >> 2] | 0)) {
+    $16 = $6 + $16 | 0;
+    if (($16 | 0) < (HEAP32[($1 + 16 | 0) >> 2] | 0)) {
      continue label5
     }
     break label5;
    };
   }
-  __stack_pointer = $14 + 3120 | 0;
+  __stack_pointer = $15 + 3120 | 0;
  }
 
  function step($0, $1) {
-  var $2 = Math_fround(0), $3 = 0, $4 = Math_fround(0), $5 = 0, $6 = 0, $7 = Math_fround(0), $8 = 0, $9 = 0, $10 = 0.0, $11 = Math_fround(0), $12 = 0, $13 = 0, $14 = 0, $15 = Math_fround(0), $16 = Math_fround(0), $17 = 0, $18 = 0, $19 = 0, $20 = 0, $21 = 0, $22 = 0, $23 = 0, $24 = 0.0, $25 = 0.0, $26 = Math_fround(0), $27 = Math_fround(0), $28 = Math_fround(0), $29 = Math_fround(0), $30 = 0, $31 = 0, $32 = 0, $33 = Math_fround(0), $34 = Math_fround(0), $35 = 0, $36 = 0, $37 = 0, $38 = 0, $39 = 0, $40 = 0, $41 = 0;
-  $18 = $0 + 3111748 | 0;
-  $12 = $0 + 2671408 | 0;
-  $24 = $1 * .9;
-  $25 = $1 * 2.7;
-  $30 = $0 + 3111744 | 0;
-  $19 = HEAP32[($0 + 2761400 | 0) >> 2];
-  $6 = 0;
-  $14 = 1;
-  label3 : while (1) {
-   $8 = $6 << 8 | 0;
-   $5 = $8 + $30 | 0;
-   $3 = 0;
-   label : while (1) {
-    HEAP32[($3 + $5 | 0) >> 2] = 1014350479;
-    $3 = $3 + 4 | 0;
-    if (($3 | 0) != (256 | 0)) {
-     continue label
-    }
-    break label;
-   };
-   $8 = $8 + $18 | 0;
-   $9 = ($6 << 1 | 0) + 15 | 0;
-   $13 = $19 + Math_imul($6, 13) | 0;
+  var $2 = 0, $3 = Math_fround(0), $4 = 0, $5 = 0, $6 = 0, $7 = Math_fround(0), $8 = Math_fround(0), $9 = 0, $10 = 0, $11 = 0.0, $12 = Math_fround(0), $13 = 0.0, $14 = Math_fround(0), $15 = Math_fround(0), $16 = 0, $17 = 0, $18 = 0, $19 = Math_fround(0), $20 = 0.0, $21 = 0, $22 = 0, $23 = 0, $24 = 0, $25 = 0, $26 = Math_fround(0), $27 = 0, $28 = Math_fround(0), $29 = Math_fround(0), $30 = Math_fround(0), $31 = Math_fround(0);
+  $13 = $1 * .9;
+  $11 = $13;
+  $13 = Math_floor($13);
+  $3 = Math_fround($11 - $13);
+  $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+  $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
+  $14 = Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)));
+  $11 = $1 * 2.7;
+  $20 = $11;
+  $11 = Math_floor($11);
+  $3 = Math_fround($20 - $11);
+  $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+  $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
+  $15 = Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)));
+  $21 = (~~($13 - Math_floor($13 * 2.3283064365386963e-10) * 4294967296.0) >>> 0) + 983055 | 0;
+  $22 = (~~($11 - Math_floor($11 * 2.3283064365386963e-10) * 4294967296.0) >>> 0) + 589833 | 0;
+  $17 = $0 + 3111748 | 0;
+  $10 = $0 + 2671408 | 0;
+  $27 = $0 + 3111744 | 0;
+  $23 = HEAP32[($0 + 2761400 | 0) >> 2];
+  $4 = 0;
+  $24 = 1;
+  label2 : while (1) {
+   $6 = $4 << 8 | 0;
+   $2 = $6 + $27 | 0;
+   HEAP32[($2 + 248 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 252 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 240 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 244 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 232 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 236 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 224 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 228 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 216 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 220 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 208 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 212 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 200 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 204 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 192 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 196 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 184 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 188 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 176 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 180 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 168 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 172 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 160 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 164 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 152 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 156 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 144 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 148 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 136 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 140 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 128 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 132 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 120 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 124 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 112 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 116 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 104 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 108 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 96 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 100 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 88 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 92 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 80 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 84 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 72 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 76 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 64 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 68 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 56 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 60 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 48 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 52 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 40 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 44 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 32 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 36 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 24 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 28 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 16 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 20 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 8 | 0) >> 2] = 1014350479;
+   HEAP32[($2 + 12 | 0) >> 2] = 1014350479;
+   HEAP32[$2 >> 2] = 1014350479;
+   HEAP32[($2 + 4 | 0) >> 2] = 1014350479;
+   $16 = $6 + $17 | 0;
+   $18 = ($4 << 1 | 0) + 15 | 0;
+   $25 = $23 + Math_imul($4, 13) | 0;
+   $13 = 0.0;
    $6 = 0;
-   $10 = 0.0;
-   label2 : while (1) {
-    $3 = Math_imul($6, 23) + $13 | 0;
-    $2 = noise($25, $3 + 9 | 0);
-    $7 = Math_fround(Math_fround(Math_fround(noise($1 * ($10 * .14 + .84), $3) * Math_fround(.6800000071525574)) + Math_fround(.28999999165534973)) * Math_fround(Math_fround(noise($1 * ($10 * .4 + 5.6), $3 + 42 | 0) * Math_fround(1.3200000524520874)) + Math_fround(.3199999928474426)));
-    $4 = Math_fround(Math_fround(Math_fround($2 + Math_fround(-.5)) * Math_fround(2.200000047683716)) + Math_fround((Math_imul($6, 10) + $9 | 0) >>> 0));
-    $11 = Math_fround(Math_fround(noise($24, $3 + 15 | 0) * Math_fround(2.799999952316284)) + Math_fround(2.0999999046325684));
-    $5 = 1;
-    $3 = $8;
-    label1 : while (1) {
-     $2 = Math_fround(Math_fround(Math_fround($5 >>> 0) - $4) / $11);
-     $2 = Math_fround(Math_fround($2 * $2) * Math_fround(256.0));
-     HEAPF32[$3 >> 2] = Math_fround(Math_fround($7 * HEAPF32[((~~($2 > Math_fround(4096.0) ? Math_fround(4096.0) : $2) << 2 | 0) + $12 | 0) >> 2]) + HEAPF32[$3 >> 2]);
-     $3 = $3 + 4 | 0;
-     $5 = $5 + 1 | 0;
-     if (($5 | 0) != (63 | 0)) {
-      continue label1
+   label1 : while (1) {
+    $4 = 1;
+    $2 = Math_imul(Math_imul($6, 23) + $25 | 0, 65537);
+    $20 = $1 * ($13 * .14 + .84);
+    $11 = Math_floor($20);
+    $5 = $2 + (~~($11 - Math_floor($11 * 2.3283064365386963e-10) * 4294967296.0) >>> 0) | 0;
+    $9 = $5 + 1 | 0;
+    $9 = Math_imul(($9 >>> 16 | 0) ^ $9 | 0, 2146121005);
+    $9 = Math_imul(($9 >>> 15 | 0) ^ $9 | 0, -2073254261);
+    $5 = Math_imul($5 ^ ($5 >>> 16 | 0) | 0, 2146121005);
+    $5 = Math_imul(($5 >>> 15 | 0) ^ $5 | 0, -2073254261);
+    $7 = Math_fround(Math_fround((($5 >>> 16 | 0) ^ ($5 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0));
+    $3 = Math_fround($20 - $11);
+    $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+    $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
+    $19 = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(Math_fround((($9 >>> 16 | 0) ^ ($9 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0)) - $7) * Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)))) + $7) * Math_fround(.6800000071525574)) + Math_fround(.28999999165534973));
+    $20 = $1 * ($13 * .4 + 5.6);
+    $11 = Math_floor($20);
+    $5 = (~~($11 - Math_floor($11 * 2.3283064365386963e-10) * 4294967296.0) >>> 0) + $2 | 0;
+    $9 = $5 + 2752555 | 0;
+    $9 = Math_imul(($9 >>> 16 | 0) ^ $9 | 0, 2146121005);
+    $9 = Math_imul(($9 >>> 15 | 0) ^ $9 | 0, -2073254261);
+    $5 = $5 + 2752554 | 0;
+    $5 = Math_imul(($5 >>> 16 | 0) ^ $5 | 0, 2146121005);
+    $5 = Math_imul(($5 >>> 15 | 0) ^ $5 | 0, -2073254261);
+    $7 = Math_fround(Math_fround((($5 >>> 16 | 0) ^ ($5 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0));
+    $3 = Math_fround($20 - $11);
+    $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+    $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
+    $7 = Math_fround($19 * Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(Math_fround((($9 >>> 16 | 0) ^ ($9 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0)) - $7) * Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)))) + $7) * Math_fround(1.3200000524520874)) + Math_fround(.3199999928474426)));
+    $5 = $2 + $21 | 0;
+    $9 = $5 + 1 | 0;
+    $9 = Math_imul(($9 >>> 16 | 0) ^ $9 | 0, 2146121005);
+    $9 = Math_imul(($9 >>> 15 | 0) ^ $9 | 0, -2073254261);
+    $5 = Math_imul($5 ^ ($5 >>> 16 | 0) | 0, 2146121005);
+    $5 = Math_imul(($5 >>> 15 | 0) ^ $5 | 0, -2073254261);
+    $3 = Math_fround(Math_fround((($5 >>> 16 | 0) ^ ($5 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0));
+    $12 = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(Math_fround((($9 >>> 16 | 0) ^ ($9 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0)) - $3) * $14) + $3) * Math_fround(2.799999952316284)) + Math_fround(2.0999999046325684));
+    $2 = $2 + $22 | 0;
+    $5 = $2 + 1 | 0;
+    $5 = Math_imul(($5 >>> 16 | 0) ^ $5 | 0, 2146121005);
+    $5 = Math_imul(($5 >>> 15 | 0) ^ $5 | 0, -2073254261);
+    $2 = Math_imul($2 ^ ($2 >>> 16 | 0) | 0, 2146121005);
+    $2 = Math_imul(($2 >>> 15 | 0) ^ $2 | 0, -2073254261);
+    $3 = Math_fround(Math_fround((($2 >>> 16 | 0) ^ ($2 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0));
+    $8 = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(Math_fround((($5 >>> 16 | 0) ^ ($5 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0)) - $3) * $15) + $3) + Math_fround(-.5)) * Math_fround(2.200000047683716)) + Math_fround((Math_imul($6, 10) + $18 | 0) >>> 0));
+    $2 = $16;
+    label : while (1) {
+     $3 = Math_fround(Math_fround(Math_fround($4 >>> 0) - $8) / $12);
+     $3 = Math_fround(Math_fround($3 * $3) * Math_fround(256.0));
+     HEAPF32[$2 >> 2] = Math_fround(Math_fround($7 * HEAPF32[((~~($3 > Math_fround(4096.0) ? Math_fround(4096.0) : $3) << 2 | 0) + $10 | 0) >> 2]) + HEAPF32[$2 >> 2]);
+     $2 = $2 + 4 | 0;
+     $4 = $4 + 1 | 0;
+     if (($4 | 0) != (63 | 0)) {
+      continue label
      }
-     break label1;
+     break label;
     };
-    $10 = $10 + 1.0;
+    $13 = $13 + 1.0;
     $6 = $6 + 1 | 0;
     if (($6 | 0) != (4 | 0)) {
-     continue label2
+     continue label1
     }
-    break label2;
+    break label1;
    };
-   $6 = 1;
-   $3 = $14 & 1 | 0;
-   $14 = 0;
-   if ($3) {
-    continue label3
+   $4 = 1;
+   $2 = $24 & 1 | 0;
+   $24 = 0;
+   if ($2) {
+    continue label2
    }
-   break label3;
+   break label2;
   };
-  $36 = $0 + 3025728 | 0;
-  $37 = $0 + 3090240 | 0;
-  $38 = $0 + 3004224 | 0;
-  $31 = $0 + 2982720 | 0;
-  $32 = $0 + 2961216 | 0;
-  $33 = Math_fround(Math_fround(noise($1 * .72, $19) + Math_fround(-.5)) * Math_fround(.49000000953674316));
-  $15 = Math_fround($33 * Math_fround(.03500000014901161));
+  $17 = Math_imul($23, 65537);
+  $11 = $1 * .72;
+  $13 = Math_floor($11);
+  $2 = $17 + (~~($13 + Math_floor($13 * 2.3283064365386963e-10) * -4294967296.0) >>> 0) | 0;
+  $4 = $2 + 1 | 0;
+  $4 = Math_imul(($4 >>> 16 | 0) ^ $4 | 0, 2146121005);
+  $4 = Math_imul(($4 >>> 15 | 0) ^ $4 | 0, -2073254261);
+  $2 = Math_imul($2 ^ ($2 >>> 16 | 0) | 0, 2146121005);
+  $2 = Math_imul(($2 >>> 15 | 0) ^ $2 | 0, -2073254261);
+  $7 = Math_fround(Math_fround((($2 >>> 16 | 0) ^ ($2 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0));
+  $3 = Math_fround($11 - $13);
+  $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+  $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
+  $28 = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(Math_fround((($4 >>> 16 | 0) ^ ($4 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0)) - $7) * Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)))) + $7) + Math_fround(-.5)) * Math_fround(.49000000953674316));
+  $14 = Math_fround($28 * Math_fround(.03500000014901161));
+  $22 = $0 + 2982720 | 0;
+  $24 = $0 + 2961216 | 0;
   $21 = $0;
-  $20 = 1;
-  label5 : while (1) {
-   $11 = Math_fround($20 >>> 0);
+  $23 = 1;
+  label4 : while (1) {
+   $8 = Math_fround($23 >>> 0);
    $6 = 0;
-   $8 = 1;
-   label4 : while (1) {
-    $3 = $6 + $21 | 0;
-    $2 = Math_fround($11 - HEAPF32[($3 + 2982980 | 0) >> 2]);
-    $2 = $2 < Math_fround(.009999999776482582) ? Math_fround(.009999999776482582) : $2;
-    $7 = $2 > Math_fround(82.98999786376953) ? Math_fround(82.98999786376953) : $2;
+   $5 = 1;
+   label3 : while (1) {
+    $2 = $6 + $21 | 0;
+    $3 = Math_fround($8 - HEAPF32[($2 + 2982980 | 0) >> 2]);
+    $3 = $3 < Math_fround(.009999999776482582) ? Math_fround(.009999999776482582) : $3;
+    $7 = $3 > Math_fround(82.98999786376953) ? Math_fround(82.98999786376953) : $3;
     $9 = ~~$7;
-    $13 = $9 << 8 | 0;
-    $2 = Math_fround(Math_fround($8 >>> 0) - HEAPF32[($3 + 2961476 | 0) >> 2]);
-    $2 = $2 < Math_fround(.009999999776482582) ? Math_fround(.009999999776482582) : $2;
-    $2 = $2 > Math_fround(62.9900016784668) ? Math_fround(62.9900016784668) : $2;
-    $14 = ~~$2;
-    $18 = $14 << 2 | 0;
-    $5 = ($13 + $32 | 0) + $18 | 0;
-    $4 = HEAPF32[($5 + 256 | 0) >> 2];
-    $2 = Math_fround($2 - Math_fround($14 | 0));
-    $16 = Math_fround(Math_fround(Math_fround(HEAPF32[($5 + 260 | 0) >> 2] - $4) * $2) + $4);
-    $4 = HEAPF32[$5 >> 2];
-    $4 = Math_fround(Math_fround(Math_fround(HEAPF32[($5 + 4 | 0) >> 2] - $4) * $2) + $4);
+    $16 = $9 << 8 | 0;
+    $3 = Math_fround(Math_fround($5 >>> 0) - HEAPF32[($2 + 2961476 | 0) >> 2]);
+    $3 = $3 < Math_fround(.009999999776482582) ? Math_fround(.009999999776482582) : $3;
+    $3 = $3 > Math_fround(62.9900016784668) ? Math_fround(62.9900016784668) : $3;
+    $18 = ~~$3;
+    $25 = $18 << 2 | 0;
+    $4 = ($16 + $24 | 0) + $25 | 0;
+    $12 = HEAPF32[($4 + 256 | 0) >> 2];
+    $3 = Math_fround($3 - Math_fround($18 | 0));
+    $19 = Math_fround(Math_fround(Math_fround(HEAPF32[($4 + 260 | 0) >> 2] - $12) * $3) + $12);
+    $12 = HEAPF32[$4 >> 2];
+    $12 = Math_fround(Math_fround(Math_fround(HEAPF32[($4 + 4 | 0) >> 2] - $12) * $3) + $12);
     $7 = Math_fround($7 - Math_fround($9 | 0));
-    HEAPF32[($3 + 3004484 | 0) >> 2] = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround($16 - $4) * $7) + $4) * Math_fround(.9300000071525574)) + $15);
-    $5 = $18 + ($13 + $31 | 0) | 0;
-    $4 = HEAPF32[($5 + 256 | 0) >> 2];
-    $16 = Math_fround(Math_fround(Math_fround(HEAPF32[($5 + 260 | 0) >> 2] - $4) * $2) + $4);
-    $4 = HEAPF32[$5 >> 2];
-    $2 = Math_fround(Math_fround(Math_fround(HEAPF32[($5 + 4 | 0) >> 2] - $4) * $2) + $4);
-    HEAPF32[($3 + 3025988 | 0) >> 2] = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(Math_fround($16 - $2) * $7) + $2) * Math_fround(.9300000071525574)) + Math_fround(HEAPF32[($3 + 3090500 | 0) >> 2] * Math_fround(.3799999952316284))) + Math_fround(.014000000432133675));
-    $8 = $8 + 1 | 0;
+    HEAPF32[($2 + 3004484 | 0) >> 2] = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround($19 - $12) * $7) + $12) * Math_fround(.9300000071525574)) + $14);
+    $4 = $25 + ($16 + $22 | 0) | 0;
+    $12 = HEAPF32[($4 + 256 | 0) >> 2];
+    $19 = Math_fround(Math_fround(Math_fround(HEAPF32[($4 + 260 | 0) >> 2] - $12) * $3) + $12);
+    $12 = HEAPF32[$4 >> 2];
+    $3 = Math_fround(Math_fround(Math_fround(HEAPF32[($4 + 4 | 0) >> 2] - $12) * $3) + $12);
+    HEAPF32[($2 + 3025988 | 0) >> 2] = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(Math_fround($19 - $3) * $7) + $3) * Math_fround(.9300000071525574)) + Math_fround(HEAPF32[($2 + 3090500 | 0) >> 2] * Math_fround(.3799999952316284))) + Math_fround(.014000000432133675));
+    $5 = $5 + 1 | 0;
     $6 = $6 + 4 | 0;
     if (($6 | 0) != (248 | 0)) {
-     continue label4
+     continue label3
     }
-    break label4;
+    break label3;
    };
    $21 = $21 + 256 | 0;
-   $20 = $20 + 1 | 0;
-   if (($20 | 0) != (83 | 0)) {
-    continue label5
+   $23 = $23 + 1 | 0;
+   if (($23 | 0) != (83 | 0)) {
+    continue label4
    }
-   break label5;
+   break label4;
   };
-  $25 = Math_floor($1 * 10.0);
-  $10 = $25 + -5.0;
-  if ($10 <= $25) {
-   $17 = $0 + 3025728 | 0;
-   $18 = $19 + 3 | 0;
-   $21 = $19 + 1 | 0;
-   $20 = $19 + 15 | 0;
-   $14 = $19 + 7 | 0;
+  $20 = Math_floor($1 * 10.0);
+  $13 = $20 + -5.0;
+  if ($13 <= $20) {
+   $24 = $0 + 3025728 | 0;
+   $25 = $17 + 196611 | 0;
+   $21 = $17 + 65537 | 0;
+   $22 = $17 + 983055 | 0;
+   $18 = $17 + 458759 | 0;
    label8 : while (1) {
-    $24 = $1 + (+noise($10, $14) * .48 + $10) / -10.0;
+    $11 = Math_floor($13);
+    $4 = ~~($11 + Math_floor($11 * 2.3283064365386963e-10) * -4294967296.0) >>> 0;
+    $2 = $4 + $18 | 0;
+    $6 = $2 + 1 | 0;
+    $6 = Math_imul(($6 >>> 16 | 0) ^ $6 | 0, 2146121005);
+    $6 = Math_imul(($6 >>> 15 | 0) ^ $6 | 0, -2073254261);
+    $2 = Math_imul($2 ^ ($2 >>> 16 | 0) | 0, 2146121005);
+    $2 = Math_imul(($2 >>> 15 | 0) ^ $2 | 0, -2073254261);
+    $7 = Math_fround(Math_fround((($2 >>> 16 | 0) ^ ($2 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0));
+    $3 = Math_fround($13 - $11);
+    $3 = $3 < Math_fround(0.0) ? Math_fround(0.0) : $3;
+    $3 = $3 > Math_fround(1.0) ? Math_fround(1.0) : $3;
+    $8 = Math_fround(Math_fround($3 * $3) * Math_fround(Math_fround(3.0) - Math_fround($3 + $3)));
+    $11 = $1 + (+Math_fround(Math_fround(Math_fround(Math_fround(Math_fround((($6 >>> 16 | 0) ^ ($6 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0)) - $7) * $8) + $7) * .48 + $13) / -10.0;
     block1 : {
-     if ($24 < -7.006492321624085e-46) {
+     if ($11 < -7.006492321624085e-46) {
       break block1
      }
-     if ($24 > .5300000011920929) {
+     if ($11 > .5300000011920929) {
       break block1
      }
-     $26 = noise($10, $20);
-     $27 = noise($10, $21);
-     $7 = Math_fround($24);
-     $11 = Math_fround(Math_fround($7 * Math_fround(7.0)) + Math_fround(2.4000000953674316));
-     $15 = Math_fround($11 + $11);
-     $28 = Math_fround(Math_fround($7 * Math_fround(Math_fround(noise($10, $18) * Math_fround(39.0)) + Math_fround(85.0))) + Math_fround(3.0));
-     $2 = Math_fround($15 + $28);
-     $34 = $2 > Math_fround(83.0) ? Math_fround(83.0) : $2;
-     $2 = Math_fround($28 - $15);
-     $9 = ~~($2 < Math_fround(1.0) ? Math_fround(1.0) : $2);
-     $2 = Math_fround($9 | 0);
-     if (!($34 > $2)) {
+     $7 = Math_fround($11);
+     $12 = Math_fround(Math_fround($7 * Math_fround(7.0)) + Math_fround(2.4000000953674316));
+     $14 = Math_fround($12 + $12);
+     $2 = $4 + $25 | 0;
+     $6 = $2 + 1 | 0;
+     $6 = Math_imul(($6 >>> 16 | 0) ^ $6 | 0, 2146121005);
+     $6 = Math_imul(($6 >>> 15 | 0) ^ $6 | 0, -2073254261);
+     $2 = Math_imul($2 ^ ($2 >>> 16 | 0) | 0, 2146121005);
+     $2 = Math_imul(($2 >>> 15 | 0) ^ $2 | 0, -2073254261);
+     $3 = Math_fround(Math_fround((($2 >>> 16 | 0) ^ ($2 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0));
+     $29 = Math_fround(Math_fround($7 * Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(Math_fround((($6 >>> 16 | 0) ^ ($6 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0)) - $3) * $8) + $3) * Math_fround(39.0)) + Math_fround(85.0))) + Math_fround(3.0));
+     $3 = Math_fround($14 + $29);
+     $30 = $3 > Math_fround(83.0) ? Math_fround(83.0) : $3;
+     $3 = Math_fround($29 - $14);
+     $9 = ~~($3 < Math_fround(1.0) ? Math_fround(1.0) : $3);
+     $3 = Math_fround($9 | 0);
+     if (!($30 > $3)) {
       break block1
      }
-     $4 = Math_fround(Math_fround($7 + Math_fround(-.25999999046325684)) / Math_fround(.26999998092651367));
-     $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-     $4 = $4 > Math_fround(1.0) ? Math_fround(1.0) : $4;
-     $16 = Math_fround(Math_fround(1.0) - Math_fround(Math_fround($4 * $4) * Math_fround(Math_fround(3.0) - Math_fround($4 + $4))));
-     $4 = Math_fround($7 / Math_fround(.04500000178813934));
-     $4 = $4 < Math_fround(0.0) ? Math_fround(0.0) : $4;
-     $4 = $4 > Math_fround(1.0) ? Math_fround(1.0) : $4;
-     $29 = Math_fround(Math_fround($4 * $4) * Math_fround(Math_fround(3.0) - Math_fround($4 + $4)));
-     $4 = $26 > Math_fround(.5) ? Math_fround(1.0) : Math_fround(-1.0);
-     $29 = Math_fround($16 * Math_fround($29 * Math_fround($4 * Math_fround(.9800000190734863))));
-     $27 = Math_fround(Math_fround(Math_fround($4 * $7) * Math_fround(8.0)) + Math_fround(Math_fround($27 * Math_fround(40.0)) + Math_fround(12.0)));
-     $7 = Math_fround($15 + $27);
-     $4 = $7 > Math_fround(63.0) ? Math_fround(63.0) : $7;
-     $7 = Math_fround($27 - $15);
-     $3 = ~~($7 < Math_fround(1.0) ? Math_fround(1.0) : $7);
-     $13 = $3 + 1 | 0;
-     $8 = (($9 << 8 | 0) + ($3 << 2 | 0) | 0) + $17 | 0;
-     $16 = Math_fround($3 | 0);
+     $2 = $4 + $22 | 0;
+     $6 = $2 + 1 | 0;
+     $6 = Math_imul(($6 >>> 16 | 0) ^ $6 | 0, 2146121005);
+     $6 = Math_imul(($6 >>> 15 | 0) ^ $6 | 0, -2073254261);
+     $2 = Math_imul($2 ^ ($2 >>> 16 | 0) | 0, 2146121005);
+     $2 = Math_imul(($2 >>> 15 | 0) ^ $2 | 0, -2073254261);
+     $15 = Math_fround(Math_fround((($2 >>> 16 | 0) ^ ($2 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0));
+     $26 = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround((($6 >>> 16 | 0) ^ ($6 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0)) - $15) * $8) + $15) > Math_fround(.5) ? Math_fround(1.0) : Math_fround(-1.0);
+     $2 = $4 + $21 | 0;
+     $4 = $2 + 1 | 0;
+     $4 = Math_imul(($4 >>> 16 | 0) ^ $4 | 0, 2146121005);
+     $4 = Math_imul(($4 >>> 15 | 0) ^ $4 | 0, -2073254261);
+     $2 = Math_imul($2 ^ ($2 >>> 16 | 0) | 0, 2146121005);
+     $2 = Math_imul(($2 >>> 15 | 0) ^ $2 | 0, -2073254261);
+     $15 = Math_fround(Math_fround((($2 >>> 16 | 0) ^ ($2 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0));
+     $15 = Math_fround(Math_fround(Math_fround($26 * $7) * Math_fround(8.0)) + Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(Math_fround((($4 >>> 16 | 0) ^ ($4 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0)) - $15) * $8) + $15) * Math_fround(40.0)) + Math_fround(12.0)));
+     $8 = Math_fround($14 + $15);
+     $31 = $8 > Math_fround(63.0) ? Math_fround(63.0) : $8;
+     $8 = Math_fround($15 - $14);
+     $2 = ~~($8 < Math_fround(1.0) ? Math_fround(1.0) : $8);
+     $19 = Math_fround($2 | 0);
+     if (!($31 > $19)) {
+      $2 = $9 + 1 | 0;
+      label5 : while (1) {
+       $3 = Math_fround($2 | 0);
+       $2 = $2 + 1 | 0;
+       if ($3 < $30) {
+        continue label5
+       }
+       break label5;
+      };
+      break block1;
+     }
+     $8 = Math_fround($7 / Math_fround(.04500000178813934));
+     $8 = $8 < Math_fround(0.0) ? Math_fround(0.0) : $8;
+     $8 = $8 > Math_fround(1.0) ? Math_fround(1.0) : $8;
+     $7 = Math_fround(Math_fround($7 + Math_fround(-.25999999046325684)) / Math_fround(.26999998092651367));
+     $7 = $7 < Math_fround(0.0) ? Math_fround(0.0) : $7;
+     $7 = $7 > Math_fround(1.0) ? Math_fround(1.0) : $7;
+     $26 = Math_fround(Math_fround(Math_fround($26 * Math_fround(.9800000190734863)) * Math_fround(Math_fround($8 * $8) * Math_fround(Math_fround(3.0) - Math_fround($8 + $8)))) * Math_fround(Math_fround(1.0) - Math_fround(Math_fround($7 * $7) * Math_fround(Math_fround(3.0) - Math_fround($7 + $7)))));
+     $5 = (($9 << 8 | 0) + ($2 << 2 | 0) | 0) + $24 | 0;
+     $16 = $2 + 1 | 0;
      label7 : while (1) {
-      if ($4 > $16) {
-       $2 = Math_fround(Math_fround($2 - $28) / $11);
-       $15 = Math_fround(-$2);
-       $26 = Math_fround($2 * $2);
-       $5 = $13;
-       $3 = $8;
-       $2 = $16;
-       label6 : while (1) {
-        $6 = $3 - 21504 | 0;
-        $2 = Math_fround(Math_fround($2 - $27) / $11);
-        $7 = Math_fround(Math_fround(Math_fround($2 * $2) + $26) * Math_fround(256.0));
-        $7 = Math_fround($29 * HEAPF32[((~~($7 > Math_fround(4096.0) ? Math_fround(4096.0) : $7) << 2 | 0) + $12 | 0) >> 2]);
-        HEAPF32[$6 >> 2] = Math_fround(Math_fround($15 * $7) + HEAPF32[$6 >> 2]);
-        HEAPF32[$3 >> 2] = Math_fround(Math_fround($2 * $7) + HEAPF32[$3 >> 2]);
-        $3 = $3 + 4 | 0;
-        $2 = Math_fround($5 | 0);
-        $5 = $5 + 1 | 0;
-        if ($2 < $4) {
-         continue label6
-        }
-        break label6;
-       };
-      }
-      $8 = $8 + 256 | 0;
+      $3 = Math_fround(Math_fround($3 - $29) / $12);
+      $8 = Math_fround(-$3);
+      $14 = Math_fround($3 * $3);
+      $2 = $5;
+      $4 = $16;
+      $3 = $19;
+      label6 : while (1) {
+       $6 = $2 - 21504 | 0;
+       $3 = Math_fround(Math_fround($3 - $15) / $12);
+       $7 = Math_fround(Math_fround(Math_fround($3 * $3) + $14) * Math_fround(256.0));
+       $7 = Math_fround($26 * HEAPF32[((~~($7 > Math_fround(4096.0) ? Math_fround(4096.0) : $7) << 2 | 0) + $10 | 0) >> 2]);
+       HEAPF32[$6 >> 2] = Math_fround(Math_fround($8 * $7) + HEAPF32[$6 >> 2]);
+       HEAPF32[$2 >> 2] = Math_fround(Math_fround($3 * $7) + HEAPF32[$2 >> 2]);
+       $2 = $2 + 4 | 0;
+       $3 = Math_fround($4 | 0);
+       $4 = $4 + 1 | 0;
+       if ($3 < $31) {
+        continue label6
+       }
+       break label6;
+      };
+      $5 = $5 + 256 | 0;
       $9 = $9 + 1 | 0;
-      $2 = Math_fround($9 | 0);
-      if ($2 < $34) {
+      $3 = Math_fround($9 | 0);
+      if ($3 < $30) {
        continue label7
       }
       break label7;
      };
     }
-    $10 = $10 + 1.0;
-    if ($25 >= $10) {
+    $13 = $13 + 1.0;
+    if ($20 >= $13) {
      continue label8
     }
     break label8;
    };
   }
-  $13 = $0 + 2875200 | 0;
-  $5 = 0;
+  $9 = $0 + 2875200 | 0;
+  $4 = 0;
   label9 : while (1) {
-   $3 = $0 + $5 | 0;
-   HEAPF32[($3 + 3004228 | 0) >> 2] = $33;
-   HEAPF32[($3 + 3046980 | 0) >> 2] = HEAPF32[($3 + 3046724 | 0) >> 2];
-   HEAPF32[($3 + 3025732 | 0) >> 2] = Math_fround(Math_fround(Math_fround(HEAPF32[($3 + 3111748 | 0) >> 2] + HEAPF32[($3 + 3112004 | 0) >> 2]) * Math_fround(1.600000023841858)) + Math_fround(.800000011920929));
-   $5 = $5 + 4 | 0;
-   if (($5 | 0) != (248 | 0)) {
+   $2 = $0 + $4 | 0;
+   HEAPF32[($2 + 3004228 | 0) >> 2] = $28;
+   HEAPF32[($2 + 3004232 | 0) >> 2] = $28;
+   $16 = $2 + 3046724 | 0;
+   $5 = HEAP32[$16 >> 2];
+   $16 = HEAP32[($16 + 4 | 0) >> 2];
+   $10 = $2 + 3046980 | 0;
+   HEAP32[$10 >> 2] = $5;
+   HEAP32[($10 + 4 | 0) >> 2] = $16;
+   HEAPF32[($2 + 3025732 | 0) >> 2] = Math_fround(Math_fround(Math_fround(HEAPF32[($2 + 3111748 | 0) >> 2] + HEAPF32[($2 + 3112004 | 0) >> 2]) * Math_fround(1.600000023841858)) + Math_fround(.800000011920929));
+   HEAPF32[($2 + 3025736 | 0) >> 2] = Math_fround(Math_fround(Math_fround(HEAPF32[($2 + 3111752 | 0) >> 2] + HEAPF32[($2 + 3112008 | 0) >> 2]) * Math_fround(1.600000023841858)) + Math_fround(.800000011920929));
+   $4 = $4 + 8 | 0;
+   if (($4 | 0) != (248 | 0)) {
     continue label9
    }
    break label9;
   };
-  $12 = $0;
+  $10 = $0;
   $6 = 1;
   label11 : while (1) {
-   $5 = 0;
+   $4 = 0;
    label10 : while (1) {
-    $3 = $5 + $12 | 0;
-    HEAPF32[($3 + 3068996 | 0) >> 2] = Math_fround(Math_fround(Math_fround(Math_fround(HEAPF32[($3 + 3004488 | 0) >> 2] - HEAPF32[($3 + 3004480 | 0) >> 2]) + HEAPF32[($3 + 3026244 | 0) >> 2]) - HEAPF32[($3 + 3025732 | 0) >> 2]) * Math_fround(-.5));
-    $5 = $5 + 4 | 0;
-    if (($5 | 0) != (248 | 0)) {
+    $2 = $4 + $10 | 0;
+    HEAPF32[($2 + 3068996 | 0) >> 2] = Math_fround(Math_fround(Math_fround(Math_fround(HEAPF32[($2 + 3004488 | 0) >> 2] - HEAPF32[($2 + 3004480 | 0) >> 2]) + HEAPF32[($2 + 3026244 | 0) >> 2]) - HEAPF32[($2 + 3025732 | 0) >> 2]) * Math_fround(-.5));
+    $4 = $4 + 4 | 0;
+    if (($4 | 0) != (248 | 0)) {
      continue label10
     }
     break label10;
    };
-   $12 = $12 + 256 | 0;
+   $10 = $10 + 256 | 0;
    $6 = $6 + 1 | 0;
    if (($6 | 0) != (83 | 0)) {
     continue label11
    }
    break label11;
   };
-  $39 = $0 + 3047232 | 0;
-  $9 = 0;
-  label14 : while (1) {
-   $12 = $0;
-   $6 = 0;
-   $8 = 1;
-   label13 : while (1) {
-    $2 = HEAPF32[((($6 << 8 | 0) + $0 | 0) + 3047488 | 0) >> 2];
-    $5 = 0;
-    label12 : while (1) {
-     $3 = $5 + $12 | 0;
-     $2 = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(HEAPF32[($3 + 3068996 | 0) >> 2] + $2) + HEAPF32[($3 + 3047496 | 0) >> 2]) + HEAPF32[($3 + 3047236 | 0) >> 2]) + HEAPF32[($3 + 3047748 | 0) >> 2]) * Math_fround(.25));
-     HEAPF32[($3 + 3047492 | 0) >> 2] = $2;
-     $5 = $5 + 4 | 0;
-     if (($5 | 0) != (248 | 0)) {
-      continue label12
-     }
-     break label12;
-    };
-    $12 = $12 + 256 | 0;
-    $6 = $6 + 1 | 0;
-    $8 = $8 + 1 | 0;
-    if (($8 | 0) != (83 | 0)) {
-     continue label13
+  $6 = 0;
+  $10 = $0;
+  $5 = 1;
+  label13 : while (1) {
+   $3 = HEAPF32[((($6 << 8 | 0) + $0 | 0) + 3047488 | 0) >> 2];
+   $4 = 0;
+   label12 : while (1) {
+    $2 = $4 + $10 | 0;
+    $3 = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(HEAPF32[($2 + 3068996 | 0) >> 2] + $3) + HEAPF32[($2 + 3047496 | 0) >> 2]) + HEAPF32[($2 + 3047236 | 0) >> 2]) + HEAPF32[($2 + 3047748 | 0) >> 2]) * Math_fround(.25));
+    HEAPF32[($2 + 3047492 | 0) >> 2] = $3;
+    $4 = $4 + 4 | 0;
+    if (($4 | 0) != (248 | 0)) {
+     continue label12
     }
-    break label13;
+    break label12;
    };
-   $9 = $9 + 1 | 0;
-   if (($9 | 0) != (5 | 0)) {
-    continue label14
+   $10 = $10 + 256 | 0;
+   $6 = $6 + 1 | 0;
+   $5 = $5 + 1 | 0;
+   if (($5 | 0) != (83 | 0)) {
+    continue label13
    }
-   break label14;
+   break label13;
   };
-  $3 = HEAP32[($0 + 3176776 | 0) >> 2];
-  $20 = Math_imul($3, 43008) + $13 | 0;
-  $35 = 1 - $3 | 0;
-  $40 = Math_imul($35, 43008) + $13 | 0;
-  $22 = 1;
+  $6 = 0;
+  $10 = $0;
+  $5 = 1;
+  label15 : while (1) {
+   $3 = HEAPF32[((($6 << 8 | 0) + $0 | 0) + 3047488 | 0) >> 2];
+   $4 = 0;
+   label14 : while (1) {
+    $2 = $4 + $10 | 0;
+    $3 = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(HEAPF32[($2 + 3068996 | 0) >> 2] + $3) + HEAPF32[($2 + 3047496 | 0) >> 2]) + HEAPF32[($2 + 3047236 | 0) >> 2]) + HEAPF32[($2 + 3047748 | 0) >> 2]) * Math_fround(.25));
+    HEAPF32[($2 + 3047492 | 0) >> 2] = $3;
+    $4 = $4 + 4 | 0;
+    if (($4 | 0) != (248 | 0)) {
+     continue label14
+    }
+    break label14;
+   };
+   $10 = $10 + 256 | 0;
+   $6 = $6 + 1 | 0;
+   $5 = $5 + 1 | 0;
+   if (($5 | 0) != (83 | 0)) {
+    continue label15
+   }
+   break label15;
+  };
+  $6 = 0;
+  $10 = $0;
+  $5 = 1;
   label17 : while (1) {
-   $41 = $22 << 6 | 0;
-   $26 = Math_fround($22 >>> 0);
-   $21 = $22 >>> 0 > 3 >>> 0;
-   $23 = 1;
+   $3 = HEAPF32[((($6 << 8 | 0) + $0 | 0) + 3047488 | 0) >> 2];
+   $4 = 0;
    label16 : while (1) {
-    $17 = ($23 + $41 | 0) << 2 | 0;
-    $13 = $17 + $32 | 0;
-    $3 = $17 + $39 | 0;
-    $2 = Math_fround(Math_fround(Math_fround(HEAPF32[($3 + 4 | 0) >> 2] - HEAPF32[($3 - 4 | 0) >> 2]) * Math_fround(-.5)) + HEAPF32[($17 + $38 | 0) >> 2]);
-    $2 = $2 < Math_fround(-2.799999952316284) ? Math_fround(-2.799999952316284) : $2;
-    HEAPF32[$13 >> 2] = $2 > Math_fround(2.799999952316284) ? Math_fround(2.799999952316284) : $2;
-    $14 = $17 + $31 | 0;
-    $2 = Math_fround(Math_fround(Math_fround(HEAPF32[($3 + 256 | 0) >> 2] - HEAPF32[($3 - 256 | 0) >> 2]) * Math_fround(-.5)) + HEAPF32[($17 + $36 | 0) >> 2]);
-    $2 = $2 < Math_fround(-.44999998807907104) ? Math_fround(-.44999998807907104) : $2;
-    HEAPF32[$14 >> 2] = $2 > Math_fround(5.5) ? Math_fround(5.5) : $2;
-    $19 = ($23 << 2 | 0) + $30 | 0;
-    $18 = $17 + $40 | 0;
-    $15 = Math_fround($23 >>> 0);
-    $7 = Math_fround(0.0);
-    $5 = 0;
-    $12 = 1;
-    label15 : while (1) {
-     $6 = Math_imul($5, 21504);
-     $2 = Math_fround($5 >>> 0);
-     $4 = Math_fround($26 - Math_fround(HEAPF32[$14 >> 2] * Math_fround(Math_fround($2 * Math_fround(.11999999731779099)) + Math_fround(.9399999976158142))));
-     $4 = $4 < Math_fround(.009999999776482582) ? Math_fround(.009999999776482582) : $4;
-     $4 = $4 > Math_fround(82.98999786376953) ? Math_fround(82.98999786376953) : $4;
-     $8 = ~~$4;
-     $2 = Math_fround(Math_fround(Math_fround($2 + Math_fround(-.5)) * Math_fround(.27000001072883606)) + Math_fround($15 - HEAPF32[$13 >> 2]));
-     $2 = $2 < Math_fround(.009999999776482582) ? Math_fround(.009999999776482582) : $2;
-     $2 = $2 > Math_fround(62.9900016784668) ? Math_fround(62.9900016784668) : $2;
-     $9 = ~~$2;
-     $3 = (($6 + $20 | 0) + ($8 << 8 | 0) | 0) + ($9 << 2 | 0) | 0;
-     $11 = HEAPF32[($3 + 256 | 0) >> 2];
-     $2 = Math_fround($2 - Math_fround($9 | 0));
-     $16 = Math_fround(Math_fround(Math_fround(HEAPF32[($3 + 260 | 0) >> 2] - $11) * $2) + $11);
-     $11 = HEAPF32[$3 >> 2];
-     $2 = Math_fround(Math_fround(Math_fround(HEAPF32[($3 + 4 | 0) >> 2] - $11) * $2) + $11);
-     $2 = Math_fround(Math_fround(Math_fround($16 - $2) * Math_fround($4 - Math_fround($8 | 0))) + $2);
-     if (!$21) {
-      $4 = HEAPF32[(($5 << 8 | 0) + $19 | 0) >> 2];
-      $4 = $4 > Math_fround(1.2999999523162842) ? Math_fround(1.2999999523162842) : $4;
-      $2 = $2 > $4 ? $2 : $4;
-     }
-     $4 = Math_fround(Math_fround(Math_fround($2 * Math_fround(4.849999904632568)) + Math_fround(1.159999966621399)) * Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(1.0) - ($2 > Math_fround(1.0) ? Math_fround(1.0) : $2)) * Math_fround(.7300000190734863)) + Math_fround(.27000001072883606)) * Math_fround(.019999999552965164)));
-     $4 = $2 < $4 ? $2 : $4;
-     HEAPF32[($6 + $18 | 0) >> 2] = Math_fround($2 - $4);
-     $7 = Math_fround($7 + $4);
-     $5 = 1;
-     $3 = $12 & 1 | 0;
-     $12 = 0;
-     if ($3) {
-      continue label15
-     }
-     break label15;
-    };
-    $3 = $17 + $37 | 0;
-    $2 = Math_fround(Math_fround(HEAPF32[$3 >> 2] * Math_fround(.7900000214576721)) + Math_fround($7 * Math_fround(3.5)));
-    HEAPF32[$3 >> 2] = $2 > Math_fround(1.5) ? Math_fround(1.5) : $2;
-    $23 = $23 + 1 | 0;
-    if (($23 | 0) != (63 | 0)) {
+    $2 = $4 + $10 | 0;
+    $3 = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(HEAPF32[($2 + 3068996 | 0) >> 2] + $3) + HEAPF32[($2 + 3047496 | 0) >> 2]) + HEAPF32[($2 + 3047236 | 0) >> 2]) + HEAPF32[($2 + 3047748 | 0) >> 2]) * Math_fround(.25));
+    HEAPF32[($2 + 3047492 | 0) >> 2] = $3;
+    $4 = $4 + 4 | 0;
+    if (($4 | 0) != (248 | 0)) {
      continue label16
     }
     break label16;
    };
-   $22 = $22 + 1 | 0;
-   if (($22 | 0) != (83 | 0)) {
+   $10 = $10 + 256 | 0;
+   $6 = $6 + 1 | 0;
+   $5 = $5 + 1 | 0;
+   if (($5 | 0) != (83 | 0)) {
     continue label17
    }
    break label17;
   };
-  HEAP32[($0 + 3176776 | 0) >> 2] = $35;
+  $6 = 0;
+  $10 = $0;
+  $5 = 1;
+  label19 : while (1) {
+   $3 = HEAPF32[((($6 << 8 | 0) + $0 | 0) + 3047488 | 0) >> 2];
+   $4 = 0;
+   label18 : while (1) {
+    $2 = $4 + $10 | 0;
+    $3 = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(HEAPF32[($2 + 3068996 | 0) >> 2] + $3) + HEAPF32[($2 + 3047496 | 0) >> 2]) + HEAPF32[($2 + 3047236 | 0) >> 2]) + HEAPF32[($2 + 3047748 | 0) >> 2]) * Math_fround(.25));
+    HEAPF32[($2 + 3047492 | 0) >> 2] = $3;
+    $4 = $4 + 4 | 0;
+    if (($4 | 0) != (248 | 0)) {
+     continue label18
+    }
+    break label18;
+   };
+   $10 = $10 + 256 | 0;
+   $6 = $6 + 1 | 0;
+   $5 = $5 + 1 | 0;
+   if (($5 | 0) != (83 | 0)) {
+    continue label19
+   }
+   break label19;
+  };
+  $6 = 0;
+  $10 = $0;
+  $5 = 1;
+  label21 : while (1) {
+   $3 = HEAPF32[((($6 << 8 | 0) + $0 | 0) + 3047488 | 0) >> 2];
+   $4 = 0;
+   label20 : while (1) {
+    $2 = $4 + $10 | 0;
+    $3 = Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(HEAPF32[($2 + 3068996 | 0) >> 2] + $3) + HEAPF32[($2 + 3047496 | 0) >> 2]) + HEAPF32[($2 + 3047236 | 0) >> 2]) + HEAPF32[($2 + 3047748 | 0) >> 2]) * Math_fround(.25));
+    HEAPF32[($2 + 3047492 | 0) >> 2] = $3;
+    $4 = $4 + 4 | 0;
+    if (($4 | 0) != (248 | 0)) {
+     continue label20
+    }
+    break label20;
+   };
+   $10 = $10 + 256 | 0;
+   $6 = $6 + 1 | 0;
+   $5 = $5 + 1 | 0;
+   if (($5 | 0) != (83 | 0)) {
+    continue label21
+   }
+   break label21;
+  };
+  $2 = HEAP32[($0 + 3176776 | 0) >> 2];
+  $27 = 1 - $2 | 0;
+  $21 = Math_imul($2, -43008) + $0 | 0;
+  $24 = Math_imul($2, 43008) + $9 | 0;
+  $23 = $24 + 21504 | 0;
+  $22 = $0;
+  $17 = 1;
+  label23 : while (1) {
+   $12 = Math_fround($17 >>> 0);
+   $4 = 0;
+   $5 = $17 >>> 0 > 3 >>> 0;
+   $6 = 1;
+   label22 : while (1) {
+    $2 = $4 + $22 | 0;
+    $9 = $2 + 2961476 | 0;
+    $3 = Math_fround(Math_fround(Math_fround(HEAPF32[($2 + 3047496 | 0) >> 2] - HEAPF32[($2 + 3047488 | 0) >> 2]) * Math_fround(-.5)) + HEAPF32[($2 + 3004484 | 0) >> 2]);
+    $3 = $3 < Math_fround(-2.799999952316284) ? Math_fround(-2.799999952316284) : $3;
+    $3 = $3 > Math_fround(2.799999952316284) ? Math_fround(2.799999952316284) : $3;
+    HEAPF32[$9 >> 2] = $3;
+    $7 = Math_fround(Math_fround(Math_fround(HEAPF32[($2 + 3047748 | 0) >> 2] - HEAPF32[($2 + 3047236 | 0) >> 2]) * Math_fround(-.5)) + HEAPF32[($2 + 3025988 | 0) >> 2]);
+    $7 = $7 < Math_fround(-.44999998807907104) ? Math_fround(-.44999998807907104) : $7;
+    $7 = $7 > Math_fround(5.5) ? Math_fround(5.5) : $7;
+    HEAPF32[($2 + 2982980 | 0) >> 2] = $7;
+    $8 = Math_fround($12 + Math_fround($7 * Math_fround(-.9399999976158142)));
+    $8 = $8 < Math_fround(.009999999776482582) ? Math_fround(.009999999776482582) : $8;
+    $8 = $8 > Math_fround(82.98999786376953) ? Math_fround(82.98999786376953) : $8;
+    $16 = ~~$8;
+    $14 = Math_fround($6 >>> 0);
+    $3 = Math_fround(Math_fround($14 - $3) + Math_fround(-.13500000536441803));
+    $3 = $3 < Math_fround(.009999999776482582) ? Math_fround(.009999999776482582) : $3;
+    $3 = $3 > Math_fround(62.9900016784668) ? Math_fround(62.9900016784668) : $3;
+    $18 = ~~$3;
+    $10 = (($16 << 8 | 0) + $24 | 0) + ($18 << 2 | 0) | 0;
+    $15 = HEAPF32[($10 + 256 | 0) >> 2];
+    $3 = Math_fround($3 - Math_fround($18 | 0));
+    $19 = Math_fround(Math_fround(Math_fround(HEAPF32[($10 + 260 | 0) >> 2] - $15) * $3) + $15);
+    $15 = HEAPF32[$10 >> 2];
+    $3 = Math_fround(Math_fround(Math_fround(HEAPF32[($10 + 4 | 0) >> 2] - $15) * $3) + $15);
+    $3 = Math_fround(Math_fround(Math_fround($19 - $3) * Math_fround($8 - Math_fround($16 | 0))) + $3);
+    $7 = Math_fround(-$7);
+    $16 = $0 + $4 | 0;
+    if (!$5) {
+     $8 = HEAPF32[($16 + 3111748 | 0) >> 2];
+     $8 = $8 > Math_fround(1.2999999523162842) ? Math_fround(1.2999999523162842) : $8;
+     $3 = $3 > $8 ? $3 : $8;
+    }
+    $18 = $4 + $21 | 0;
+    $8 = Math_fround(Math_fround(Math_fround($3 * Math_fround(4.849999904632568)) + Math_fround(1.159999966621399)) * Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(1.0) - ($3 > Math_fround(1.0) ? Math_fround(1.0) : $3)) * Math_fround(.7300000190734863)) + Math_fround(.27000001072883606)) * Math_fround(.019999999552965164)));
+    $8 = $3 < $8 ? $3 : $8;
+    HEAPF32[($18 + 2918468 | 0) >> 2] = Math_fround($3 - $8);
+    $3 = Math_fround(Math_fround($7 * Math_fround(1.059999942779541)) + $12);
+    $3 = $3 < Math_fround(.009999999776482582) ? Math_fround(.009999999776482582) : $3;
+    $3 = $3 > Math_fround(82.98999786376953) ? Math_fround(82.98999786376953) : $3;
+    $25 = ~~$3;
+    $7 = Math_fround(Math_fround($14 - HEAPF32[$9 >> 2]) + Math_fround(.13500000536441803));
+    $7 = $7 < Math_fround(.009999999776482582) ? Math_fround(.009999999776482582) : $7;
+    $7 = $7 > Math_fround(62.9900016784668) ? Math_fround(62.9900016784668) : $7;
+    $9 = ~~$7;
+    $10 = (($25 << 8 | 0) + $23 | 0) + ($9 << 2 | 0) | 0;
+    $14 = HEAPF32[($10 + 256 | 0) >> 2];
+    $7 = Math_fround($7 - Math_fround($9 | 0));
+    $19 = Math_fround(Math_fround(Math_fround(HEAPF32[($10 + 260 | 0) >> 2] - $14) * $7) + $14);
+    $14 = HEAPF32[$10 >> 2];
+    $7 = Math_fround(Math_fround(Math_fround(HEAPF32[($10 + 4 | 0) >> 2] - $14) * $7) + $14);
+    $3 = Math_fround(Math_fround(Math_fround($19 - $7) * Math_fround($3 - Math_fround($25 | 0))) + $7);
+    $7 = Math_fround($8 + Math_fround(0.0));
+    if (!$5) {
+     $8 = HEAPF32[($16 + 3112004 | 0) >> 2];
+     $8 = $8 > Math_fround(1.2999999523162842) ? Math_fround(1.2999999523162842) : $8;
+     $3 = $3 > $8 ? $3 : $8;
+    }
+    $8 = Math_fround(Math_fround(Math_fround($3 * Math_fround(4.849999904632568)) + Math_fround(1.159999966621399)) * Math_fround(Math_fround(Math_fround(Math_fround(Math_fround(1.0) - ($3 > Math_fround(1.0) ? Math_fround(1.0) : $3)) * Math_fround(.7300000190734863)) + Math_fround(.27000001072883606)) * Math_fround(.019999999552965164)));
+    $8 = $3 < $8 ? $3 : $8;
+    HEAPF32[($18 + 2939972 | 0) >> 2] = Math_fround($3 - $8);
+    $2 = $2 + 3090500 | 0;
+    $3 = Math_fround(Math_fround(HEAPF32[$2 >> 2] * Math_fround(.7900000214576721)) + Math_fround(Math_fround($7 + $8) * Math_fround(3.5)));
+    HEAPF32[$2 >> 2] = $3 > Math_fround(1.5) ? Math_fround(1.5) : $3;
+    $6 = $6 + 1 | 0;
+    $4 = $4 + 4 | 0;
+    if (($4 | 0) != (248 | 0)) {
+     continue label22
+    }
+    break label22;
+   };
+   $22 = $22 + 256 | 0;
+   $21 = $21 + 256 | 0;
+   $17 = $17 + 1 | 0;
+   if (($17 | 0) != (83 | 0)) {
+    continue label23
+   }
+   break label23;
+  };
+  HEAP32[($0 + 3176776 | 0) >> 2] = $27;
  }
 
  function expose($0) {
@@ -4119,107 +4843,280 @@ function asmFunc(imports) {
   HEAPF32[($0 + 301568 | 0) >> 2] = $2 > Math_fround(1.4500000476837158) ? Math_fround(1.4500000476837158) : $2;
  }
 
- function noise($0, $1) {
-  var $2 = Math_fround(0), $3 = 0, $4 = 0.0, $5 = Math_fround(0);
-  $4 = Math_floor($0);
-  $1 = (~~($4 + Math_floor($4 * 2.3283064365386963e-10) * -4294967296.0) >>> 0) + Math_imul($1, 65537) | 0;
-  $3 = $1 + 1 | 0;
-  $3 = Math_imul(($3 >>> 16 | 0) ^ $3 | 0, 2146121005);
-  $3 = Math_imul(($3 >>> 15 | 0) ^ $3 | 0, -2073254261);
-  $1 = Math_imul($1 ^ ($1 >>> 16 | 0) | 0, 2146121005);
-  $1 = Math_imul(($1 >>> 15 | 0) ^ $1 | 0, -2073254261);
-  $5 = Math_fround(Math_fround((($1 >>> 16 | 0) ^ ($1 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0));
-  $2 = Math_fround($0 - $4);
-  $2 = $2 < Math_fround(0.0) ? Math_fround(0.0) : $2;
-  $2 = $2 > Math_fround(1.0) ? Math_fround(1.0) : $2;
-  return Math_fround(Math_fround(Math_fround(Math_fround(Math_fround((($3 >>> 16 | 0) ^ ($3 & 65535 | 0) | 0) >>> 0) / Math_fround(65535.0)) - $5) * Math_fround(Math_fround($2 * $2) * Math_fround(Math_fround(3.0) - Math_fround($2 + $2)))) + $5);
- }
-
  function stamp($0, $1, $2, $3, $4, $5, $6, $7) {
-  var $8 = Math_fround(0), $9 = Math_fround(0), $10 = 0, $11 = Math_fround(0), $12 = 0, $13 = Math_fround(0), $14 = 0, $15 = 0, $16 = Math_fround(0), $17 = 0, $18 = 0, $19 = 0, $20 = 0, $21 = Math_fround(0), $22 = Math_fround(0), $23 = 0, $24 = 0, $25 = Math_fround(0), $26 = Math_fround(0), $27 = Math_fround(0), $28 = 0;
-  $17 = ~~HEAPF32[($1 + 1588 | 0) >> 2];
-  $11 = Math_fround($17 | 0);
-  $18 = ~~HEAPF32[($1 + 1592 | 0) >> 2];
-  $13 = Math_fround($18 | 0);
-  $9 = Math_fround(Math_fround($4 * ($11 > $13 ? $11 : $13)) * Math_fround(.6200000047683716));
-  $8 = Math_fround($3 + $9);
-  $21 = $8 > Math_fround(432.0) ? Math_fround(432.0) : $8;
-  $8 = Math_fround($3 - $9);
-  $15 = ~~($8 < Math_fround(0.0) ? Math_fround(0.0) : $8);
-  $8 = Math_fround($15 | 0);
-  if ($21 > $8) {
-   $16 = Math_fround($2 + $9);
-   $16 = $16 > Math_fround(768.0) ? Math_fround(768.0) : $16;
-   $9 = Math_fround($2 - $9);
-   $14 = ~~($9 < Math_fround(0.0) ? Math_fround(0.0) : $9);
-   $23 = $14 + 1 | 0;
-   $19 = ($0 + (Math_imul($15, 3072) + ($14 << 2 | 0) | 0) | 0) + 1327104 | 0;
-   $22 = Math_fround($14 | 0);
-   $24 = $0 + 2687796 | 0;
-   $25 = Math_fround(-$6);
-   $26 = Math_fround($13 * Math_fround(.5));
-   $27 = Math_fround($11 * Math_fround(.5049999952316284));
+  var $8 = Math_fround(0), $9 = Math_fround(0), $10 = Math_fround(0), $11 = Math_fround(0), $12 = 0, $13 = 0, $14 = Math_fround(0), $15 = 0, $16 = 0, $17 = 0, $18 = 0, $19 = 0, $20 = Math_fround(0), $21 = 0, $22 = Math_fround(0), $23 = 0, $24 = Math_fround(0), $25 = Math_fround(0), $26 = Math_fround(0), $27 = Math_fround(0), $28 = Math_fround(0), $29 = 0, $30 = 0, $31 = 0, $32 = Math_fround(0), $33 = Math_fround(0), $34 = Math_fround(0), $35 = 0, $36 = Math_fround(0);
+  $18 = ~~HEAPF32[($1 + 1588 | 0) >> 2];
+  $11 = Math_fround($18 | 0);
+  $19 = ~~HEAPF32[($1 + 1592 | 0) >> 2];
+  $10 = Math_fround($19 | 0);
+  $8 = Math_fround(Math_fround($4 * ($11 > $10 ? $11 : $10)) * Math_fround(.6200000047683716));
+  $9 = Math_fround($3 + $8);
+  $26 = $9 > Math_fround(432.0) ? Math_fround(432.0) : $9;
+  $15 = HEAP32[($0 + 2761416 | 0) >> 2];
+  $9 = Math_fround($3 - $8);
+  $21 = (($15 + ~~($9 < Math_fround(0.0) ? Math_fround(0.0) : $9) | 0) - 1 | 0) & (0 - $15 | 0) | 0;
+  $9 = Math_fround($21 | 0);
+  if ($26 > $9) {
+   $22 = Math_fround($2 + $8);
+   $27 = $22 > Math_fround(768.0) ? Math_fround(768.0) : $22;
+   $8 = Math_fround($2 - $8);
+   $29 = ~~($8 < Math_fround(0.0) ? Math_fround(0.0) : $8) - 1 | 0;
+   $30 = $0 + 1327104 | 0;
+   $31 = $0 + 2687796 | 0;
+   $24 = Math_fround($19 - 1 | 0 | 0);
+   $25 = Math_fround($18 - 1 | 0 | 0);
+   $32 = Math_fround(-$6);
+   $33 = Math_fround($10 * Math_fround(.5));
+   $34 = Math_fround($11 * Math_fround(.5049999952316284));
    label1 : while (1) {
-    if ($16 > $22) {
-     $13 = Math_fround(Math_fround($8 - $3) / $4);
-     $0 = $19;
-     $10 = $23;
-     $8 = $22;
+    $19 = ($15 + $29 | 0) & (0 - $15 | 0) | 0;
+    $8 = Math_fround($19 | 0);
+    if ($27 > $8) {
+     $35 = Math_imul($21, 3072) + $30 | 0;
+     $22 = Math_fround(Math_fround($9 - $3) / $4);
      label : while (1) {
-      $14 = $10;
-      $10 = HEAP32[($1 + 20 | 0) >> 2] + $24 | 0;
-      $8 = Math_fround(Math_fround($8 - $2) / $4);
-      $9 = Math_fround(Math_fround($13 * $6) + Math_fround($27 + Math_fround($5 * $8)));
-      $11 = Math_fround(Math_fround($13 * $5) + Math_fround($26 + Math_fround($8 * $25)));
-      $8 = maskAt($10, $17, $18, $9, $11);
-      block4 : {
-       block3 : {
-        if (!$7) {
-         $10 = -13753545;
-         if ($8 > Math_fround(.009999999776482582)) {
-          break block3
+      $9 = Math_fround(Math_fround($8 - $2) / $4);
+      $8 = Math_fround(Math_fround($22 * $5) + Math_fround($33 + Math_fround($9 * $32)));
+      $13 = HEAP32[($1 + 20 | 0) >> 2] + $31 | 0;
+      block5 : {
+       block4 : {
+        block3 : {
+         block2 : {
+          $9 = Math_fround(Math_fround($22 * $6) + Math_fround($34 + Math_fround($5 * $9)));
+          if ($9 < Math_fround(0.0)) {
+           break block2
+          }
+          if ($8 < Math_fround(0.0)) {
+           break block2
+          }
+          if ($9 >= $25) {
+           break block2
+          }
+          if ($8 >= $24) {
+           break block2
+          }
+          $17 = ~~$9;
+          $16 = ~~$8;
+          $12 = $17 + (Math_imul($18, $16) + $13 | 0) | 0;
+          $23 = $18 + $12 | 0;
+          $11 = Math_fround(HEAPU8[$23 >> 0] >>> 0);
+          $10 = Math_fround($9 - Math_fround($17 | 0));
+          $14 = Math_fround(Math_fround(Math_fround(Math_fround(HEAPU8[($23 + 1 | 0) >> 0] >>> 0) - $11) * $10) + $11);
+          $11 = Math_fround(HEAPU8[$12 >> 0] >>> 0);
+          $11 = Math_fround(Math_fround(Math_fround(Math_fround(HEAPU8[($12 + 1 | 0) >> 0] >>> 0) - $11) * $10) + $11);
+          $11 = Math_fround(Math_fround(Math_fround(Math_fround($14 - $11) * Math_fround($8 - Math_fround($16 | 0))) + $11) / Math_fround(255.0));
+          if ($7) {
+           break block3
+          }
+          $13 = -13753545;
+          if ($11 > Math_fround(.009999999776482582)) {
+           break block4
+          }
+          break block5;
          }
-         break block4;
+         $11 = Math_fround(0.0);
+         if (!$7) {
+          break block5
+         }
         }
-        $8 = Math_fround(Math_fround($8 * Math_fround(.46000000834465027)) + Math_fround(Math_fround(maskAt($10, $17, $18, Math_fround($9 + Math_fround(-1.149999976158142)), Math_fround($11 + Math_fround(-.9100000262260437))) + maskAt($10, $17, $18, Math_fround($9 + Math_fround(1.149999976158142)), Math_fround($11 + Math_fround(.9100000262260437)))) * Math_fround(.27000001072883606)));
+        $28 = Math_fround(0.0);
+        $14 = Math_fround($9 + Math_fround(-1.149999976158142));
+        $10 = Math_fround(0.0);
+        block6 : {
+         if ($14 < Math_fround(0.0)) {
+          break block6
+         }
+         $20 = Math_fround($8 + Math_fround(-.9100000262260437));
+         $10 = Math_fround(0.0);
+         if ($20 < Math_fround(0.0)) {
+          break block6
+         }
+         $10 = Math_fround(0.0);
+         if ($14 >= $25) {
+          break block6
+         }
+         $10 = Math_fround(0.0);
+         if ($24 <= $20) {
+          break block6
+         }
+         $17 = ~~$14;
+         $16 = ~~$20;
+         $12 = $17 + (Math_imul($18, $16) + $13 | 0) | 0;
+         $23 = $18 + $12 | 0;
+         $10 = Math_fround(HEAPU8[$23 >> 0] >>> 0);
+         $14 = Math_fround($14 - Math_fround($17 | 0));
+         $36 = Math_fround(Math_fround(Math_fround(Math_fround(HEAPU8[($23 + 1 | 0) >> 0] >>> 0) - $10) * $14) + $10);
+         $10 = Math_fround(HEAPU8[$12 >> 0] >>> 0);
+         $10 = Math_fround(Math_fround(Math_fround(Math_fround(HEAPU8[($12 + 1 | 0) >> 0] >>> 0) - $10) * $14) + $10);
+         $10 = Math_fround(Math_fround(Math_fround(Math_fround($36 - $10) * Math_fround($20 - Math_fround($16 | 0))) + $10) / Math_fround(255.0));
+        }
+        $9 = Math_fround($9 + Math_fround(1.149999976158142));
+        block7 : {
+         if ($9 < Math_fround(0.0)) {
+          break block7
+         }
+         $8 = Math_fround($8 + Math_fround(.9100000262260437));
+         if ($8 < Math_fround(0.0)) {
+          break block7
+         }
+         if ($9 >= $25) {
+          break block7
+         }
+         if ($8 >= $24) {
+          break block7
+         }
+         $16 = ~~$9;
+         $12 = ~~$8;
+         $13 = $16 + (Math_imul($18, $12) + $13 | 0) | 0;
+         $17 = $18 + $13 | 0;
+         $14 = Math_fround(HEAPU8[$17 >> 0] >>> 0);
+         $9 = Math_fround($9 - Math_fround($16 | 0));
+         $20 = Math_fround(Math_fround(Math_fround(Math_fround(HEAPU8[($17 + 1 | 0) >> 0] >>> 0) - $14) * $9) + $14);
+         $14 = Math_fround(HEAPU8[$13 >> 0] >>> 0);
+         $9 = Math_fround(Math_fround(Math_fround(Math_fround(HEAPU8[($13 + 1 | 0) >> 0] >>> 0) - $14) * $9) + $14);
+         $28 = Math_fround(Math_fround(Math_fround(Math_fround($20 - $9) * Math_fround($8 - Math_fround($12 | 0))) + $9) / Math_fround(255.0));
+        }
+        $8 = Math_fround(Math_fround($11 * Math_fround(.46000000834465027)) + Math_fround(Math_fround($10 + $28) * Math_fround(.27000001072883606)));
         if (!($8 > Math_fround(.009999999776482582))) {
-         break block4
+         break block5
         }
-        $8 = Math_fround($8 * Math_fround(.7300000190734863));
-        $10 = -13622463;
+        $11 = Math_fround($8 * Math_fround(.7300000190734863));
+        $13 = -13622463;
        }
-       $20 = HEAP32[$0 >> 2];
-       $12 = ($20 >>> 8 | 0) & 255 | 0;
-       $9 = Math_fround(Math_fround(Math_fround(35 - $12 | 0 | 0) * $8) + Math_fround($12 >>> 0));
-       $9 = $9 < Math_fround(0.0) ? Math_fround(0.0) : $9;
-       $28 = ~~($9 > Math_fround(255.0) ? Math_fround(255.0) : $9) >>> 0 << 8 | 0;
-       $12 = $20 & 255 | 0;
-       $9 = Math_fround(Math_fround(Math_fround(($10 & 119 | 0) - $12 | 0 | 0) * $8) + Math_fround($12 >>> 0));
-       $9 = $9 < Math_fround(0.0) ? Math_fround(0.0) : $9;
-       $12 = ($10 >>> 16 | 0) & 62 | 0;
-       $10 = ($20 >>> 16 | 0) & 255 | 0;
-       $8 = Math_fround(Math_fround(Math_fround($12 - $10 | 0 | 0) * $8) + Math_fround($10 >>> 0));
+       $15 = ($19 << 2 | 0) + $35 | 0;
+       $17 = $15;
+       $15 = HEAP32[$15 >> 2];
+       $12 = ($15 >>> 8 | 0) & 255 | 0;
+       $8 = Math_fround(Math_fround(Math_fround(35 - $12 | 0 | 0) * $11) + Math_fround($12 >>> 0));
        $8 = $8 < Math_fround(0.0) ? Math_fround(0.0) : $8;
-       HEAP32[$0 >> 2] = $28 | ~~($9 > Math_fround(255.0) ? Math_fround(255.0) : $9) >>> 0 | 0 | (~~($8 > Math_fround(255.0) ? Math_fround(255.0) : $8) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
+       $16 = ~~($8 > Math_fround(255.0) ? Math_fround(255.0) : $8) >>> 0 << 8 | 0;
+       $12 = $15 & 255 | 0;
+       $8 = Math_fround(Math_fround(Math_fround(($13 & 119 | 0) - $12 | 0 | 0) * $11) + Math_fround($12 >>> 0));
+       $8 = $8 < Math_fround(0.0) ? Math_fround(0.0) : $8;
+       $12 = $16 | ~~($8 > Math_fround(255.0) ? Math_fround(255.0) : $8) >>> 0 | 0;
+       $16 = ($13 >>> 16 | 0) & 62 | 0;
+       $13 = ($15 >>> 16 | 0) & 255 | 0;
+       $8 = Math_fround(Math_fround(Math_fround($16 - $13 | 0 | 0) * $11) + Math_fround($13 >>> 0));
+       $8 = $8 < Math_fround(0.0) ? Math_fround(0.0) : $8;
+       HEAP32[$17 >> 2] = $12 | (~~($8 > Math_fround(255.0) ? Math_fround(255.0) : $8) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
+       $15 = HEAP32[($0 + 2761416 | 0) >> 2];
       }
-      $0 = $0 + 4 | 0;
-      $10 = $14 + 1 | 0;
-      $8 = Math_fround($14 | 0);
-      if ($8 < $16) {
+      $19 = $15 + $19 | 0;
+      $8 = Math_fround($19 | 0);
+      if ($8 < $27) {
        continue label
       }
       break label;
      };
     }
-    $19 = $19 + 3072 | 0;
-    $15 = $15 + 1 | 0;
-    $8 = Math_fround($15 | 0);
-    if ($8 < $21) {
+    $21 = $15 + $21 | 0;
+    $9 = Math_fround($21 | 0);
+    if ($9 < $26) {
      continue label1
     }
     break label1;
    };
   }
+ }
+
+ function sampleReflection($0, $1, $2) {
+  var $3 = 0, $4 = 0, $5 = 0, $6 = 0, $7 = 0, $8 = Math_fround(0), $9 = Math_fround(0), $10 = 0;
+  $3 = HEAP32[($0 + 2761416 | 0) >> 2];
+  if (($3 | 0) == (1 | 0)) {
+   return sample($0 + 1327104 | 0, $1, $2)
+  }
+  $8 = Math_fround(Math_fround((432 | 0) / ($3 | 0) | 0 | 0) + Math_fround(-1.0010000467300415));
+  $9 = Math_fround($3 | 0);
+  $2 = Math_fround($2 / $9);
+  $2 = $2 < Math_fround(0.0) ? Math_fround(0.0) : $2;
+  $8 = $2 > $8 ? $8 : $2;
+  $10 = ~~$8;
+  $2 = Math_fround(Math_fround((768 | 0) / ($3 | 0) | 0 | 0) + Math_fround(-1.0010000467300415));
+  $1 = Math_fround($1 / $9);
+  $1 = $1 < Math_fround(0.0) ? Math_fround(0.0) : $1;
+  $2 = $1 > $2 ? $2 : $1;
+  $4 = ~~$2;
+  $0 = ((Math_imul($3, Math_imul($10, 768) + $4 | 0) << 2 | 0) + $0 | 0) + 1327104 | 0;
+  $5 = HEAP32[($0 + Math_imul($3, 3076) | 0) >> 2];
+  $7 = HEAP32[(Math_imul($3, 3072) + $0 | 0) >> 2];
+  $6 = ($7 >>> 16 | 0) & 255 | 0;
+  $2 = Math_fround($2 - Math_fround($4 | 0));
+  $1 = Math_fround(Math_fround(Math_fround((($5 >>> 16 | 0) & 255 | 0) - $6 | 0 | 0) * $2) + Math_fround($6 >>> 0));
+  $1 = $1 < Math_fround(0.0) ? Math_fround(0.0) : $1;
+  $6 = ~~($1 > Math_fround(255.0) ? Math_fround(255.0) : $1) >>> 0 << 16 | 0;
+  $4 = ($7 >>> 8 | 0) & 255 | 0;
+  $1 = Math_fround(Math_fround(Math_fround((($5 >>> 8 | 0) & 255 | 0) - $4 | 0 | 0) * $2) + Math_fround($4 >>> 0));
+  $1 = $1 < Math_fround(0.0) ? Math_fround(0.0) : $1;
+  $4 = $6 | (~~($1 > Math_fround(255.0) ? Math_fround(255.0) : $1) >>> 0 << 8 | 0) | 0;
+  $6 = $5 & 255 | 0;
+  $5 = $7 & 255 | 0;
+  $1 = Math_fround(Math_fround(Math_fround($6 - $5 | 0 | 0) * $2) + Math_fround($5 >>> 0));
+  $1 = $1 < Math_fround(0.0) ? Math_fround(0.0) : $1;
+  $5 = ~~($1 > Math_fround(255.0) ? Math_fround(255.0) : $1) >>> 0;
+  $7 = $4 | $5 | 0;
+  $3 = HEAP32[(($3 << 2 | 0) + $0 | 0) >> 2];
+  $0 = HEAP32[$0 >> 2];
+  $4 = ($0 >>> 16 | 0) & 255 | 0;
+  $1 = Math_fround(Math_fround(Math_fround((($3 >>> 16 | 0) & 255 | 0) - $4 | 0 | 0) * $2) + Math_fround($4 >>> 0));
+  $1 = $1 < Math_fround(0.0) ? Math_fround(0.0) : $1;
+  $6 = ~~($1 > Math_fround(255.0) ? Math_fround(255.0) : $1) >>> 0 << 16 | 0;
+  $4 = ($0 >>> 8 | 0) & 255 | 0;
+  $1 = Math_fround(Math_fround(Math_fround((($3 >>> 8 | 0) & 255 | 0) - $4 | 0 | 0) * $2) + Math_fround($4 >>> 0));
+  $1 = $1 < Math_fround(0.0) ? Math_fround(0.0) : $1;
+  $4 = $3 & 255 | 0;
+  $3 = $0 & 255 | 0;
+  $2 = Math_fround(Math_fround(Math_fround($4 - $3 | 0 | 0) * $2) + Math_fround($3 >>> 0));
+  $2 = $2 < Math_fround(0.0) ? Math_fround(0.0) : $2;
+  $3 = ~~($2 > Math_fround(255.0) ? Math_fround(255.0) : $2) >>> 0;
+  $0 = $6 | (~~($1 > Math_fround(255.0) ? Math_fround(255.0) : $1) >>> 0 << 8 | 0) | 0 | $3 | 0;
+  $4 = ($0 >>> 8 | 0) & 255 | 0;
+  $2 = Math_fround($8 - Math_fround($10 | 0));
+  $1 = Math_fround(Math_fround(Math_fround((($7 >>> 8 | 0) & 255 | 0) - $4 | 0 | 0) * $2) + Math_fround($4 >>> 0));
+  $1 = $1 < Math_fround(0.0) ? Math_fround(0.0) : $1;
+  $4 = ~~($1 > Math_fround(255.0) ? Math_fround(255.0) : $1) >>> 0 << 8 | 0;
+  $3 = $3 & 255 | 0;
+  $1 = Math_fround(Math_fround(Math_fround(($5 & 255 | 0) - $3 | 0 | 0) * $2) + Math_fround($3 >>> 0));
+  $1 = $1 < Math_fround(0.0) ? Math_fround(0.0) : $1;
+  $3 = ($0 >>> 16 | 0) & 255 | 0;
+  $2 = Math_fround(Math_fround(Math_fround((($7 >>> 16 | 0) & 255 | 0) - $3 | 0 | 0) * $2) + Math_fround($3 >>> 0));
+  $2 = $2 < Math_fround(0.0) ? Math_fround(0.0) : $2;
+  return $4 | ~~($1 > Math_fround(255.0) ? Math_fround(255.0) : $1) >>> 0 | 0 | (~~($2 > Math_fround(255.0) ? Math_fround(255.0) : $2) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
+ }
+
+ function fl_draw_sampled($0, $1, $2) {
+  $0 = $0 | 0;
+  $1 = +$1;
+  $2 = $2 | 0;
+  var $3 = 0, $4 = 0, $5 = 0, $6 = 0, $7 = 0, $8 = 0;
+  HEAP32[($0 + 2761416 | 0) >> 2] = ($2 | 0) == (8 | 0) ? $2 : ($2 | 0) == (2 | 0) ? $2 : ($2 | 0) != (4 | 0) ? 1 : $2;
+  $5 = fl_draw($0, $1);
+  if ((HEAP32[($0 + 2761416 | 0) >> 2] | 0) >= (2 | 0)) {
+   $3 = 0;
+   $6 = 0;
+   label1 : while (1) {
+    $2 = ($6 << 2 | 0) + $5 | 0;
+    $8 = Math_imul($3, 3072) + $5 | 0;
+    $4 = 0;
+    label : while (1) {
+     HEAP32[$2 >> 2] = HEAP32[(($4 << 2 | 0) + $8 | 0) >> 2];
+     $2 = $2 + 4 | 0;
+     $6 = $6 + 1 | 0;
+     $7 = HEAP32[($0 + 2761416 | 0) >> 2];
+     $4 = $4 + $7 | 0;
+     if (($4 | 0) < (768 | 0)) {
+      continue label
+     }
+     break label;
+    };
+    $3 = $3 + $7 | 0;
+    if (($3 | 0) < (432 | 0)) {
+     continue label1
+    }
+    break label1;
+   };
+  }
+  HEAP32[($0 + 2761416 | 0) >> 2] = 1;
+  return $5 | 0;
  }
 
  function sample($0, $1, $2) {
@@ -4276,38 +5173,6 @@ function asmFunc(imports) {
   return $4 | ~~($2 > Math_fround(255.0) ? Math_fround(255.0) : $2) >>> 0 | 0 | (~~($1 > Math_fround(255.0) ? Math_fround(255.0) : $1) >>> 0 << 16 | 0) | 0 | -16777216 | 0;
  }
 
- function maskAt($0, $1, $2, $3, $4) {
-  var $5 = Math_fround(0), $6 = 0, $7 = Math_fround(0);
-  $5 = Math_fround(0.0);
-  block : {
-   if ($3 < Math_fround(0.0)) {
-    break block
-   }
-   if ($4 < Math_fround(0.0)) {
-    break block
-   }
-   if ($3 >= Math_fround($1 - 1 | 0 | 0)) {
-    return Math_fround(0.0)
-   }
-   $5 = Math_fround(0.0);
-   if (Math_fround($2 - 1 | 0 | 0) <= $4) {
-    break block
-   }
-   $6 = ~~$4;
-   $2 = Math_imul($6, $1) + $0 | 0;
-   $0 = ~~$3;
-   $2 = $2 + $0 | 0;
-   $1 = $1 + $2 | 0;
-   $5 = Math_fround(HEAPU8[$1 >> 0] >>> 0);
-   $3 = Math_fround($3 - Math_fround($0 | 0));
-   $7 = Math_fround(Math_fround(Math_fround(Math_fround(HEAPU8[($1 + 1 | 0) >> 0] >>> 0) - $5) * $3) + $5);
-   $5 = Math_fround(HEAPU8[$2 >> 0] >>> 0);
-   $3 = Math_fround(Math_fround(Math_fround(Math_fround(HEAPU8[($2 + 1 | 0) >> 0] >>> 0) - $5) * $3) + $5);
-   $5 = Math_fround(Math_fround(Math_fround(Math_fround($7 - $3) * Math_fround($4 - Math_fround($6 | 0))) + $3) / Math_fround(255.0));
-  }
-  return $5;
- }
-
  bufferView = HEAPU8;
  initActiveSegments(imports);
  function __wasm_memory_size() {
@@ -4354,7 +5219,8 @@ function asmFunc(imports) {
   "fl_mask": fl_mask,
   "fl_configure": fl_configure,
   "fl_add": fl_add,
-  "fl_draw": fl_draw
+  "fl_draw": fl_draw,
+  "fl_draw_sampled": fl_draw_sampled
  };
 }
 var module, triedModule = false;
@@ -4363,8 +5229,8 @@ return function () {
  if (!triedModule) {
   triedModule = true;
   if (typeof WebAssembly !== 'undefined') try {
-   var data = new Uint8Array(26726);
-   base64DecodeToExistingUint8Array(data, 0, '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QQFqLQAAsyACLQAAsyIFkyADlCAFkiIDkyAEIAayk5QgA5JDAAB/Q5UhBQsgBQsLTAEAQYCABAtEBwAAAAcAAAACAAAA/////wgAAAAFAAAA/////wYAAAAGAAAABAAAAAQAAAD/////j8L1PhSuRz8AAIA/uB5FP4/C9T4AqgIEbmFtZQAPDmZpcmVsaWdodC53YXNtAfEBHAAEZXhwZgEEbG9nZgIEc2luZgMEY29zZgQLZmxfaW5zdGFuY2UFCGZsX3BsYXRlBg1mbF9wYXJhbWV0ZXJzBwdmbF9tYXNrCAxmbF9jb25maWd1cmUJBmZsX2FkZAoHZmxfZHJhdwsHYWR2YW5jZQwKaWxsdW1pbmF0ZQ0FZmxhbWUOBnNwYXJrcw8GY3V0b3V0EAVnbGFzcxEFd2F0ZXISCGRpc3BsYWNlEwVnbGludBQIY29udG91cnMVB3dvb2RjdXQWBHN0ZXAXBmV4cG9zZRgFbm9pc2UZBXN0YW1wGgZzYW1wbGUbBm1hc2tBdAcSAQAPX19zdGFja19wb2ludGVyCQoBAAcucm9kYXRhAC8JcHJvZHVjZXJzAQxwcm9jZXNzZWQtYnkBDkhvbWVicmV3IGNsYW5nBjIyLjEuOACUAQ90YXJnZXRfZmVhdHVyZXMIKwtidWxrLW1lbW9yeSsPYnVsay1tZW1vcnktb3B0KxZjYWxsLWluZGlyZWN0LW92ZXJsb25nKwptdWx0aXZhbHVlKw9tdXRhYmxlLWdsb2JhbHMrE25vbnRyYXBwaW5nLWZwdG9pbnQrD3JlZmVyZW5jZS10eXBlcysIc2lnbi1leHQ=');
+   var data = new Uint8Array(35627);
+   base64DecodeToExistingUint8Array(data, 0, 'AGFzbQEAAAABUg1gAX0BfWAAAX9gAX8Bf2AEf398fwF/YAR/f39/AX9gAn98AX9gAn98AGADf398AGACf38AYAF/AGAIf399fX19fX8AYAN/fX0Bf2ADf3x/AX8CLQQDZW52BGV4cGYAAANlbnYEbG9nZgAAA2VudgRzaW5mAAADZW52BGNvc2YAAAMZGAECAgIDBAUGBwgHBwcHBwcHBwYJCgsMCwUDAQAyBggBfwFBgIAECwdxCQZtZW1vcnkCAAtmbF9pbnN0YW5jZQAECGZsX3BsYXRlAAUNZmxfcGFyYW1ldGVycwAGB2ZsX21hc2sABwxmbF9jb25maWd1cmUACAZmbF9hZGQACQdmbF9kcmF3AAoPZmxfZHJhd19zYW1wbGVkABoKvI8CGAgAQbCAhIAACwQAIAALCgAgAEGAhKIBagsKACAAQbTIpwFqC44IAwF/BH0Bf0EAIQQCQCACRAAAAAAAAPg/ZUUNACABQf//A0sNACACRAAAAAAAANA/ZkUNACAAIAM2ArzFqAEgACABNgK4xagBIABBATYCyMWoASAAIAAqAoCEogEiBTgCoIaiASAAIAAqAoSEogEiBjgCpIaiASAAIAAqAoiEogEiBzgCqIaiASAAIAAqAoyEogEiCDgCrIaiAQJAIANFDQAgBUMAAAAAYEUNASAFQwAAQERfRQ0BIAZDAAAAAGBFDQEgBkMAANhDX0UNASAHQwAAAEFgRQ0BIAdDAABwQ19FDQEgCEMAAIBBYEUNASAIQwAAekNfRQ0BC0EAIQEDQCAAIAFqIgNDAAB/QyACIAMoAgAiA0EIdkH/AXG4orYiBSAFQwAAf0NeG/wBQQh0QwAAf0MgAiADQf8BcbiitiIFIAVDAAB/Q14b/AFyQwAAf0MgAiADQRB2Qf8BcbiitiIFIAVDAAB/Q14b/AFBEHRyQYCAgHhyNgIAIAFBBGoiAUGAgNEARw0ACyAAQbCGowFqIQFBACEDA0AgASADskMAAIA7lBCAgICAADgCACABQQRqIQEgA0F/aiIDQf9fRw0ACyAAQbCGogFqIQNBACEBA0AgAyABaiABs0MAAIA6lEMAAIA/khCBgICAAEMAABhBlDgCACABQQRqIgFBgIABRw0ACyAAQYCAogFqIQFBACEDA0AgAUMAAH9DQwAAAABB7gFDAAB/Q0MAAAAAQwAAgD9DAAAAACADs0MAAP5ClSIGQwrXo7ySQ+J6FD+VIgUgBUMAAAAAXRsiBSAFQwAAgD9eGyIFIAWUQwAAQEAgBSAFkpOUIgVDAADIwZRDAACuQpIiByAHQwAAAABdGyIHIAdDAAB/Q14b/AFBEHRDAAB/Q0MAAAAAIAVDAACsQpRDAAA4QpIiByAHQwAAAABdGyIHIAdDAAB/Q14b/AFBCHRyQwAAf0NDAAAAACAFQwAAdEKUQwAAQkOSIgUgBUMAAAAAXRsiBSAFQwAAf0NeG/wBIgByIgRBCHZB/wFxIglrskMAAIA/QwAAAAAgBkPNzAy/kkNmZuY+lSIFIAVDAAAAAF0bIgUgBUMAAIA/XhsiBSAFlEMAAEBAIAUgBZKTlCIFlCAJs5IiBiAGQwAAAABdGyIGIAZDAAB/Q14b/AFBCHRDAAB/Q0MAAAAAIABB/wFxIgBB/wFzsyAFlCAAs5IiBiAGQwAAAABdGyIGIAZDAAB/Q14b/AFyQwAAf0NDAAAAAEGnASAEQRB2Qf8BcSIAa7IgBZQgALOSIgUgBUMAAAAAXRsiBSAFQwAAf0NeG/wBQRB0ckGAgIB4cjYCACABQQRqIQFBASEEIANBAWoiA0GAAUcNAAsLIAQLgxMDCH8GfQR/QQAhBAJAIAJBt39qQbh/SQ0AIAFBC0sNACAAKALExagBIgVBD0oNAAJAQQEgAXRBtw9xRQ0AIAIgAUECdCgCgICEgABHDQELIABBgISiAWoiBiEHIAIhCANAIAcqAgCLQwAAgERfRQ0BIAdBBGohByAIQX9qIggNAAsgACAFQbwObCIFakHMxagBaiIJIAE2AgAgAkEDcSEEQQAhCgJAAkAgAkF/akEDSQ0AIAJB/ABxIQtBACEKIAAhBwNAIAcgBWoiCEHo0agBaiAHQYCEogFqKgIAOAIAIAhB7NGoAWogB0GEhKIBaioCADgCACAIQfDRqAFqIAdBiISiAWoqAgA4AgAgCEH00agBaiAHQYyEogFqKgIAOAIAIAdBEGohByALIApBBGoiCkcNAAsgBEUNAQsgCkECdCAAakGAhKIBaiEHA0AgByAFakHozQZqIAcqAgA4AgAgB0EEaiEHIARBf2oiBA0ACwsCQAJAAkACQAJAAkACQAJAAkAgAUF+ag4KAAIDBAUGBgYGAQYLIAAoArzFqAENB0EADwtBACEEIAJBD0gNByACQXdqIgcgB0EGbiIHQQZsaw0HIAYqAgAiDEMAAAAAXQ0HIAxDAAB/Q14NByAAKgKEhKIBIgxDAAAAAF0NByAMQwAAf0NeDQcgACoCiISiASIMQwAAAABdDQcgDEMAAH9DXg0HIAAqAoyEogEiDEMAAAAAXQ0HIAxDAAB/Q14NByAAKgKQhKIBIgxDAAAAAF0NByAMQwAAf0NeDQcgACoClISiASIMQwAAAABdDQcgDEMAAH9DXg0HIAAqApiEogEiDEMAAAAAXQ0HIAxDAAB/Q14NByAAKgKchKIBIgxDAAAAAF0NByAMQwAAf0NeDQcgACoCoISiASIMQwAAAABdDQcgDEMAAH9DXg0HQbADIQggCUGwAzYCDEGABiEFIAlBgAY2AgQgCSAHNgIYIABBuISiAWohB0EJIQoDQCAHQXRqKgIAIgxDAAAAAF8NCCAMQwAA2ENeDQggB0F4aioCACINQwAAAABfDQggDUMAAEBEXg0IIAcqAgAiDkMAAAAAXQ0IIA5DAACAP14NCCAHQXxqKgIAIQ8gB0FsaioCACEOIAlDAADYQ0MAAAAAIAiyIhAgDENmZua/lCAHQXBqKgIAIgySIhEgESAQXhsiECAQQwAAAABdGyIQIBBDAADYQ14b/AAiCDYCDCAJQwAA2ENDAAAAACAJKAIQsiIQIAxDAACAP5IiDCAMIBBdGyIMIAxDAAAAAF0bIgwgDEMAANhDXhv8ADYCECAJQwAAQERDAAAAACAFsiIMIA4gDUOamZk/lCAPi5JDAAA0QpIiDZMiDyAPIAxeGyIMIAxDAAAAAF0bIgwgDEMAAEBEXhv8ACIFNgIEIAlDAABAREMAAAAAIAkoAgiyIgwgDiANkkMAAIA/kiINIA0gDF0bIgwgDEMAAAAAXRsiDCAMQwAAQEReG/wANgIIIAdBGGohByAKQQZqIgogAkgNAAsgAEEBNgLAxagBDAQLQQAhBCACQXlqQX5JDQYgACoCkISiASIMQwAAgD9dDQYgDEMAAEhCXg0GIAJBBkcNBSAAKgKUhKIBIgxDAAAAP10NBiAMQwAAQEBeRQ0FDAYLQQAhBCAAKgKQhKIBIgxDzcxMPWBFDQUgDEMAAIBAX0UNBSAAKgKUhKIBIgxDzcxMPWBFDQUgDEMAAIBAX0UNBSAAKgKYhKIBIgxDAAAAQGBFDQUgDEMAAHBDX0UNBSAAKgKchKIBIg1DAAAAQGBFDQUgDUMAAHBDX0UNBSADQQFxDQUgA0F+akH+/ABLDQUgDfwAIAz8AGwiEkGAwgMgACgCtMWoASIHa0oNBSAJIAc2AhQgAEG3hqQBaiETIABBtIakAWohCiAAQbTIpwFqIRRBACEEQQAhFUEAIQYDQCAUIBVqIgctAAAiC0UNBiASIAZrIAtIDQYgBy0AASEIIAYhBQJAIAtBA3EiB0UNACAGIQUDQCAKIAUgCSgCFGpqIAg6AAAgBUEBaiEFIAdBf2oiBw0ACwsCQCALQX9qQf8BcUEDSQ0AIBMgBWohByAGIAtqIAVrIQUDQCAHIAkoAhRqQX1qIAg6AAAgByAJKAIUakF+aiAIOgAAIAcgCSgCFGpBf2ogCDoAACAHIAkoAhRqIAg6AAAgB0EEaiEHIAVBfGoiBQ0ACwsgBiALaiEGIBVBAmoiFSADSA0ACyAGIBJHDQUgACAAKAK0xagBIBJqNgK0xagBIAFBe2oOAgABAgtBACEHAkAgACoCkISiASIMQwAAgD9gDQBBAA8LQQAhBCAMQwAA2ENdDQIMBAtBACEEIAJBBkgNAyACQcIASw0DIAJBAXENAyAAKgKMhKIBIgxDAAAAAF0NAyAMQwAA2ENgDQMgAEGIhKIBaiEHQQQhCANAIAdBDGoqAgAiDEMAAAAAXQ0EIAxDAADYQ2ANBCAHQQhqIgUqAgAgByoCAF8NBCAFIQcgCEECaiIIIAJIDQALIAlBHGohC0EAIQpBBCEFA0AgBUF+aiEHIAAgBUECdGohCCAKsyENAkADQCAHQQJqIQUgCEEIaiEEIAhBgISiAWoqAgAhDCAHQQRqIAJODQEgBSEHIAQhCCAMIA1dDQALCyALIApBAXRqIARB/IOiAWoqAgAgBEH0g6IBaioCACIOk0MAAIA/QwAAAAAgDSAEQfCDogFqKgIAIg+TIAwgD5OVIgwgDEMAAAAAXRsiDCAMQwAAgD9eG5QgDpL8ATsBACAKQQFqIgpBgAZHDQALCyABQQpLDQFBASABdEGjD3FFDQEgAUEJRiEHC0EAIQQgACoCiISiASIMQwAAAABeRQ0BIAAqAoyEogEiDUMAAAAAXkUNASAJQwAAQERDAAAAACAAKgKAhKIBIg4gDEMAAIA/QwAAAEAgBxsiD5QiDJMiECAQQwAAAABdGyIQIBBDAABARF4b/AA2AgQgCUMAANhDQwAAAAAgACoChISiASIQIA0gD5QiDZMiDyAPQwAAAABdGyIPIA9DAADYQ14b/AA2AgwgCUMAAEBEQwAAAAAgDCAOkkMAAIA/kiIMIAxDAAAAAF0bIgwgDEMAAEBEXhv8ADYCCCAJQwAA2ENDAAAAACANIBCSQwAAgD+SIgwgDEMAAAAAXRsiDCAMQwAA2ENeG/wANgIQC0EBIQQgACAAKALExagBQQFqNgLExagBCyAEC8sGBAF8AX8HfQR/IAFEAAAAAAAAAAAgAUQAAACilBptQmUbRAAAAAAAAAAAIAFEAAAAAAAAAABmGyICRAAAAAAAADhAoyEBAkACQCAAKAK8xagBRQ0AIAAgAhCLgICAAAwBCyAAKALAxagBRQ0AIABBsIajAWoiA0MAAIBFIAFEAAAAAAAAMkCjIgIgApyhtiIEQylcD7+SQ+OlGz2VIgUgBZRDAACAQ5QiBSAFQwAAgEVeG/wAQQJ0aioCACEFIANDAACARSAEQ1yPQr6SQ28SAz2VIgYgBpRDAACAQ5QiBiAGQwAAgEVeG/wAQQJ0aioCACEGIANDAACARSAEQ5qZWb+SQ2iR7TyVIgcgB5RDAACAQ5QiByAHQwAAgEVeG/wAQQJ0aioCACEHIARDAABAQJRDKVyPvZK7IgIgApyhtkPbD8lAlBCCgICAACEIIARDAAAAQZRDzczMPpK7IgIgApyhtkPbD8lAlBCCgICAACEJIARDAAC4QZS7IgIgApyhtkPbD8lAlBCCgICAACEKIAAgB0OF6xE/lCAGIAVDZmZmP5SSkkMUrsc+lCAEQwAAJEKUuyICIAKcobZD2w/JQJQQgoCAgABDAisHPZQgCkO4HoU9lCAJQ7geBT6UIAhDmpkZPpRDAAAAP5KSkpKSOALA8sEBCyAAQYCA0QBqIQtBACEMA0AgDEGABmwhDUEAIQMDQCALIAMgDWpBAnQiDmogACAOaigCADYCACAAKALIxagBIg4gA2oiA0GABkgNAAsgDiAMaiIMQbADSA0ACwJAIAAoAsTFqAFBAUgNACAAQczFqAFqIQNBACEOA0ACQAJAAkACQAJAAkACQAJAAkACQAJAIAMoAgAODAAAAQIDBAUGBgcICQoLIAAgAyABEIyAgIAADAkLIAAgAxCNgICAAAwICyAAIAMgARCOgICAAAwHCyAAIAMgARCPgICAAAwGCyAAIAMgARCQgICAAAwFCyAAIAMgARCRgICAAAwECyAAIAMgARCSgICAAAwDCyAAIAMgARCTgICAAAwCCyAAIAMgARCUgICAAAwBCyAAIAMgARCVgICAAAsgA0G8DmohAyAOQQFqIg4gACgCxMWoAUgNAAsLIAsL+AECAXwBfyABIAGgIQICQAJAAkAgACgCzPLBAUUNACACIAArA9DywQEiAWENAiACIAFjDQAgAiABoUQAAAAAAABIQGRFDQELQejLbSEDA0AgACADakHY8sEBakIANwAAIANBCGoiAw0ACyAAQQE2AszywQEgACACRAAAAAAAAELAoCIBOQPQ8sEBCyAAQcC+rwFqIQMCQCABIAJjRQ0AA0AgACABRAAAAAAAAPA/oCIBOQPQ8sEBIAAgACgCuMWoAbdEpHA9CtejwD+iIAFEAAAAAAAASECjoBCWgICAACAAKwPQ8sEBIgEgAmMNAAsLIAMQl4CAgAALC/cMCgF9AX8CfAJ/BH0HfwF9An8BfQJ/IAAoArjFqAEgASoCnAwiA/wAakGBgARsIgQgAkSkcD0K16PgP6IiBZwiBiAGRAAAAAAAAPA9opxEAAAAAAAA8MGioPwDaiIHQQFqIghBEHYgCHNBreqs/wdsIghBD3YgCHNBi82yo3hsIghBEHYgCEH//wNxc7NDAP9/R5UgB0EQdiAHc0Gt6qz/B2wiB0EPdiAHc0GLzbKjeGwiB0EQdiAHQf//A3Fzs0MA/39HlSIJk0MAAIA/QwAAAAAgBSAGobYiCiAKQwAAAABdGyIKIApDAACAP14bIgogCpRDAABAQCAKIAqSk5SUIAmSIQoCQAJAAkAgACgCvMWoAQ0AIAAoAsDFqAFFDQELIAAqAsDywQEhCwwBCyACRJqZmZmZmQVAoiICnCIGIAZEAAAAAAAA8D2inEQAAAAAAADwwaKg/AMgBGoiB0GIgBxqIghBEHYgCHNBreqs/wdsIghBD3YgCHNBi82yo3hsIghBEHYgCEH//wNxc7NDAP9/R5UgB0GHgBxqIgdBEHYgB3NBreqs/wdsIgdBD3YgB3NBi82yo3hsIgdBEHYgB0H//wNxc7NDAP9/R5UiDJNDAACAP0MAAAAAIAIgBqG2IgkgCUMAAAAAXRsiCSAJQwAAgD9eGyIJIAmUQwAAQEAgCSAJkpOUlCAMkkM9Clc+lCAKQ/YoXD+UQwAAgD6SkiELCwJAIAEoAgwgACgCyMWoASIIakF/akEAIAhrcSINIAEoAhAiDk4NAEMAAH9DQwAAAAAgCkMAACJDlEMAAIRCkiIJIAlDAAAAAF0bIgkgCUMAAH9DXhv8ASIHQQh0QwAAf0NDAAAAACAKQwAATEKUQwAAcEGSIgogCkMAAAAAXRsiCiAKQwAAf0NeG/wBQRB0ckEQdkH/AXEhDyAHQf8BcSEQIABBgIDRAGohESAAQbCGowFqIRIgASgCCCEEA0ACQCABKAIEIAhqQX9qQQAgCGtxIgcgBE4NACANQYAGbCETIA2yIAEqAqAMkyABKgKoDJUiCiAKlCEMIAEqAqQMIRQDQAJAIBJDAACARSAHsiADkyAUlSIKIAqUIAySQwAAgEOUIgogCkMAAIBFXhv8AEECdGoqAgAiCUNYOTQ8XQ0AQwAAf0NDAAAAACABKgK0DCALIAlDAACAP0MAAAAAIAAgByATakECdCIIaigCACIEQQh2Qf8BcSIVIARB/wFxIg5qs0MAAAA/lEMAACDBkkMAAOZClSIKIApDAAAAAF0bIgogCkMAAIA/XhsiCiAKlEMAAEBAIAogCpKTlEMUrkc/lEOuR2E+kpSUIgqUIBEgCGoiFigCACIIQRB2Qf8BcbOSIhcgF0MAAAAAXRsiFyAXQwAAf0NeG/wBQRB0QwAAf0NDAAAAACABKgKwDCAKlCAIQQh2Qf8BcbOSIhcgF0MAAAAAXRsiFyAXQwAAf0NeG/wBQQh0ckMAAH9DQwAAAAAgASoCrAwgCpQgCEH/AXGzkiIKIApDAAAAAF0bIgogCkMAAH9DXhv8ASIYciEIAkAgASgCAEEBRw0AQwAAf0NDAAAAACAQIAhBCHZB/wFxIhlrskMAAIA/QwAAAABDAACAPyAVsyAOQQFqsyIXlZNDCtejvpJDsEdhPpUiCiAKQwAAAABdGyIKIApDAACAP14bIgogCpRDAABAQCAKIAqSk5QgCUMAAIA/QwAAAAAgDkGnf2qyQwAA7kKVIgogCkMAAAAAXRsiCiAKQwAAgD9eGyIKIAqUQwAAQEAgCiAKkpOUlEMAAIA/QwAAAAAgDiAEQRB2Qf8BcWuyIBeVQ83MDL+SQ3A9ij6VIgogCkMAAAAAXRsiCiAKQwAAgD9eGyIKIAqUQwAAQEAgCiAKkpOUlJRDexRuP5QiCpQgGbOSIgkgCUMAAAAAXRsiCSAJQwAAf0NeG/wBQQh0QwAAf0NDAAAAACAYQf8BcSIEQf8Bc7MgCpQgBLOSIgkgCUMAAAAAXRsiCSAJQwAAf0NeG/wBckMAAH9DQwAAAAAgDyAIQRB2Qf8BcSIIa7IgCpQgCLOSIgogCkMAAAAAXRsiCiAKQwAAf0NeG/wBQRB0ciEICyAWIAhBgICAeHI2AgAgASgCCCEEIAAoAsjFqAEhCAsgCCAHaiIHIARIDQALIAEoAhAhDgsgCCANaiINIA5IDQALCwvbDRICfQF/An0BfwF9A38EfQF/BX0BfwF9An8BfQF/BH0CfwF9An8CQEMAANhDIAAqAqSGogEiAiACQwAA2ENeGyIDIAAoAsjFqAEiBEMAAAAAIAIgACoCrIaiASIFkyIGIAZDAAAAAF0b/ABqQX9qQQAgBGtxIgeyIgheRQ0AIABBsIajAWohCSAAQYCA0QBqIQogAEHA+r0BaiELA0ACQCACIAiTIAWVQwAApkKUIgxDAACmQmANAEMAAEBEIAAqAqiGogEiDUMAAAA/lCAAKgKghqIBIg6SIgYgBkMAAEBEXhsiDyAEQwAAAAAgDUMAAAC/lCAOkiIGIAZDAAAAAF0b/ABqQX9qQQAgBGtxIhCyIgZeRQ0AQwAAgD9DAAAAACAMQwAA4MCSQwAAOEKVIhEgEUMAAAAAXRsiESARQwAAgD9eGyIRIBGUQwAAQEAgESARkpOUIhFD4XoUP5QhEiARQ4/Ctb+UQwAAUECSIRMgEUPD9Wi/lEMAAIA/kiEUIBFD4XpUv5RDAACAP5IhFUPh+qVCQwrXIzwgDCAMQwrXIzxdGyIMIAxD4fqlQl4bIgwgDPwAIhaykyEXIAsgFkEIdGohGCAKIAdBgBhsaiEZIAEqAqAMIREgASoCnAwhGgNAAkAgBiAOkyIGIBGUIBqSIAhdDQAgGEPD9XtCQwrXIzwgBiANlUMAAAA/kkMAAHxClCIGIAZDCtcjPF0bIgYgBkPD9XtCXhsiBvwAIhtBAnRqIhZBhAJqKgIAIBZBgAJqKgIAIgyTIAYgG7KTIgaUIAySIBZBBGoqAgAgFioCACIMkyAGlCAMkiIGkyAXlCAGkiIGQ6abRDxdDQAgGSAQQQJ0aiIWQwAAf0NDAAAAAEMAAH9DQwAAAABDAACAPyAJQwAAgEVDAAAAACATIAaUQwAAgEOUIgwgDEMAAAAAXRsiDCAMQwAAgEVeG/wAQQJ0aioCAJMiDCAWKAIAIhZBEHZB/wFxIgRB/wFzs5RDmpkZPpQgBLMiHJIiHSAdQwAAAABdGyIdIB1DAAB/Q14b/AFBEHRDAAB/Q0MAAAAAIAwgFkEIdkH/AXEiG0H/AXOzlEMzMzM/lCAbsyIekiIdIB1DAAAAAF0bIh0gHUMAAH9DXhv8AUEIdHJDAAB/Q0MAAAAAIBZB/wFxIhZB/wFzsyAMlCAWsyIfkiIdIB1DAAAAAF0bIh0gHUMAAH9DXhv8ASIgciIhQQh2Qf8BcUMAAH9DQwAAAABDAAB/Q0MAAAAAQwAAgD9DAAAAACAGQwAAQL+SQwAAQD+VIh0gHUMAAAAAXRsiHSAdQwAAgD9eGyIdIB2UQwAAQEAgHSAdkpOUQwAA6kKUIBSUQwAAgD9DAAAAACAGQwrXo72SQ1yPQj+VIh0gHUMAAAAAXRsiHSAdQwAAgD9eGyIdIB2UQwAAQEAgHSAdkpOUIiJDAAAMQpRDAAAEQpKSIh0gHUMAAAAAXRsiHSAdQwAAf0NeG/wBQRB0QwAAf0NDAAAAAEMAAIA/QwAAAAAgBkNmZia/kkMUrkc/lSIdIB1DAAAAAF0bIh0gHUMAAIA/XhsiHSAdlEMAAEBAIB0gHZKTlEMAAGRClCAVlCAiQwAAkkKUQwAA4EKSkiIdIB1DAAAAAF0bIh0gHUMAAH9DXhv8AUEIdHJDAAB/Q0MAAAAAICJDAACgQJRDAAB6Q5IiHSAdQwAAAABdGyIdIB1DAAB/Q14b/AEiI3IiJEEQdkH/AXEgBGuyIAyUIBySIh0gHUMAAAAAXRsiHSAdQwAAf0NeG/wBQRB0QwAAf0NDAAAAACAkQQh2Qf8BcSAba7IgDJQgHpIiHSAdQwAAAABdGyIdIB1DAAB/Q14b/AFBCHRyQwAAf0NDAAAAACAjQf8BcSAWa7IgDJQgH5IiDCAMQwAAAABdGyIMIAxDAAB/Q14b/AEiFnIiBEEIdkH/AXEiG2uyIBJDAACAP0MAAIA/QwAAAAAgBkMAAIC+kkN7FC4/lSIGIAZDAAAAAF0bIgYgBkMAAIA/XhsiBiAGlEMAAEBAIAYgBpKTlJOUIgaUIBuzkiIMIAxDAAAAAF0bIgwgDEMAAH9DXhv8AUEIdEMAAH9DQwAAAAAgIEH/AXEgFkH/AXEiFmuyIAaUIBazkiIMIAxDAAAAAF0bIgwgDEMAAH9DXhv8AXJDAAB/Q0MAAAAAICFBEHZB/wFxIARBEHZB/wFxIhZrsiAGlCAWs5IiBiAGQwAAAABdGyIGIAZDAAB/Q14b/AFBEHRyQYCAgHhyNgIAIAAoAsjFqAEhBAsgDyAEIBBqIhCyIgZeDQALCyADIAQgB2oiB7IiCF4NAAsLC5gSCwJ/AX0BfwF8An8BfQF8CH0EfwF9An8CQCABKgKsDPwAQQFIDQAgAEGwhqMBaiEDIABBgIDRAGohBCABKgKwDCEFQQAhBgNAIAIgBrgiByAHRAAAAAAAAPA9opxEAAAAAAAA8MGioPwDIghBuYDgAWoiCUEQdiAJc0Gt6qz/B2wiCUEPdiAJc0GLzbKjeGwiCUEQdiAJQf//A3Fzs0MA/39HlSAIQbiA4AFqIglBEHYgCXNBreqs/wdsIglBD3YgCXNBi82yo3hsIglBEHYgCUH//wNxc7NDAP9/R5UiCpNDAAAAAJQgCpK7RI/C9Shcj9I/okThehSuR+HKP6CiIAhBloDUAGoiCUEQdiAJc0Gt6qz/B2wiCUEPdiAJc0GLzbKjeGwiCUEQdiAJQf//A3Fzs0MA/39HlSAIQZWA1ABqIghBEHYgCHNBreqs/wdsIghBD3YgCHNBi82yo3hsIghBEHYgCEH//wNxc7NDAP9/R5UiCpNDAAAAAJQgCpK7oCILnCEHIAAoArjFqAEgBkEvbGohCUEAIQgCQCAFQwAAAABbDQAgASoCnAz8ACEICwJAIAkgCGpBgYAEbCAHIAdEAAAAAAAA8D2inEQAAAAAAADwwaKg/ANqIghBAWoiCUEQdiAJc0Gt6qz/B2wiCUEPdiAJc0GLzbKjeGwiCUEQdiAJQf//A3Fzs0MA/39HlSAIQRB2IAhzQa3qrP8HbCIJQQ92IAlzQYvNsqN4bCIJQRB2IAlB//8DcXOzQwD/f0eVIgyTQwAAgD9DAAAAACAHIAehtiIKIApDAAAAAF0bIgogCkMAAIA/XhsiCiAKlEMAAEBAIAogCpKTlCINlCAMkiIOQ1yPwj5dDQBDAACAP0MAAAAAIAsgB6G2IgpDCtejPZUiDCAMQwAAAABdGyIMIAxDAACAP14bIgwgDJRDAABAQCAMIAySk5RDAACAP0MAAIA/QwAAAAAgCkN7FK6+kkOG6xE/lSIMIAxDAAAAAF0bIgwgDEMAAIA/XhsiDCAMlEMAAEBAIAwgDJKTlJOUIg9DCtejPF0NACABKgKkDCEMIAEqApwMIRAgCiAKQwAAwECUIAazkhCCgICAAEMAABBBlCAOQwAAAL+SQwAAQEGUkpQgECAMIAhBiIAcaiIJQRB2IAlzQa3qrP8HbCIJQQ92IAlzQYvNsqN4bCIJQRB2IAlB//8DcXOzQwD/f0eVIAhBh4AcaiIIQRB2IAhzQa3qrP8HbCIIQQ92IAhzQYvNsqN4bCIIQRB2IAhB//8DcXOzQwD/f0eVIhGTIA2UIBGSQwAAAL+SlJKSIREgASoCoAwgCiABKgKoDJQgDkPNzAw/lENmZuY+kpSTIRICQCABKgKwDCIFQwAAAABbDQBDAADYQyAKQzMzs76UQwAAgD+SIA5DZmbmPpRDzcwMP5IgBZSUIhBDAABAQJQgEpJDAACAP5IiCiAKQwAA2ENeGyITQwAAAAAgEEMAAEDAlCASkiIKIApDAAAAAF0b/AAgACgCyMWoASIJakF/akEAIAlrcSIUsiIMXkUNAUMAAH9DQwAAAAAgD0MAANxClEMAAOxCkiIKIApDAAAAAF0bIgogCkMAAH9DXhv8ASIIQQh0QwAAf0NDAAAAACAPQwAAiEKUQwAASEKSIgogCkMAAAAAXRsiCiAKQwAAf0NeG/wBQRB0ckEQdkH/AXEhFSAIQf8BcSEWQwAAQEQgECAQkiIKIBGSQwAAgD+SIg4gDkMAAEBEXhshDkMAAAAAIBEgCpMiCiAKQwAAAABdG/wAQX9qIRcgEEMzM7M/lCEYA0ACQCAOIBcgCWpBACAJa3EiCLIiCl5FDQAgBCAUQYAYbGohGSAMIBKTIBiVIgwgDJQhDQNAIBkgCEECdGoiCUMAAH9DQwAAAAAgFiAJKAIAIglBCHZB/wFxIhprsiAPIANDAACARSANIAogEZMgEJUiCiAKlJIiCkMzM/M/lEMAAIBDlCIMIAxDAACARV4b/ABBAnRqKgIAQxSuRz+UIANDAACARSAKQ83MDD+UQwAAgEOUIgogCkMAAIBFXhv8AEECdGoqAgBDrkdhPpSSlCIKlCAas5IiDCAMQwAAAABdGyIMIAxDAAB/Q14b/AFBCHRDAAB/Q0MAAAAAIAlB/wFxIhpB/wFzsyAKlCAas5IiDCAMQwAAAABdGyIMIAxDAAB/Q14b/AFyQwAAf0NDAAAAACAVIAlBEHZB/wFxIglrsiAKlCAJs5IiCiAKQwAAAABdGyIKIApDAAB/Q14b/AFBEHRyQYCAgHhyNgIAIA4gACgCyMWoASIJIAhqIgiyIgpeDQALCyATIAkgFGoiFLIiDF4NAAwCCwsgEfwAIghBgXpqQYJ6SQ0AIBL8ACIJQdJ8akHTfEkNACAEQQAgACgCyMWoAWsiGiAJcUGAGGxqIBogCHFBAnRqIghDAAB/Q0MAAAAAQwAAf0NDAAAAACAOQwAAqkKUQwAABEOSIgogCkMAAAAAXRsiCiAKQwAAf0NeG/wBIhpB/wFxIhUgCCgCACIJQQh2Qf8BcSIZa7IgD5QgGbOSIgogCkMAAAAAXRsiCiAKQwAAf0NeG/wBQQh0QwAAf0NDAAAAACAJQf8BcSIZQf8Bc7MgD5QgGbOSIgogCkMAAAAAXRsiCiAKQwAAf0NeG/wBckMAAH9DQwAAAAAgGkEIdkG9AXFBwgByIhogCUEQdkH/AXEiCWuyIA+UIAmzkiIKIApDAAAAAF0bIgogCkMAAH9DXhv8AUEQdHJBgICAeHI2AgAgACgCyMWoAUEBRw0AIAhDAAB/Q0MAAAAAIBUgCCgCgBgiCUEIdkH/AXEiGWuyIA9DKVwPP5QiCpQgGbOSIgwgDEMAAAAAXRsiDCAMQwAAf0NeG/wBQQh0QwAAf0NDAAAAACAJQf8BcSIZQf8Bc7MgCpQgGbOSIgwgDEMAAAAAXRsiDCAMQwAAf0NeG/wBckMAAH9DQwAAAAAgGiAJQRB2Qf8BcSIJa7IgCpQgCbOSIgogCkMAAAAAXRsiCiAKQwAAf0NeG/wBQRB0ckGAgIB4cjYCgBgLIAZBAWoiBiABKgKsDPwASA0ACwsLvgUEAX0BfAZ9BH8gASoCnAwhAyACRCGwcmiR7bw/oiIEIAScobZD2w/JQJQQgoCAgAAhBSABKgKgDCEGIAJEy6FFtvP9xD+iRClcj8L1KLw/oCIEIAScobZD2w/JQJQQgoCAgAAhByACRMdLN4lBYMU/okT8qfHSTWKwP6AiBCAEnKG2Q9sPyUCUEIKAgIAAQ/T91DyUIAJEaJHtfD81rj+iIgIgApyhtkPbD8lAlBCCgICAAEMK1yM9lJIiCBCDgICAACEJIAgQgoCAgAAhCCAAIAEgAyAFQwAAIECUkiIKIAAqAsTywQFDAADIQpQgASoCpAySIgWTIAEqArAMIgOUIAWSIAYgB0MzM7M/lJIiBSABKgKoDCAAKgLA8sEBQwAAEMGUkiIGkyADlCAGkiADIAEqAqwMlCAJIAhBARCYgICAAAJAQwAA2EMgBUMAAEDBkiIDIANDAADYQ14bIgYgACgCyMWoASILQTJqQQAgC2txIgyyIgNeRQ0AIABBgIDRAGohDSAKQwAAEMGSIQcDQAJAIAMgBZNDf2q8PJQgB5L8ACIOQf8FSw0AIA0gDEGAGGxqQQAgC2sgDnFBAnRqIgtDAAB/Q0MAAAAAQSYgCygCACILQQh2Qf8BcSIOa7JDZmYmP5QgDrOSIgMgA0MAAAAAXRsiAyADQwAAf0NeG/wBQQh0QwAAf0NDAAAAAEHBACALQf8BcSIOa7JDZmYmP5QgDrOSIgMgA0MAAAAAXRsiAyADQwAAf0NeG/wBckMAAH9DQwAAAABBLCALQRB2Qf8BcSILa7JDZmYmP5QgC7OSIgMgA0MAAAAAXRsiAyADQwAAf0NeG/wBQRB0ckGAgIB4cjYCACAAKALIxagBIQsLIAYgCyAMaiIMsiIDXg0ACwsgACABIAogBSABKgKsDCAJIAhBABCYgICAAAu1FgoGfwF8An0EfwF9AXwBfwJ9AXwHfQJAIAEqAqwM/AAiA0EHakEIbSIEQeEAbCIFQeEAaiIGQQFIDQAgBkEHcSEHQQAhCAJAIAVB4ABqQQdJDQAgBkH4////B3EhBUEAIQggACEGA0AgBkGkraoBakIANwIAIAZBnK2qAWpCADcCACAGQZStqgFqQgA3AgAgBkGMraoBakIANwIAIAZBIGohBiAFIAhBCGoiCEcNAAsgB0UNAQsgCEECdCAAakGMraoBaiEGA0AgBkEANgIAIAZBBGohBiAHQX9qIgcNAAsLQwAAgD9DAAAAACACRHE9CtejcOU/oiIJIAmcIgmhtiIKIApDAAAAAF0bIgogCkMAAIA/XhsiCiAKlEMAAEBAIAogCpKTlCELIAkgCUQAAAAAAADwPaKcRAAAAAAAAPDBoqD8A0GJgCRqIQxBACENIARBACAEQQBKGyEOIABBjK2qAWohDyAAQbCGowFqIQggA0FqarIhEEQAAAAAAAAAACEJIAJEQMHFihpMuz+iIREgA0FySCESA0AgASoCnAwhEyABKgKkDCEUIBEgAiANQQFxuEQ730+Nl26iP6JEpHA9CtejwD+goiAJRLx0kxgEVs4/oqAiFSAVnKG2IgpDAACgQJQgDbMiFpK7RPHUyFP7IRlAo6AiFSAVnKG2Q9sPyUCUEIKAgIAAIRcCQCASDQBDAACAP0MAAIA/QwAAAAAgCkMfhSu/kkPC9ag+lSIYIBhDAAAAAF0bIhggGEMAAIA/XhsiGCAYlEMAAEBAIBggGJKTlJNDAACAP0MAAAAAIApDuB4FPpUiGCAYQwAAAABdGyIYIBhDAACAP14bIhggGJRDAABAQCAYIBiSk5QgDCANQYGABGxqIgZBAWoiB0EQdiAHc0Gt6qz/B2wiB0EPdiAHc0GLzbKjeGwiB0EQdiAHQf//A3Fzs0MA/39HlSAGQRB2IAZzQa3qrP8HbCIGQQ92IAZzQYvNsqN4bCIGQRB2IAZB//8DcXOzQwD/f0eVIhiTIAuUIBiSQ5qZGT+SlJQhGSAKQwAA4EGUIBeUIBZDAAAgwJIgFJRDj8J1PpQgE5KSIRMgECAKIA0gDUF9aiANQQNJG0EdbEGgAWqzlJMhFEEAIQUgDyEEA0AgBUEDdLMgFJNDAACQQpUiCiAKlCEYIAQhBkEAIQcDQCAGIBkgCEMAAIBFIAezIBOTQwAALEKVIgogCpQgGJJDAACAQ5QiCiAKQwAAgEVeG/wAQQJ0aioCAJQgBioCAJI4AgAgBkEEaiEGIAdBCGoiB0GIBkcNAAsgBEGEA2ohBCAFIA5GIQYgBUEBaiEFIAZFDQALCyAJRAAAAAAAAPA/oCEJIA1BAWoiDUEGRw0ACwJAIAOyIhogASgCECIHsiIKIBogCl0bIAEoAgwgACgCyMWoASIIakF/akEAIAhrIgZxIhKyIgpeRQ0AIABBgIDRAGohDCABKAIIIQUDQAJAIAEoAgQgCGpBf2pBACAIa3EiBiAFTg0AIAwgEkGAGGxqIQ4gDyASQQN1QYQDbGohDSASQQdxs0MAAAA+lCEQIAogASoCoAyTIAEqAqgMlSIKIAqUIRYgASoCpAwhFyABKgKcDCELA0ACQEMAAIA/QwAAAAAgDiAGQQJ0aiIEKAIAIgdB/wFxsyIKIAdBCHZB/wFxsyIYIAdBEHZB/wFxsyIZIBggGV4bIhMgEyAKXRsiFEMAAIjBkkMAADhClSITIBNDAAAAAF0bIhMgE0MAAIA/XhsiEyATlEMAAEBAIBMgE5KTlEMAAIA/QwAAgD9DAAAAACAGsiALkyAXlSITIBOUIBaSQzMzc7+SQyhcjz2VIhMgE0MAAAAAXRsiEyATQwAAgD9eGyITIBOUQwAAQEAgEyATkpOUk5RDAACAP0MAAAAAIBQgCiAYIBkgGCAZXRsiEyATIApeG5MgFEMAAIA/kpVDuB4FvpJDpHC9PpUiEyATQwAAAABdGyITIBNDAACAP14bIhMgE5RDAABAQCATIBOSk5SUIhNDAAAAAF8NACAEQwAAf0NDAAAAACATQ4/CdT+UIA0gBkEDdUECdGoiB0GIA2oqAgAgB0GEA2oqAgAiE5MgBkEHcbNDAAAAPpQiFJQgE5IgB0EEaioCACAHKgIAIhOTIBSUIBOSIhOTIBCUIBOSlEMAAIA/kiITIBiUIhggGEMAAAAAXRsiGCAYQwAAf0NeG/wBQQh0QwAAf0NDAAAAACATIAqUIgogCkMAAAAAXRsiCiAKQwAAf0NeG/wBckMAAH9DQwAAAAAgEyAZlCIKIApDAAAAAF0bIgogCkMAAH9DXhv8AUEQdHJBgICAeHI2AgAgASgCCCEFIAAoAsjFqAEhCAsgCCAGaiIGIAVIDQALIAEoAhAhBwsgGiAHsiIKIBogCl0bIAggEmoiErIiCl4NAAtBACAIayEGCwJAIAMgCGpBf2ogBnEiD0GvA0oNACAAQYCA0QBqIQwgA0F0arIhG0GwAyADa7IhHANAIA8gA2uyIByVIgpDrkdhvpQiGUOPwvU+kkMAAIA/QwAAAAAgCkMK16M9lSIYIBhDAAAAAF0bIhggGEMAAIA/XhsiGCAYlEMAAEBAIBggGJKTlJQhFiAbIApDAAAew5SSIhQgCkMAABBBlEMAAABAkiIYkyEXIBQgGJIhCyAMIA9BgBhsaiESIA+yQwrXIz6UIRAgGUMAAIA/kiEaQQAhBgNAIAEqApwMIQogACAGsiIZQxKDQD2UIBCSEIKAgIAAIhMgE5IgCiAZIAqTIBqUkpIiCiAUEJmAgIAAIQcgACAYIAqSIAsQmYCAgAAhCCASIAZBAnRqIgRDAAB/Q0MAAAAAQwAAf0NDAAAAAEMAAH9DQwAAAAAgACAKIBiTIBcQmYCAgAAiBUEQdkH/AXEgCEEQdkH/AXEiDmuyQwAAAD+UIA6zkiIKIApDAAAAAF0bIgogCkMAAH9DXhv8AUEQdEMAAH9DQwAAAAAgBUEIdkH/AXEgCEEIdkH/AXEiDmuyQwAAAD+UIA6zkiIKIApDAAAAAF0bIgogCkMAAH9DXhv8AUEIdHJDAAB/Q0MAAAAAIAVB/wFxIAhB/wFxIghrskMAAAA/lCAIs5IiCiAKQwAAAABdGyIKIApDAAB/Q14b/AEiCHIiBUEQdkH/AXEgB0EQdkH/AXEiDmuyQ2ZmJj+UIA6zkiIKIApDAAAAAF0bIgogCkMAAH9DXhv8AUEQdEMAAH9DQwAAAAAgBUEIdkH/AXEgB0EIdkH/AXEiBWuyQ2ZmJj+UIAWzkiIKIApDAAAAAF0bIgogCkMAAH9DXhv8AUEIdHJDAAB/Q0MAAAAAIAhB/wFxIAdB/wFxIgdrskNmZiY/lCAHs5IiCiAKQwAAAABdGyIKIApDAAB/Q14b/AEiDnIiDUEIdkH/AXEgBCgCACIHQQh2Qf8BcSIIa7IgFkMAAIA/QwAAAAAgB0H/AXEiBSAIakF+arJDAACQQZUiCiAKQwAAAABdGyIKIApDAACAP14bIgogCpRDAABAQCAKIAqSk5SUIgqUIAizkiIZIBlDAAAAAF0bIhkgGUMAAH9DXhv8AUEIdEMAAH9DQwAAAAAgDkH/AXEgBWuyIAqUIAWzkiIZIBlDAAAAAF0bIhkgGUMAAH9DXhv8AXJDAAB/Q0MAAAAAIA1BEHZB/wFxIAdBEHZB/wFxIgdrsiAKlCAHs5IiCiAKQwAAAABdGyIKIApDAAB/Q14b/AFBEHRyQYCAgHhyNgIAIAAoAsjFqAEiByAGaiIGQYAGSA0ACyAHIA9qIg9BsANIDQALCwvHEw4BfQh/AX0EfwZ8An0BfAF9AnwJfQF/An0CfwF9AkACQCAAKAK8xagBDQAgACgCwMWoAQ0AQ83MTD8hAwwBCyAAKgLA8sEBIQMLIAAoAsjFqAEiBEEBdCEFQbADIQZBACEHIAFBHGoiCCEJA0AgBiAJLwEAIgogBiAKSRshBiAJIAVqIQkgByAEaiIHQYAGSA0ACwJAIAQgBkF/aiIJakEAIARrcSILQa8DSg0AQwAAf0NDAAAAAENmZqY/IAMgA0NmZqY/XhtDAAB0QpRDAAAEQ5IiDCAMQwAAAABdGyIMIAxDAAB/Q14b/AEiB0H/AXEhDSAHQQh2QcYBcUE5ciEOIABBgIDRAGohDyAAQbCGowFqIRAgAkSskPKTap/cv6IhESACRDpY/+cwX9Q/oiESIAJETUpBt5c0xr+iIRMgAkR7ZkmAmlrOv6IhFCACRMbE5uPaUNE/oiEVIAJERl9BmrFoxr+iIRZBsAMgBmuzIRcgCbMhGCACmiICROS9amXCL9U/oiEZIANDAAAAQZQhGiACREZfQZqxaMY/oiEbA0BDAACAP0MAAAAAIAsgBmuyIBeVIgMgA0MAAAAAXRsiAyADQwAAgD9eGyIDQ+xRuD6SIAu3IgJEqG+Z02UxoT+iIBagIhwgHJyhtkPbD8lAlBCCgICAAENmZiZAlCACRAPPvYdLjrM/oiAVoCIcIBycobZD2w/JQJQQgoCAgABDmpmZP5SSlCEdIAJEie/ErBdDqT+iIBSgIhwgHJyhtkPbD8lAlBCCgICAACEMIAEqApwMIR4gAkROl8XE5uOqP6IgE6AiHCAcnKG2Q9sPyUCUEIKAgIAAIR8gA0MAAMBAlCACRLfu5qkOucE/oiASoCIcIBycobZD2w/JQJQQgoCAgACUIB8gA0MAAIBBlEMAAKBAkpQgHiADQwAAIEGUkpKSISAgGSADQ+xROL6UQzMzkz+SIAuyIiGUu0Tx1MhT+yEZQKOgIhwgHJyhtkPbD8lAlBCCgICAACACRHcVUn5S7dE/oiARoCICIAKcobZD2w/JQJQQgoCAgABDj8L1PpSSISIgA0Mfheu+lEMAAIA/kiEjIBogA0MAADxClEMAAEBBkpIhJCAMQ4/CNT+UISUgDyALQYAYbGohJiAhQwrXIz6UISdBACEJIAOMQwAAWEKUISgDQAJAIAsgCCAJQQF0ai8BAGsiB0EBSA0AQwAAf0NDAAAAAEMAAH9DQwAAAAAgAEPff9dDQwAAAAAgJUMAAIA/IAezQwAAwECVIgMgA0MAAIA/XhsiAyADlEMAAEBAIAMgA5KTlCIMlCAhkiIDIANDAAAAAF0bIgMgA0Pff9dDXhsiH/wAIgVBgBhsakPwvz9EQwAAAAAgHSAMlCAJsiIekiIDIANDAAAAAF0bIgMgA0Pwvz9EXhsiA/wAIilBAnRqIgdBhBhqKAIAIgpBCHZB/wFxIAdBgBhqKAIAIgRBCHZB/wFxIiprsiADICmykyIDlCAqs5IiKyArQwAAAABdGyIrICtDAAB/Q14b/AFBCHRDAAB/Q0MAAAAAIApBEHZB/wFxIARBEHZB/wFxIilrsiADlCAps5IiKyArQwAAAABdGyIrICtDAAB/Q14b/AFBEHRyQwAAf0NDAAAAACAKQf8BcSAEQf8BcSIKa7IgA5QgCrOSIisgK0MAAAAAXRsiKyArQwAAf0NeG/wBIgRyIilBEHZB/wFxQwAAf0NDAAAAACAHQQRqKAIAIgpBCHZB/wFxIAcoAgAiB0EIdkH/AXEiKmuyIAOUICqzkiIrICtDAAAAAF0bIisgK0MAAH9DXhv8AUEIdEMAAH9DQwAAAAAgCkEQdkH/AXEgB0EQdkH/AXEiKmuyIAOUICqzkiIrICtDAAAAAF0bIisgK0MAAH9DXhv8AUEQdHJDAAB/Q0MAAAAAIApB/wFxIAdB/wFxIgdrsiADlCAHs5IiAyADQwAAAABdGyIDIANDAAB/Q14b/AEiB3IiCkEQdkH/AXEiKmuyIB8gBbKTIgOUICqzkiIfIB9DAAAAAF0bIh8gH0MAAH9DXhv8AUEQdEMAAH9DQwAAAAAgKUEIdkH/AXEgCkEIdkH/AXEiCmuyIAOUIAqzkiIfIB9DAAAAAF0bIh8gH0MAAH9DXhv8AUEIdHJDAAB/Q0MAAAAAIARB/wFxIAdB/wFxIgdrsiADlCAHs5IiAyADQwAAAABdGyIDIANDAAB/Q14b/AEiCnIhBwJAIB4gIJMiHyAklSIDi0PNzAxAXUUNACAGRQ0AQwAAf0NDAAAAAEHXAUMAAH9DQwAAAAAgDiAHQRB2Qf8BcSIEa7IgIyAMIBBDAACARSADIAOUQwAAgEOUIgMgA0MAAIBFXhv8AEECdGoqAgCUlCAPIBhDAAAAACAoIAEqAqAMQwAAAMGSkiIDIANDAAAAAF0bIgMgAyAYXhv8AEEAIAAoAsjFqAFrIgVxQYAYbGpDAMA/REMAAAAAIB9DKVxPP5QgASoCnAySIgMgA0MAAAAAXRsiAyADQwDAP0ReG/wAIAVxQQJ0ai0AALNDrkfhPpRDAAB/Q5VDZmbmPpKUIgxDAACAP0MAAAAAIBsgHkMbL908lCAnkrtE8dTIU/shGUCjoCICIAKcobZD2w/JQJQQgoCAgABDexSuPpQgIpIiHkMK16M+kkOF65E/lSIDIANDAAAAAF0bIgMgA0MAAIA/XhsiAyADlEMAAEBAIAMgA5KTlJQiA5QgBLOSIh8gH0MAAAAAXRsiHyAfQwAAf0NeG/wBQRB0QwAAf0NDAAAAACANIAdBCHZB/wFxIgdrsiADlCAHs5IiHyAfQwAAAABdGyIfIB9DAAB/Q14b/AFBCHRyQwAAf0NDAAAAAEH9ASAKQf8BcSIHa7IgA5QgB7OSIgMgA0MAAAAAXRsiAyADQwAAf0NeG/wBIgdyIgpBCHZB/wFxIgRrsiAMQ65HIT+UQwAAgD9DAAAAACAeQx+FK7+SQ5mZGT+VIgMgA0MAAAAAXRsiAyADQwAAgD9eGyIDIAOUQwAAQEAgAyADkpOUlCIDlCAEs5IiDCAMQwAAAABdGyIMIAxDAAB/Q14b/AFBCHRDAAB/Q0MAAAAAIAdB/wFxIgdB/wFzsyADlCAHs5IiDCAMQwAAAABdGyIMIAxDAAB/Q14b/AFyQwAAf0NDAAAAAEGEASAKQRB2Qf8BcSIHa7IgA5QgB7OSIgMgA0MAAAAAXRsiAyADQwAAf0NeG/wBQRB0ciEHCyAmIAlBAnRqIAdBgICAeHI2AgALIAAoAsjFqAEiByAJaiIJQYAGSA0ACyAHIAtqIgtBsANIDQALCwugCgcBfAF9AX8CfQd/BX0DfwJAAkAgASgCAEEHRw0AIAJEe2ZJgJpazj+iROxRuB6F66G/oCIDIAOcobZD2w/JQJQQgoCAgABDw/UoP5QgAkR7ZkmAmlreP6JEokW28/3UuD+gIgIgApyhtkPbD8lAlBCCgICAAENxPYo+lJIhBAwBCyAAQbCGowFqIgVDAACARSACRAAAAAAAALA/okSamZmZmZnZP6AiAiACnKG2IgZDGy8dv5JDvHQTPJUiByAHlEMAAIBDlCIHIAdDAACARV4b/ABBAnRqKgIAQ1yPAr+UIAVDAACARSAGQ5qZGb+SQ28SAzyVIgYgBpRDAACAQ5QiBiAGQwAAgEVeG/wAQQJ0aioCAJIhBAsCQCAEi0O8dJM8XQ0AIAEoAgwgACgCyMWoASIIakF/akEAIAhrcSIJIAEoAhAiCk4NACAAQYCA0QBqIQsgAEGwhqMBaiEMIAEoAgghDQNAAkAgASgCBCAIakF/akEAIAhrcSIFIA1ODQAgCyAJQYAYbGohDiAJsiIPIAEqAqAMkyABKgKoDJUiBiAGlCEQIAEqAqQMIREgASoCnAwhEgNAAkAgDEMAAIBFIAWyIgcgEpMgEZUiBiAGlCAQkkMAAIBDlCIGIAZDAACARV4b/ABBAnRqKgIAIgZDzczMPF0NACAOIAVBAnRqQwAAf0NDAAAAAEMAAH9DQwAAAAAgAEPff9dDQwAAAAAgBCABKgKwDJQgBpQgD5IiEyATQwAAAABdGyITIBND33/XQ14bIhP8ACIUQYAYbGpD8L8/REMAAAAAIAQgASoCrAyUIAaUIAeSIgYgBkMAAAAAXRsiBiAGQ/C/P0ReGyIG/AAiFUECdGoiCEGEGGooAgAiDUEIdkH/AXEgCEGAGGooAgAiCkEIdkH/AXEiFmuyIAYgFbKTIgaUIBazkiIHIAdDAAAAAF0bIgcgB0MAAH9DXhv8AUEIdEMAAH9DQwAAAAAgDUEQdkH/AXEgCkEQdkH/AXEiFWuyIAaUIBWzkiIHIAdDAAAAAF0bIgcgB0MAAH9DXhv8AUEQdHJDAAB/Q0MAAAAAIA1B/wFxIApB/wFxIg1rsiAGlCANs5IiByAHQwAAAABdGyIHIAdDAAB/Q14b/AEiCnIiFUEIdkH/AXFDAAB/Q0MAAAAAIAhBBGooAgAiDUEIdkH/AXEgCCgCACIIQQh2Qf8BcSIWa7IgBpQgFrOSIgcgB0MAAAAAXRsiByAHQwAAf0NeG/wBQQh0QwAAf0NDAAAAACANQRB2Qf8BcSAIQRB2Qf8BcSIWa7IgBpQgFrOSIgcgB0MAAAAAXRsiByAHQwAAf0NeG/wBQRB0ckMAAH9DQwAAAAAgDUH/AXEgCEH/AXEiCGuyIAaUIAizkiIGIAZDAAAAAF0bIgYgBkMAAH9DXhv8ASIIciINQQh2Qf8BcSIWa7IgEyAUspMiBpQgFrOSIgcgB0MAAAAAXRsiByAHQwAAf0NeG/wBQQh0QwAAf0NDAAAAACAKQf8BcSAIQf8BcSIIa7IgBpQgCLOSIgcgB0MAAAAAXRsiByAHQwAAf0NeG/wBckMAAH9DQwAAAAAgFUEQdkH/AXEgDUEQdkH/AXEiCGuyIAaUIAizkiIGIAZDAAAAAF0bIgYgBkMAAH9DXhv8AUEQdHJBgICAeHI2AgAgASgCCCENIAAoAsjFqAEhCAsgCCAFaiIFIA1IDQALIAEoAhAhCgsgCCAJaiIJIApIDQALCwuZBgYBfAN9Bn8BfQJ/BH0gAkQ3iUFg5dDGP6IiAyADnKG2Q9sPyUCUEIKAgIAAIQQgAkTOcAM+P4zYP6IiAiACnKG2Q9sPyUCUEIKAgIAAIQUCQAJAIAAoArzFqAENAEPNzEw/IQYMAQsgACoCwPLBASEGCwJAIAEoAgwgACgCyMWoASIHakF/akEAIAdrcSIIIAEoAhAiCU4NACAAQbCGowFqIQogAEGAgNEAaiELIAEoAgghDCAFQ3E9Cj+UIASSjEMAAKBAlCENA0ACQCABKAIEIAdqQX9qQQAgB2txIg4gDE4NACALIAhBgBhsaiEPIAiyIAEqAqAMkyIEIAEqAqgMlSIFIAWUIRAgASoCpAwhESABKgKcDCESIASMQz0KVz6UIRMDQCAPIA5BAnRqIgdDAAB/Q0MAAAAAIApDAACARSANIBMgDrIgEpMiBZKSQ5qZWUCVIgQgBJRDAACAQ5QiBCAEQwAAgEVeG/wAQQJ0aioCAEMzM7M/lEOamRk+kiAGQwAAgD9DAAAAACAHKAIAIgxB/wFxIgdBv39qskMAAPBClSIEIARDAAAAAF0bIgQgBEMAAIA/XhsiBCAElEMAAEBAIAQgBJKTlCAKQwAAgEUgBSARlSIEIASUIBCSQwAAgEOUIgQgBEMAAIBFXhv8AEECdGoqAgBDAACAP0MAAAAAIAcgDEEQdkH/AXEiCWuyIAdBAWqzlUPsUbi+kkPMzMw+lSIEIARDAAAAAF0bIgQgBEMAAIA/XhsiBCAElEMAAEBAIAQgBJKTlJSUlJQiBEMAAKZClCAMQQh2Qf8BcbOSIgUgBUMAAAAAXRsiBSAFQwAAf0NeG/wBQQh0QwAAf0NDAAAAACAEQwAAvEKUIAezkiIFIAVDAAAAAF0bIgUgBUMAAH9DXhv8AXJDAAB/Q0MAAAAAIARDAABgQpQgCbOSIgQgBEMAAAAAXRsiBCAEQwAAf0NeG/wBQRB0ckGAgIB4cjYCACAAKALIxagBIgcgDmoiDiABKAIIIgxIDQALIAEoAhAhCQsgByAIaiIIIAlIDQALCwu8IQ8BfwJ8BH0DfwJ9AX8BfAF/AX0GfwN8G30CfwR9A38jgICAgABBsAFrIgMkgICAgAAgAkQAAAAAAACwP6IiBCAEoCEFIAEqAqgMIQYgASoCoAwhByABKgKkDCEIIAEqApwMIQkgACgCyMWoASEKRAAAAAAAAAAAIQJBfSELQQAhDANAIAEqApwMIQ0gASoCpAwhDiADIAxqIg8gBSACRPYoXI/C9dg/oqAiECAQnKG2Q9sPyUCUEIKAgIAAQwAAkEGUIA0gDiALspRDrkfhPZSSkjgCACAPQQRqIAEqAqAMQwAAwMCSIAQgC0F/akEBcSIRQQJyuKIgAkSgGi/dJAbZP6KgIhAgEJyhtiINIAEqAqgMlENmZma/lJI4AgAgD0EIaiACROF6FK5H4co/oiAFoCIQIBCcobZD2w/JQJQQgoCAgABDAADAQJQgDUMAAIhBlEMAALBBkpI4AgAgD0EMakEBQX8gERuyQwAAEECUQwAAgD9DAAAAACANQ5qZGT6VIg4gDkMAAAAAXRsiDiAOQwAAgD9eGyIOIA6UQwAAQEAgDiAOkpOUlEMAAIA/QwAAgD9DAAAAACANQwAAQL+SQwAAgECUIg0gDUMAAAAAXRsiDSANQwAAgD9eGyINIA2UQwAAQEAgDSANkpOUk5Q4AgAgDEEQaiEMIAJEAAAAAAAA8D+gIQIgC0EBaiILQQRHDQALIAMgASoCpAxDAAAAwJRDexQuPpQgASoCnAySOAJwIAEqAqgMIQ0gBEQAAAAAAAAIQKIiAkQAAAAAAAAAAKAiBSAFnKG2Q9sPyUCUEIKAgIAAIQ4gAyABKgKkDCISQ1g5tD2UOAJ4IAMgDUOPwvU+lCAOQ7geBT6UQzMzcz+SlDgCdCADIAEqApwMIBJDexQuPpSTOAJ8IAEqAqgMIQ0gBEQAAAAAAAAQQKIiBURI4XoUrkfRP6AiECAQnKG2Q9sPyUCUEIKAgIAAIQ4gAyABKgKkDCISQxbZzj2UOAKEASADIA1DFK5HP5QgDkO4HgU+lEMzM3M/kpQ4AoABIAMgEkMAAAAAlEN7FC4+lCABKgKcDJI4AogBIAEqAqgMIQ0gAkRI4XoUrkfhP6AiECAQnKG2Q9sPyUCUEIKAgIAAIQ4gAyABKgKkDCISQ9V46T2UOAKQASADIA0gDkO4HgU+lEMzM3M/kpQ4AowBIAMgEkN7FC4+lCABKgKcDJI4ApQBIAEqAqgMIQ4gBUTsUbgehevpP6AiBSAFnKG2Q9sPyUCUEIKAgIAAIRIgAyABKgKkDCINQ1g5tD2UOAKcASADIA5DuB5FP5QgEkO4HgU+lEMzM3M/kpQ4ApgBIAMgDSANkkN7FC4+lCABKgKcDJI4AqABIAEqAqgMIQ0gAkRI4XoUrkfxP6AiAiACnKG2Q9sPyUCUEIKAgIAAIQ4gAyABKgKkDEMW2c49lDgCqAEgAyANQ4/C9T6UIA5DuB4FPpRDMzNzP5KUOAKkAUGABkEEQQNBAiAKQQJGIgsbIApBA0oiDxsiE3azIg1DAAAAACAJIAhDpHA9P5QiDpNBEEEIQQQgCxsgDxsiCrMiCJUiEiASQwAAAABdGyISIBIgDV4b/AAhFCANQwAAAAAgDiAJkiAIlUMAAIA/kiIOIA5DAAAAAF0bIg4gDiANXhv8ACEVAkBBsAMgE3azIg1DAAAAACAHIAZDPQqXv5SSIAiVIg4gDkMAAAAAXRsiDiAOIA1eG/wAIhYgDUMAAAAAIAdDAAAQQZIgCJVDAACAP5IiDiAOQwAAAABdGyIOIA4gDV4b/AAiF0oNACAUIBVKDQAgAEGMraoBaiEYIAREAAAAAAAAGMCiIRkgBEQAAAAAAAAIwKIhGiAERAAAAAAAABzAoiEbIAREAAAAAAAAEMCiIQQgAEGwhqMBaiEMIAMqAmgiDSANlCEcIAMqAlgiDSANlCEdIAMqAkgiDSANlCEeIAMqAjgiDSANlCEfIAMqAigiDSANlCEgIAMqAhgiDSANlCEhIAMqAggiDSANlCEiIAMqAmwhIyADKgJkIRIgAyoCYCEkIAMqAlwhJSADKgJUISYgAyoCUCEnIAMqAkwhKCADKgJEISkgAyoCQCEqIAMqAjwhKyADKgI0ISwgAyoCMCEtIAMqAiwhLiADKgIkIS8gAyoCICEwIAMqAhwhMSADKgIUITIgAyoCECEzIAMqAgwhNCADKgIEITUgAyoCACE2IBYhNwNAIBggN0GEBmxqITggNyATdLIiOSA1kyI6jCE7IDogOpQhPCAUIREDQCA5IQcCQCARIBN0siINIDaTIg4gDpQgPJIgIpUiCUMAALBAXg0AIDQgDEMAAIBFIAlDAACAQ5QiDSANQwAAgEVeG/wAQQJ0aioCAJQiBxCCgICAACENIDogBxCDgICAACIJlCAOIA2UIDWSkiEHIDsgDZQgDiAJlCA2kpIhDQsCQCANIDOTIg4gDpQgByAykyIJIAmUkiAhlSIGQwAAsEBeDQAgMSAMQwAAgEUgBkMAAIBDlCINIA1DAACARV4b/ABBAnRqKgIAlCIHEIKAgIAAIQ0gCSAHEIOAgIAAIgaUIA4gDZQgMpKSIQcgDiAGlCAzkiAJIA2UkyENCwJAIA0gMJMiDiAOlCAHIC+TIgkgCZSSICCVIgZDAACwQF4NACAuIAxDAACARSAGQwAAgEOUIg0gDUMAAIBFXhv8AEECdGoqAgCUIgcQgoCAgAAhDSAJIAcQg4CAgAAiBpQgDiANlCAvkpIhByAOIAaUIDCSIAkgDZSTIQ0LAkAgDSAtkyIOIA6UIAcgLJMiCSAJlJIgH5UiBkMAALBAXg0AICsgDEMAAIBFIAZDAACAQ5QiDSANQwAAgEVeG/wAQQJ0aioCAJQiBxCCgICAACENIAkgBxCDgICAACIGlCAOIA2UICySkiEHIA4gBpQgLZIgCSANlJMhDQsCQCANICqTIg4gDpQgByApkyIJIAmUkiAelSIGQwAAsEBeDQAgKCAMQwAAgEUgBkMAAIBDlCINIA1DAACARV4b/ABBAnRqKgIAlCIHEIKAgIAAIQ0gCSAHEIOAgIAAIgaUIA4gDZQgKZKSIQcgDiAGlCAqkiAJIA2UkyENCwJAIA0gJ5MiDiAOlCAHICaTIgkgCZSSIB2VIgZDAACwQF4NACAlIAxDAACARSAGQwAAgEOUIg0gDUMAAIBFXhv8AEECdGoqAgCUIgcQgoCAgAAhDSAJIAcQg4CAgAAiBpQgDiANlCAmkpIhByAOIAaUICeSIAkgDZSTIQ0LAkAgDSAkkyIOIA6UIAcgEpMiCSAJlJIgHJUiBkMAALBAXg0AICMgDEMAAIBFIAZDAACAQ5QiDSANQwAAgEVeG/wAQQJ0aioCAJQiBxCCgICAACENIAkgBxCDgICAACIGlCAOIA2UIBKSkiEHIA4gBpQgJJIgCSANlJMhDQsgASoCoAwgB5MgASoCqAyVIQ4gDSAOIA67IgJE7FG4HoXr8T+iIASgIgUgBZyhtkPbD8lAlBCCgICAAEMAAHBBlCACRDMzMzMzMwFAoiAboCICIAKcobZD2w/JQJQQgoCAgABDAAAwQZSSlJMhBkQAAAAAAAAAACECQwAAAAAhCUEAIQsDQAJAIAEqAqAMIAeTIANB8ABqIAtqIg9BBGoqAgCVIg1DUI0XvV8NACANQylcjz9gDQBDAACAP0MAAAAAIA1D46UbPZJDdr6fPZUiDiAOQwAAAABdGyIOIA5DAACAP14bIg4gDpRDAABAQCAOIA6Sk5RDAACAP0MAAIA/QwAAAAAgDUPD9Si/kkOuR+E+lSIOIA5DAAAAAF0bIg4gDkMAAIA/XhsiDiAOlEMAAEBAIA4gDpKTlJOUIAxDAACARSAGQwAAgD9DAAAAACANIA1DAAAAAF0bIg0gDUMAAIA/XhsiDUMAAEBBlCANlCAPKgIAIA0gAkSkcD0K16PQP6IgDbsiBUThehSuR+HyP6IgGqCgIhAgEJyhtkPbD8lAlBCCgICAAEMAAJhBlCACRIXrUbgehds/oiAFRBSuR+F6FPo/oiAZoKAiBSAFnKG2Q9sPyUCUEIKAgIAAQwAAUEGUkpSSkpMgD0EIaioCACANQ83MTL+UQwAAgD+SlEPNzMw/kpUiDiAOlEMAAIBDlCIOIA5DAACARV4b/ABBAnRqKgIAlCANQ5qZGb+UQwAAgD+SlCAJkiEJCyACRAAAAAAAAPA/oCECIAtBDGoiC0E8Rw0ACyA4IBFBAnRqIAk4AgAgESAVRiELIBFBAWohESALRQ0ACyA3IBdGIQsgN0EBaiE3IAtFDQALCwJAIBYgE3QgACgCyMWoASIRakF/akEAIBFrcSIWIBcgE3QiPU4NACAAQbCGowFqITcgAEGAgKIBaiEXIABBgIDRAGohPiAAQbCGogFqIRggAEGMraoBaiE/IBUgE3QhOCAUIBN0QX9qIRQDQAJAIBQgEWpBACARa3EiCyA4Tg0AID4gFkGAGGxqIRUgPyAWIAptIg9BhAZsaiETIBYgDyAKbGuyIAiVIRIgFrIhKQNAAkAgEyALIAptIgxBAnRqIg9BiAZqKgIAIiQgD0GEBmoqAgAiDpMiJiALIAwgCmxrsiAIlSIHlCAOkiAPQQRqKgIAIicgDyoCACIJkyIGIAeUIAmSIg2TIBKUIA2SIg1DQmDlO10NACAVIAtBAnRqIgxDAAB/Q0MAAAAAIBdDAACAP0MAAAAAQwAAgD9DAAAAACAmIAaTIBKUIAaSIAiVIgYgJCAnkyAOIAmTIg6TIAeUIA6SIAiVIg5Dj8L1vpSSIAYgBpQgDiAOlJKRIglDrMUnN5KVQzMzMz+UQ65H4T6SIg4gDkMAAAAAXRsiDiAOQwAAgD9eG0OuR+E+lCANQ5qZGT+UIAEqAqAMICmTQ7gehT6UIAEqAqgMlZKSIg4gDkMAAAAAXRsiDiAOQwAAgD9eG0MAAP5ClPwAQQJ0aigCACIPQQh2Qf8BcSAMKAIAIgxBCHZB/wFxIhFrskMAAIA/QwAAgD9DAAAAACAYQwDwf0UgDUMAAIBElCIOIA5DAPB/RV4b/ABBAnRqKgIAIgdDCtejvpJDmpkZP5UiDiAOQwAAAABdGyIOIA5DAACAP14bIg4gDpRDAABAQCAOIA6Sk5RDAACAP0MAAIA/QwAAAAAgByAHQwAAAD+SjpOLIAlDAAAYQpQgDUMAAIBAlEMAAIA/kpVDF7fROJKVIgdDH4VrvpJDexQuP5UiDiAOQwAAAABdGyIOIA5DAACAP14bIg4gDpRDAABAQCAOIA6Sk5STlEPD9Wg/lCANQ1g5ND2UIDdDAACARSAHIAeUQwAAwECVQwAAgEOUIg0gDUMAAIBFXhv8AEECdGoqAgBDKVwPPpSSkiINIA1DAACAP14bIg2UIBGzkiIOIA5DAAAAAF0bIg4gDkMAAH9DXhv8AUEIdEMAAH9DQwAAAAAgD0H/AXEgDEH/AXEiEWuyIA2UIBGzkiIOIA5DAAAAAF0bIg4gDkMAAH9DXhv8AXJDAAB/Q0MAAAAAIA9BEHZB/wFxIAxBEHZB/wFxIg9rsiANlCAPs5IiDSANQwAAAABdGyINIA1DAAB/Q14b/AFBEHRyQYCAgHhyNgIAIAAoAsjFqAEhEQsgESALaiILIDhIDQALCyARIBZqIhYgPUgNAAsLIANBsAFqJICAgIAAC6AQCgF/BX0DfwR9A38CfQJ/An0DfwF9I4CAgIAAQbAYayIDJICAgIAAIAJEAAAAAAAAMkCjIgIgApyhtiIEIASSQwrXoz6SuyICIAKcobZD2w/JQJQQgoCAgAAhBSAEQwAAoECUQ+xRuD2SuyICIAKcobZD2w/JQJQQgoCAgAAhBiAAQwAAgEUgBEOF6xG/kkMj23k9lSIHIAeUQwAAgEOUIgcgB0MAAIBFXhv8AEECdGpBsIajAWoqAgAhCAJAIAEoAhhBAUgNACABQdQMaiEJQQAhCiADIQsgBEMAAOBAlCEMIARDAABQQZQhDQNAIAlBdGoqAgAhByAAKgLA8sEBIQ4gDCAJKgIAkrsiAiACnKG2Q9sPyUCUEIKAgIAAIQ8gCyAHIA0gCSoCAEMAAEBAlJK7IgIgApyhtkPbD8lAlBCCgICAAEPsUbg9lCAPQ3sULj6UIA5Dj8L1PpRDUrgeP5KSkpQ4AgAgC0EEaiELIAlBGGohCSAKQQFqIgogASgCGEgNAAsLAkAgASgCDCAAKALIxagBIgpqQX9qQQAgCmtxIhAgASgCEE4NACAAQYCA0QBqIREgAUGcDGohEiAEQwAAQMGUIRMgBEMAAODAlCEUIAFBwAxqIRUgASgCCCEWIAhDUrgeP5QgBUOuR+E+lCAGQx+Faz6UkpJDMzOzQZQhFyAEQwAA4ECUIRgDQAJAIAEoAgQiGSAKakF/akEAIAprcSIJIBZODQAgCkECdCEaIANBMGogCUECdGohCyAJIRsDQCALQQA2AgAgCyAaaiELIBsgCmoiGyAWSA0ACwsCQCABKAIYQQFIDQAgELIhBUEAIRoDQAJAIBUgGkEYbGoiCSoCBCAFkyADIBpBAnRqKgIAlSIOQwAAAABdDQAgDkMAAIA/YA0AIAkqAgAhDyAJKgIQIQwgDkO4HkU/lCAUkiAJKgIUIgeSuyICIAKcobZD2w/JQJQQgoCAgAAhDSAHQwAAQECUIA5D9iicP5QgE5KSuyICIAKcobZD2w/JQJQQgoCAgAAhBCAJKgIMIQYgByAOQzMzkz+UIBSSkrsiAiACnKG2Q9sPyUCUEIKAgIAAIQggASgCCCIWsiIcIA4gDUNmZuZAlCAEQwAAgECUkpQgDyAOIA6UIBcgDJKUkpIiDyAGQwAAgD8gDpNDAACAP0MAAAAAIA5DmpkZPpUiByAHQwAAAABdGyIHIAdDAACAP14bIgcgB5RDAABAQCAHIAeSk5RDpHA9P5RDuB6FPpKUlCAIQ83MTD6UQ2ZmZj+SlEOPwnU+kiIMkkMAAIA/kiIHIAcgHF4bIg0gACgCyMWoASIKIAEoAgQiGbIiByAPIAyTIgQgBCAHXRv8AGpBf2pBACAKa3EiCbIiB15FDQAgCkECdCEbIAogCWohCyAOQz0KF7+UQwAAgD+SIQQgA0EwaiAJQQJ0aiEJA0AgCSAJKgIAIg4gBEMAAIA/IAcgD5OLIAyVk5QiByAOIAdeGzgCACAJIBtqIQkgC7IhByALIApqIQsgDSAHXg0ACwsgGkEBaiIaIAEoAhhIDQALIBkgCmpBf2pBACAKa3EhCQsCQCAJIBZODQAgEEGABmwhGSAQskM9Cjc+lCENA0ACQCADQTBqIAlBAnRqKgIAIgdDAAAAAF8NACAAIAkgGWoiCkECdCIbaigCACELIAmyIg5DUriePZS7IgIgApyhtkPbD8lAlBCCgICAAEPsUTg+lCAYIA0gDkNI4fo9lJKSkrsiAiACnKG2Q9sPyUCUEIKAgIAAIQ8gESAbaiIaQwAAf0NDAAAAAEMAAH9DQwAAAAAgEkEAQQNBBiAHQxSuBz9dGyAHQ65HYT5dG0ECdGoiGyoCCCALQRB2Qf8BcbNDKVwPPpQgC0H/AXGzQ3E9ij6UIAtBCHZB/wFxs0M9Chc/lJKSQxe30TiUIApBEHYgCnNBreqs/wdsIgtBD3YgC3NBi82yo3hsIgtBEHYgC0H//wNxc7NDAP9/R5VDTDeJPZRDw/VoP5KSIg6UIgwgDEMAAAAAXRsiDCAMQwAAf0NeG/wBQRB0QwAAf0NDAAAAACAbKgIEIA6UIgwgDEMAAAAAXRsiDCAMQwAAf0NeG/wBQQh0ckMAAH9DQwAAAAAgGyoCACAOlCIOIA5DAAAAAF0bIg4gDkMAAH9DXhv8ASIKciIbQQh2Qf8BcSAaKAIAIgtBCHZB/wFxIhprskMAAIA/IAdD7FG4PZUiDiAOQwAAgD9eGyIOIA6UQwAAQEAgDiAOkpOUQwAAgD9DAAAAACAPQ7geRb+SQ7BHYT6VIg4gDkMAAAAAXRsiDiAOQwAAgD9eGyIOIA6UQwAAQEAgDiAOkpOUQzMzM7+UQwAAgD9DAACAP0MAAAAAIAdDj8L1vZJDrkdhPpUiByAHQwAAAABdGyIHIAdDAACAP14bIgcgB5RDAABAQCAHIAeSk5STlEMAAIA/kpQiB5QgGrOSIg4gDkMAAAAAXRsiDiAOQwAAf0NeG/wBQQh0QwAAf0NDAAAAACAKQf8BcSALQf8BcSIKa7IgB5QgCrOSIg4gDkMAAAAAXRsiDiAOQwAAf0NeG/wBckMAAH9DQwAAAAAgG0EQdkH/AXEgC0EQdkH/AXEiC2uyIAeUIAuzkiIHIAdDAAAAAF0bIgcgB0MAAH9DXhv8AUEQdHJBgICAeHI2AgAgASgCCCEWIAAoAsjFqAEhCgsgCiAJaiIJIBZIDQALCyAKIBBqIhAgASgCEEgNAAsLIANBsBhqJICAgIAAC5MtCAF8An0BfAF9DX8BfAJ/CX1DAACAP0MAAAAAIAFEzczMzMzM7D+iIgIgApwiAqG2IgMgA0MAAAAAXRsiAyADQwAAgD9eGyIDIAOUQwAAQEAgAyADkpOUIQRDAACAP0MAAAAAIAFEmpmZmZmZBUCiIgUgBZwiBaG2IgMgA0MAAAAAXRsiAyADQwAAgD9eGyIDIAOUQwAAQEAgAyADkpOUIQYgAiACRAAAAAAAAPA9opxEAAAAAAAA8EGiofwDQY+APGohByAFIAVEAAAAAAAA8D2inEQAAAAAAADwQaKh/ANBiYAkaiEIIABBxPa9AWohCSAAQbCGowFqIQogAEHA9r0BaiELIAAoArjFqAEhDEEAIQ1BASEOA0AgCyANQQh0Ig9qIhBCj4XX4/PR8Lo8NwL4ASAQQo+F1+Pz0fC6PDcC8AEgEEKPhdfj89Hwujw3AugBIBBCj4XX4/PR8Lo8NwLgASAQQo+F1+Pz0fC6PDcC2AEgEEKPhdfj89Hwujw3AtABIBBCj4XX4/PR8Lo8NwLIASAQQo+F1+Pz0fC6PDcCwAEgEEKPhdfj89Hwujw3ArgBIBBCj4XX4/PR8Lo8NwKwASAQQo+F1+Pz0fC6PDcCqAEgEEKPhdfj89Hwujw3AqABIBBCj4XX4/PR8Lo8NwKYASAQQo+F1+Pz0fC6PDcCkAEgEEKPhdfj89Hwujw3AogBIBBCj4XX4/PR8Lo8NwKAASAQQo+F1+Pz0fC6PDcCeCAQQo+F1+Pz0fC6PDcCcCAQQo+F1+Pz0fC6PDcCaCAQQo+F1+Pz0fC6PDcCYCAQQo+F1+Pz0fC6PDcCWCAQQo+F1+Pz0fC6PDcCUCAQQo+F1+Pz0fC6PDcCSCAQQo+F1+Pz0fC6PDcCQCAQQo+F1+Pz0fC6PDcCOCAQQo+F1+Pz0fC6PDcCMCAQQo+F1+Pz0fC6PDcCKCAQQo+F1+Pz0fC6PDcCICAQQo+F1+Pz0fC6PDcCGCAQQo+F1+Pz0fC6PDcCECAQQo+F1+Pz0fC6PDcCCCAQQo+F1+Pz0fC6PDcCACAJIA9qIREgDUEBdEEPaiESIA1BDWwgDGohE0QAAAAAAAAAACECQQAhDwNAQQEhDSATIA9BF2xqQYGABGwiECABIAJE7FG4HoXrwT+iROF6FK5H4eo/oKIiFJwiBSAFRAAAAAAAAPA9opxEAAAAAAAA8EGiofwDaiIVQQFqIhZBEHYgFnNBreqs/wdsIhZBD3YgFnNBi82yo3hsIhZBEHYgFkH//wNxc7NDAP9/R5UgFUEQdiAVc0Gt6qz/B2wiFUEPdiAVc0GLzbKjeGwiFUEQdiAVQf//A3Fzs0MA/39HlSIXk0MAAIA/QwAAAAAgFCAFobYiAyADQwAAAABdGyIDIANDAACAP14bIgMgA5RDAABAQCADIAOSk5SUIBeSQ3sULj+UQ+F6lD6SIBAgASACRJqZmZmZmdk/okRmZmZmZmYWQKCiIhScIgUgBUQAAAAAAADwPaKcRAAAAAAAAPBBoqH8A2oiFUGrgKgBaiIWQRB2IBZzQa3qrP8HbCIWQQ92IBZzQYvNsqN4bCIWQRB2IBZB//8DcXOzQwD/f0eVIBVBqoCoAWoiFUEQdiAVc0Gt6qz/B2wiFUEPdiAVc0GLzbKjeGwiFUEQdiAVQf//A3Fzs0MA/39HlSIXk0MAAIA/QwAAAAAgFCAFobYiAyADQwAAAABdGyIDIANDAACAP14bIgMgA5RDAABAQCADIAOSk5SUIBeSQ8P1qD+UQwrXoz6SlCEXIAcgEGoiFUEBaiIWQRB2IBZzQa3qrP8HbCIWQQ92IBZzQYvNsqN4bCIWQRB2IBZB//8DcXOzQwD/f0eVIBVBEHYgFXNBreqs/wdsIhVBD3YgFXNBi82yo3hsIhVBEHYgFUH//wNxc7NDAP9/R5UiA5MgBJQgA5JDMzMzQJRDZmYGQJIhGCAIIBBqIhBBAWoiFUEQdiAVc0Gt6qz/B2wiFUEPdiAVc0GLzbKjeGwiFUEQdiAVQf//A3Fzs0MA/39HlSAQQRB2IBBzQa3qrP8HbCIQQQ92IBBzQYvNsqN4bCIQQRB2IBBB//8DcXOzQwD/f0eVIgOTIAaUIAOSQwAAAL+SQ83MDECUIBIgD0EKbGqzkiEZIBEhEANAIBAgFyAKQwAAgEUgDbMgGZMgGJUiAyADlEMAAIBDlCIDIANDAACARV4b/ABBAnRqKgIAlCAQKgIAkjgCACAQQQRqIRAgDUEBaiINQT9HDQALIAJEAAAAAAAA8D+gIQIgD0EBaiIPQQRHDQALQQEhDSAOQQFxIRBBACEOIBANAAsgDEGBgARsIgkgAUQK16NwPQrnP6IiBZwiAiACRAAAAAAAAPA9opxEAAAAAAAA8MGioPwDaiIQQQFqIg1BEHYgDXNBreqs/wdsIg1BD3YgDXNBi82yo3hsIg1BEHYgDUH//wNxc7NDAP9/R5UgEEEQdiAQc0Gt6qz/B2wiEEEPdiAQc0GLzbKjeGwiEEEQdiAQQf//A3Fzs0MA/39HlSIXk0MAAIA/QwAAAAAgBSACobYiAyADQwAAAABdGyIDIANDAACAP14bIgMgA5RDAABAQCADIAOSk5SUIBeSQwAAAL+SQ0jh+j6UIhpDKVwPPZQhBCAAQcCGtgFqIQggAEHA3rQBaiEOIAAhB0EBIQwDQCAMsyEZQQAhD0EBIRUDQCAHIA9qIhBBxLC3AWogDkPh+qVCQwrXIzwgGSAQQcSItgFqKgIAkyIDIANDCtcjPF0bIgMgA0Ph+qVCXhsiF/wAIhZBCHQiEWpDw/V7QkMK1yM8IBWzIBBBxOC0AWoqAgCTIgMgA0MK1yM8XRsiAyADQ8P1e0JeGyID/AAiEkECdCITaiINQYQCaioCACANQYACaioCACIYkyADIBKykyIDlCAYkiANQQRqKgIAIA0qAgAiGJMgA5QgGJIiGJMgFyAWspMiF5QgGJJDexRuP5QgBJI4AgAgEEHE2LgBaiAIIBFqIBNqIg1BhAJqKgIAIA1BgAJqKgIAIhiTIAOUIBiSIA1BBGoqAgAgDSoCACIYkyADlCAYkiIDkyAXlCADkkN7FG4/lCAQQcTQvAFqKgIAQ1yPwj6UkkNCYGU8kjgCACAVQQFqIRUgD0EEaiIPQfgBRw0ACyAHQYACaiEHIAxBAWoiDEHTAEcNAAsCQCABRAAAAAAAACRAopwiFEQAAAAAAAAUwKAiAiAUZUUNACAAQcDWuAFqIQ4gCUGDgAxqIRMgCUGBgARqIQcgCUGPgDxqIQggCUGHgBxqIRIDQAJAIAEgEiACnCIFIAVEAAAAAAAA8D2inEQAAAAAAADwwaKg/AMiDWoiEEEBaiIPQRB2IA9zQa3qrP8HbCIPQQ92IA9zQYvNsqN4bCIPQRB2IA9B//8DcXOzQwD/f0eVIBBBEHYgEHNBreqs/wdsIhBBD3YgEHNBi82yo3hsIhBBEHYgEEH//wNxc7NDAP9/R5UiF5NDAACAP0MAAAAAIAIgBaG2IgMgA0MAAAAAXRsiAyADQwAAgD9eGyIDIAOUQwAAQEAgAyADkpOUIhmUIBeSu0S4HoXrUbjeP6IgAqBEAAAAAAAAJMCjoCIFRAAAAAAAAJC2Yw0AIAVEAAAAkML14D9kDQBDAACmQiAFtiIXQwAA4ECUQ5qZGUCSIhggGJIiBCAXIBMgDWoiEEEBaiIPQRB2IA9zQa3qrP8HbCIPQQ92IA9zQYvNsqN4bCIPQRB2IA9B//8DcXOzQwD/f0eVIBBBEHYgEHNBreqs/wdsIhBBD3YgEHNBi82yo3hsIhBBEHYgEEH//wNxc7NDAP9/R5UiA5MgGZQgA5JDAAAcQpRDAACqQpKUQwAAQECSIhuSIgMgA0MAAKZCXhsiHEMAAIA/IBsgBJMiAyADQwAAgD9dG/wAIhayIgNeRQ0AAkBDAAB8QiAEQwAAgD9DAACAvyAIIA1qIhBBAWoiD0EQdiAPc0Gt6qz/B2wiD0EPdiAPc0GLzbKjeGwiD0EQdiAPQf//A3Fzs0MA/39HlSAQQRB2IBBzQa3qrP8HbCIQQQ92IBBzQYvNsqN4bCIQQRB2IBBB//8DcXOzQwD/f0eVIgaTIBmUIAaSQwAAAD9eGyIdIBeUQwAAAEGUIAcgDWoiEEEBaiINQRB2IA1zQa3qrP8HbCINQQ92IA1zQYvNsqN4bCINQRB2IA1B//8DcXOzQwD/f0eVIBBBEHYgEHNBreqs/wdsIhBBD3YgEHNBi82yo3hsIhBBEHYgEEH//wNxc7NDAP9/R5UiBpMgGZQgBpJDAAAgQpRDAABAQZKSIgaSIhkgGUMAAHxCXhsiHkMAAIA/IAYgBJMiGSAZQwAAgD9dG/wAIhCyIh9eDQAgFkEBaiEQA0AgELIhAyAQQQFqIRAgHCADXg0ADAILCyAdQ0jhej+UQwAAgD9DAAAAACAXQ+xROD2VIhkgGUMAAAAAXRsiGSAZQwAAgD9eGyIZIBmUQwAAQEAgGSAZkpOUlEMAAIA/QwAAgD9DAAAAACAXQ7gehb6SQ3A9ij6VIhcgF0MAAAAAXRsiFyAXQwAAgD9eGyIXIBeUQwAAQEAgFyAXkpOUk5QhHSAOIBZBCHQgEEECdGpqIRUgEEEBaiERA0AgAyAbkyAYlSIDjCEZIAMgA5QhBCAVIRAgESENIB8hAwNAIBBBgNh+aiIPIBkgHSAKQwAAgEUgAyAGkyAYlSIDIAOUIASSQwAAgEOUIhcgF0MAAIBFXhv8AEECdGoqAgCUIheUIA8qAgCSOAIAIBAgAyAXlCAQKgIAkjgCACAQQQRqIRAgDbIhAyANQQFqIQ0gHiADXg0ACyAVQYACaiEVIBwgFkEBaiIWsiIDXg0ACwsgAkQAAAAAAADwP6AiAiAUZQ0ACwsgAEHAvq8BaiEWQQAhDQNAIAAgDWoiEEHErrcBaiAaOAIAIBBByK63AWogGjgCACAQQcT8uQFqIBBBxPq5AWopAgA3AgAgEEHE1rgBaiAQQcT2vQFqKgIAIBBBxPi9AWoqAgCSQ83MzD+UQ83MTD+SOAIAIBBByNa4AWogEEHI9r0BaioCACAQQcj4vQFqKgIAkkPNzMw/lEPNzEw/kjgCACANQQhqIg1B+AFHDQALIAAhCkEBIQ8DQEEAIQ0DQCAKIA1qIhBBxKi7AWogEEHIsLcBaioCACAQQcCwtwFqKgIAkyAQQcTauAFqKgIAkiAQQcTWuAFqKgIAk0MAAAC/lDgCACANQQRqIg1B+AFHDQALIApBgAJqIQogD0EBaiIPQdMARw0AC0EAIQ8gACEKQQEhFQNAIAAgD0EIdGpBwIC6AWoqAgAhA0EAIQ0DQCAKIA1qIhBBxIC6AWogEEHEqLsBaioCACADkiAQQciAugFqKgIAkiAQQcT+uQFqKgIAkiAQQcSCugFqKgIAkkMAAIA+lCIDOAIAIA1BBGoiDUH4AUcNAAsgCkGAAmohCiAPQQFqIQ8gFUEBaiIVQdMARw0AC0EAIQ8gACEKQQEhFQNAIAAgD0EIdGpBwIC6AWoqAgAhA0EAIQ0DQCAKIA1qIhBBxIC6AWogEEHEqLsBaioCACADkiAQQciAugFqKgIAkiAQQcT+uQFqKgIAkiAQQcSCugFqKgIAkkMAAIA+lCIDOAIAIA1BBGoiDUH4AUcNAAsgCkGAAmohCiAPQQFqIQ8gFUEBaiIVQdMARw0AC0EAIQ8gACEKQQEhFQNAIAAgD0EIdGpBwIC6AWoqAgAhA0EAIQ0DQCAKIA1qIhBBxIC6AWogEEHEqLsBaioCACADkiAQQciAugFqKgIAkiAQQcT+uQFqKgIAkiAQQcSCugFqKgIAkkMAAIA+lCIDOAIAIA1BBGoiDUH4AUcNAAsgCkGAAmohCiAPQQFqIQ8gFUEBaiIVQdMARw0AC0EAIQ8gACEKQQEhFQNAIAAgD0EIdGpBwIC6AWoqAgAhA0EAIQ0DQCAKIA1qIhBBxIC6AWogEEHEqLsBaioCACADkiAQQciAugFqKgIAkiAQQcT+uQFqKgIAkiAQQcSCugFqKgIAkkMAAIA+lCIDOAIAIA1BBGoiDUH4AUcNAAsgCkGAAmohCiAPQQFqIQ8gFUEBaiIVQdMARw0AC0EAIQ8gACEKQQEhFQNAIAAgD0EIdGpBwIC6AWoqAgAhA0EAIQ0DQCAKIA1qIhBBxIC6AWogEEHEqLsBaioCACADkiAQQciAugFqKgIAkiAQQcT+uQFqKgIAkiAQQcSCugFqKgIAkkMAAIA+lCIDOAIAIA1BBGoiDUH4AUcNAAsgCkGAAmohCiAPQQFqIQ8gFUEBaiIVQdMARw0AC0EBIAAoAsjywQEiEGshCyAAIBBBgLB9bGohByAWIBBBgNACbGoiDkGAqAFqIQwgACEIQQEhCQNAIAmzIRhBACENIAlBA0shFUEBIQ8DQCAIIA1qIhBBxOC0AWoiFkMzMzNAQzMzM8AgEEHIgLoBaioCACAQQcCAugFqKgIAk0MAAAC/lCAQQcSwtwFqKgIAkiIDIANDMzMzwF0bIgMgA0MzMzNAXhsiAzgCACAQQcSItgFqQwAAsEBDZmbmviAQQcSCugFqKgIAIBBBxP65AWoqAgCTQwAAAL+UIBBBxNi4AWoqAgCSIhcgF0NmZua+XRsiFyAXQwAAsEBeGyIXOAIAIA5D4fqlQkMK1yM8IBggF0PXo3C/lJIiGSAZQwrXIzxdGyIZIBlD4fqlQl4bIhn8ACIRQQh0akPD9XtCQwrXIzwgD7MiBCADk0NxPQq+kiIDIANDCtcjPF0bIgMgA0PD9XtCXhsiA/wAIhJBAnRqIgpBhAJqKgIAIApBgAJqKgIAIgaTIAMgErKTIgOUIAaSIApBBGoqAgAgCioCACIGkyADlCAGkiIDkyAZIBGyk5QgA5IhAyAXjCEXIAAgDWohEQJAIBUNACADQ2Zmpj8gEUHE9r0BaioCACIZIBlDZmamP14bIhkgAyAZXhshAwsgByANaiISQcSQsgFqIAMgAyADQzMzm0CUQ+F6lD+SQwAAgD9DAACAPyADIANDAACAP14bk0NI4To/lENxPYo+kkMK16M8lJQiGSADIBldGyIZkzgCACAMQ+H6pUJDCtcjPCAXQxSuhz+UIBiSIgMgA0MK1yM8XRsiAyADQ+H6pUJeGyID/AAiE0EIdGpDw/V7QkMK1yM8IAQgFioCAJNDcT0KPpIiFyAXQwrXIzxdGyIXIBdDw/V7Ql4bIhf8ACIWQQJ0aiIKQYQCaioCACAKQYACaioCACIEkyAXIBaykyIXlCAEkiAKQQRqKgIAIAoqAgAiBJMgF5QgBJIiF5MgAyATspOUIBeSIQMgGUMAAAAAkiEXAkAgFQ0AIANDZmamPyARQcT4vQFqKgIAIhkgGUNmZqY/XhsiGSADIBleGyEDCyASQcS4swFqIAMgAyADQzMzm0CUQ+F6lD+SQwAAgD9DAACAPyADIANDAACAP14bk0NI4To/lENxPYo+kkMK16M8lJQiGSADIBldGyIZkzgCACAQQcTQvAFqIhBDAADAPyAQKgIAQ3E9Sj+UIBcgGZJDAABgQJSSIgMgA0MAAMA/Xhs4AgAgD0EBaiEPIA1BBGoiDUH4AUcNAAsgCEGAAmohCCAHQYACaiEHIAlBAWoiCUHTAEcNAAsgACALNgLI8sEBC5kJBgN/An0BfwN9BH8DfSAAIAAoAoi0EkGA0AJsaiEBQQAhAiAAIQNDAAAAACEEQwAAAAAhBUEBIQYDQEMAAIA/QwAAAAAgBkF0arJDAAAIQpUiByAHQwAAAABdGyIHIAdDAACAP14bIgcgB5RDAABAQCAHIAeSk5QhCCAAIAJBCHRqQYDmD2oqAgAhCUEAIQpBASELA0AgAyAKaiIMQYS+DmpDZmbGPyABIApqIg1BhAJqKgIAIA1BhKoBaioCAJIiB0P2KNw/lCIOIA5DZmbGP14bQwAAgD9DAAAAACAHQ4/C9bySQ12PAj+VIgcgB0MAAAAAXRsiByAHQwAAgD9eGyIHIAeUQwAAQEAgByAHkpOUlCIHIAxBgLwOaioCACIOIAxBiLwOaioCACIPIA4gD10bQ65HYT6UIAxBhLwOaioCAJJDPQqHP5RDAACAP0MAAAAAIAdDrkfhvpJDKVwPP5UiDiAOQwAAAABdGyIOIA5DAACAP14bIg4gDpRDAABAQCAOIA6Sk5RDw/WoPpSSIg4gByAOXRsgB5MgCJQgB5IiBzgCACAMQYTmD2ogCUMAAIA/kkMAAIA/QwAAAAAgB0Omm0S8kkNQjRc+lSIOIA5DAAAAAF0bIg4gDkMAAIA/XhsiDiAOlEMAAEBAIA4gDpKTlJQiCTgCACAEIAeSIQQgC7MgB5QgBZIhBSALQQFqIQsgCkEEaiIKQfgBRw0ACyADQYACaiEDIAFBgAJqIQEgAkEBaiECIAZBAWoiBkHTAEcNAAsgAEH44Q9qIQ1B0gAhCwNAQwAAgD9DAAAAACALs0MAACDBkkMAAKhBlSIHIAdDAAAAAF0bIgcgB0MAAIA/XhsiByAHlEMAAEBAIAcgB5KTlCEQQT8hCiANIQxDAAAAACEHA0AgDEGA0AJqQwAAkEEgDEGA0gJqKgIAIg4gDkMAAJBBXhtDAACAP5JDAACAP0MAAAAAIAwqAgAiCUOmm0S8kkNQjRc+lSIOIA5DAAAAAF0bIg4gDkMAAIA/XhsiDiAOlEMAAEBAIA4gDpKTlCIPlCIIOAIAIAwgCUMAAIA/QwAAAAAgDEGAqAFqKgIAIg4gB0MAAIA/kiAPlCIHIA4gB10bIA4gB5JDAAAAP5QiDiAQQwAAgD9DAACAP0MAAAAAIAhDAACAQUMAAIBAIA5DZmYmQJQiDiAOQwAAgEBdGyIOIA5DAACAQV4blSIOIA5DAAAAAF0bIg4gDkMAAIA/XhsiDiAOlEMAAEBAIA4gDpKTlJOUIg+UQ+xReD+UIg5DzcxMv5IiCJMgDkPNzEw/kiAIk5UiDiAOQwAAAABdGyIOIA5DAACAP14bIg4gDpRDAABAQCAOIA6Sk5RDAACAv5IgD5RDAACAP5KUOAIAIAxBfGohDCAKQX9qIgpBAUsNAAsgDUGAfmohDSALQQFLIQwgC0F/aiELIAwNAAsgACAFQwAAgD8gBCAEQwAAgD9dG5VDAACAPJRDAAAAv5I4AoS0EiAAQ5qZuT9DMzOzPiAEQwCAtkOVIgcgB0MzM7M+XRsiByAHQ5qZuT9eGzgCgLQSC48JCgF/AX0BfwR9An8CfQN/BX0GfwN9AkBDAADYQyADIAQgASoCtAz8ACIIsiIJIAEqArgM/AAiCrIiCyAJIAteG5RDUrgeP5QiDJIiDSANQwAA2ENeGyIOIAAoAsjFqAEiD0MAAAAAIAMgDJMiDSANQwAAAABdG/wAakF/akEAIA9rcSIQsiINXkUNAEMAAEBEIAIgDJIiESARQwAAQEReGyESQwAAAAAgAiAMkyIMIAxDAAAAAF0b/ABBf2ohEyAAQYCA0QBqIRQgAEG0hqQBaiEVIApBf2qyIRYgCEF/arIhFyAGjCEYIAtDAAAAP5QhGSAJQ65HAT+UIRoDQAJAIBIgEyAPakEAIA9rcSIKsiIMXkUNACAUIBBBgBhsaiEbIA0gA5MgBJUhEQNAIBEgBZQgGSAMIAKTIASVIg0gGJSSkiEMIBUgASgCFGohHAJAAkACQAJAIBEgBpQgGiAFIA2UkpIiDUMAAAAAXQ0AIAxDAAAAAF0NACANIBdgDQAgDCAWYA0AIBwgDPwAIh0gCGxqIA38ACIeaiIfIAhqIiBBAWotAACzICAtAACzIgmTIA0gHrKTIguUIAmSIB9BAWotAACzIB8tAACzIgmTIAuUIAmSIgmTIAwgHbKTlCAJkkMAAH9DlSEJIAcNAUG3xrh5IRwgCUMK1yM8Xg0CDAMLQwAAAAAhCSAHRQ0CC0MAAAAAISFDAAAAACELAkAgDUMzM5O/kiIiQwAAAABdDQBDAAAAACELIAxDw/Vov5IiI0MAAAAAXQ0AQwAAAAAhCyAiIBdgDQBDAAAAACELICMgFmANACAcICP8ACIdIAhsaiAi/AAiHmoiHyAIaiIgQQFqLQAAsyAgLQAAsyILkyAiIB6ykyIilCALkiAfQQFqLQAAsyAfLQAAsyILkyAilCALkiILkyAjIB2yk5QgC5JDAAB/Q5UhCwsCQCANQzMzkz+SIg1DAAAAAF0NACAMQ8P1aD+SIgxDAAAAAF0NACANIBdgDQAgDCAWYA0AIBwgDPwAIh8gCGxqIA38ACIdaiIcIAhqIh5BAWotAACzIB4tAACzIiKTIA0gHbKTIg2UICKSIBxBAWotAACzIBwtAACzIiKTIA2UICKSIg2TIAwgH7KTlCANkkMAAH9DlSEhCyAJQx+F6z6UIAsgIZJDcT2KPpSSIgxDCtcjPF5FDQEgDENI4To/lCEJQcHGwHkhHAsgGyAKQQJ0aiIPQwAAf0NDAAAAAEEjIA8oAgAiD0EIdkH/AXEiH2uyIAmUIB+zkiIMIAxDAAAAAF0bIgwgDEMAAH9DXhv8AUEIdEMAAH9DQwAAAAAgHEH3AHEgD0H/AXEiH2uyIAmUIB+zkiIMIAxDAAAAAF0bIgwgDEMAAH9DXhv8AXJDAAB/Q0MAAAAAIBxBEHZBPnEgD0EQdkH/AXEiHGuyIAmUIByzkiIMIAxDAAAAAF0bIgwgDEMAAH9DXhv8AUEQdHJBgICAeHI2AgAgACgCyMWoASEPCyASIA8gCmoiCrIiDF4NAAsLIA4gDyAQaiIQsiINXg0ACwsLowYDAX8CfQV/AkAgACgCyMWoASIDQQFHDQAgAEGAgNEAaiABIAIQm4CAgAAPC0MAAH9DQwAAAABDAAB/Q0MAAAAAIABBsAMgA22yQ8UggL+SIgRDAAAAACACIAOyIgWVIgIgAkMAAAAAXRsiAiAEIAJdGyIE/AAiBkGABmxBgAYgA22yQ8UggL+SIgJDAAAAACABIAWVIgEgAUMAAAAAXRsiASACIAFdGyIC/AAiB2ogA2xBAnRqQYCA0QBqIgAgA0GEGGxqKAIAIghBEHZB/wFxIAAgA0GAGGxqKAIAIglBEHZB/wFxIgprsiACIAeykyIClCAKs5IiASABQwAAAABdGyIBIAFDAAB/Q14b/AFBEHRDAAB/Q0MAAAAAIAhBCHZB/wFxIAlBCHZB/wFxIgdrsiAClCAHs5IiASABQwAAAABdGyIBIAFDAAB/Q14b/AFBCHRyQwAAf0NDAAAAACAIQf8BcSAJQf8BcSIIa7IgApQgCLOSIgEgAUMAAAAAXRsiASABQwAAf0NeG/wBIghyIglBCHZB/wFxQwAAf0NDAAAAACAAIANBAnRqKAIAIgNBEHZB/wFxIAAoAgAiAEEQdkH/AXEiB2uyIAKUIAezkiIBIAFDAAAAAF0bIgEgAUMAAH9DXhv8AUEQdEMAAH9DQwAAAAAgA0EIdkH/AXEgAEEIdkH/AXEiB2uyIAKUIAezkiIBIAFDAAAAAF0bIgEgAUMAAH9DXhv8AUEIdHJDAAB/Q0MAAAAAIANB/wFxIABB/wFxIgNrsiAClCADs5IiAiACQwAAAABdGyICIAJDAAB/Q14b/AEiA3IiAEEIdkH/AXEiB2uyIAQgBrKTIgKUIAezkiIBIAFDAAAAAF0bIgEgAUMAAH9DXhv8AUEIdEMAAH9DQwAAAAAgCEH/AXEgA0H/AXEiA2uyIAKUIAOzkiIBIAFDAAAAAF0bIgEgAUMAAH9DXhv8AXJDAAB/Q0MAAAAAIAlBEHZB/wFxIABBEHZB/wFxIgNrsiAClCADs5IiAiACQwAAAABdGyICIAJDAAB/Q14b/AFBEHRyQYCAgHhyC7UBAQZ/IAAgAiACIAJBASACQQRGGyACQQJGGyACQQhGGzYCyMWoASAAIAEQioCAgAAhAwJAIAAoAsjFqAFBAkgNAEEAIQRBACEFA0AgAyAFQQJ0aiECIAMgBEGAGGxqIQZBACEHA0AgAiAGIAdBAnRqKAIANgIAIAJBBGohAiAFQQFqIQUgACgCyMWoASIIIAdqIgdBgAZIDQALIAggBGoiBEGwA0gNAAsLIABBATYCyMWoASADC88FAgV/AX1DAAB/Q0MAAAAAQwAAf0NDAAAAACAAQ99/10NDAAAAACACIAJDAAAAAF0bIgIgAkPff9dDXhsiAvwAIgNBgBhsakPwvz9EQwAAAAAgASABQwAAAABdGyIBIAFD8L8/RF4bIgH8ACIEQQJ0aiIAQYQYaigCACIFQRB2Qf8BcSAAQYAYaigCACIGQRB2Qf8BcSIHa7IgASAEspMiAZQgB7OSIgggCEMAAAAAXRsiCCAIQwAAf0NeG/wBQRB0QwAAf0NDAAAAACAFQQh2Qf8BcSAGQQh2Qf8BcSIEa7IgAZQgBLOSIgggCEMAAAAAXRsiCCAIQwAAf0NeG/wBQQh0ckMAAH9DQwAAAAAgBUH/AXEgBkH/AXEiBWuyIAGUIAWzkiIIIAhDAAAAAF0bIgggCEMAAH9DXhv8ASIGciIEQQh2Qf8BcUMAAH9DQwAAAAAgAEEEaigCACIFQRB2Qf8BcSAAKAIAIgBBEHZB/wFxIgdrsiABlCAHs5IiCCAIQwAAAABdGyIIIAhDAAB/Q14b/AFBEHRDAAB/Q0MAAAAAIAVBCHZB/wFxIABBCHZB/wFxIgdrsiABlCAHs5IiCCAIQwAAAABdGyIIIAhDAAB/Q14b/AFBCHRyQwAAf0NDAAAAACAFQf8BcSAAQf8BcSIAa7IgAZQgALOSIgEgAUMAAAAAXRsiASABQwAAf0NeG/wBIgByIgVBCHZB/wFxIgdrsiACIAOykyIBlCAHs5IiAiACQwAAAABdGyICIAJDAAB/Q14b/AFBCHRDAAB/Q0MAAAAAIAZB/wFxIABB/wFxIgBrsiABlCAAs5IiAiACQwAAAABdGyICIAJDAAB/Q14b/AFyQwAAf0NDAAAAACAEQRB2Qf8BcSAFQRB2Qf8BcSIAa7IgAZQgALOSIgEgAUMAAAAAXRsiASABQwAAf0NeG/wBQRB0ckGAgIB4cgsLOAEAQYCABAswBwAAAAcAAAACAAAA/////wgAAAAFAAAA/////wYAAAAGAAAABAAAAAQAAAD/////AL4CBG5hbWUADw5maXJlbGlnaHQud2FzbQGFAhwABGV4cGYBBGxvZ2YCBHNpbmYDBGNvc2YEC2ZsX2luc3RhbmNlBQhmbF9wbGF0ZQYNZmxfcGFyYW1ldGVycwcHZmxfbWFzawgMZmxfY29uZmlndXJlCQZmbF9hZGQKB2ZsX2RyYXcLB2FkdmFuY2UMCmlsbHVtaW5hdGUNBWZsYW1lDgZzcGFya3MPBmN1dG91dBAFZ2xhc3MRBXdhdGVyEghkaXNwbGFjZRMFZ2xpbnQUCGNvbnRvdXJzFQd3b29kY3V0FgRzdGVwFwZleHBvc2UYBXN0YW1wGRBzYW1wbGVSZWZsZWN0aW9uGg9mbF9kcmF3X3NhbXBsZWQbBnNhbXBsZQcSAQAPX19zdGFja19wb2ludGVyCQoBAAcucm9kYXRhAC8JcHJvZHVjZXJzAQxwcm9jZXNzZWQtYnkBDkhvbWVicmV3IGNsYW5nBjIyLjEuOACUAQ90YXJnZXRfZmVhdHVyZXMIKwtidWxrLW1lbW9yeSsPYnVsay1tZW1vcnktb3B0KxZjYWxsLWluZGlyZWN0LW92ZXJsb25nKwptdWx0aXZhbHVlKw9tdXRhYmxlLWdsb2JhbHMrE25vbnRyYXBwaW5nLWZwdG9pbnQrD3JlZmVyZW5jZS10eXBlcysIc2lnbi1leHQ=');
    module = new WebAssembly.Module(data);
   } catch (e) {}
  }
@@ -4372,6 +5238,7 @@ return function () {
  return asmFunc(imports);
 };
 }());
+
 // Adapt sender-authored scene JSON to the native / browser compositor's passes.
 var PortageFirelight = (function () {
   'use strict';
@@ -4452,7 +5319,8 @@ var PortageFirelight = (function () {
       var layout = plan(scene); check(layout);
       var plate = PortageFireplaceJPEG(bytes(scene.artwork, 128*1024),width,height);
       var core = PortageFirelightCore(), state = core.fl_instance(), memory = core.memory.buffer;
-      new Uint32Array(memory,core.fl_plate(state),width*height).set(plate);
+      var backdrop = new Uint32Array(memory,core.fl_plate(state),width*height);
+      backdrop.set(plate);
       var args = new Float32Array(memory,core.fl_parameters(state),72);
       args.set(layout.burner);
       check(core.fl_configure(state,layout.seed,layout.exposure,layout.burner.length ? 1 : 0));
@@ -4462,16 +5330,18 @@ var PortageFirelight = (function () {
         new Uint8Array(memory,core.fl_mask(state),16000).set(runs);
         check(core.fl_add(state,command.kind,command.args.length,runs.length));
       });
-      var pixels;
-      return {width:width,height:height,fps:fps,period:fps*16,score:scene.score,draw:function(frame) {
-        var address = core.fl_draw(state,Math.floor(frame));
-        if (!pixels) pixels = new Uint32Array(memory,address,width*height);
-        return pixels;
+      var views = {};
+      return {width:width,height:height,fps:fps,period:fps*16,score:scene.score,plate:backdrop,draw:function(frame, stride) {
+        stride = stride === 2 || stride === 4 || stride === 8 ? stride : 1;
+        var address = stride === 1 ? core.fl_draw(state,Math.floor(frame)) : core.fl_draw_sampled(state,Math.floor(frame),stride);
+        if (!views[stride]) views[stride] = new Uint32Array(memory,address,width*height/(stride*stride));
+        return views[stride];
       }};
     } catch (e) { return null; }
   }
   return {create:create,plan:plan};
 }());
+
 // Version 1 of Portage's 256 × 144 RGBA renderer. The caller supplies all scene data.
 var PortageFireplace = (function () {
   'use strict';
