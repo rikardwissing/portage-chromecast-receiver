@@ -1,3 +1,90 @@
+// A portable, sixteen-second stereo score. Notes and the room mix come from the sender.
+// Event tails and their reflections wrap into the next turn of the loop.
+var PortageFireplaceScore = (function () {
+  'use strict';
+  var rate = 32000, seconds = 16, frames = rate * seconds;
+  var table = new Float32Array(4096);
+  for (var i = 0; i < table.length; i++) table[i] = Math.sin(i * 2 * Math.PI / table.length);
+  // Partial ratios, relative levels, attack and decay give each instrument its own envelope.
+  var voices = {
+    felt:   [[1, 2, 3.005], [1, .32, .11], .012, 2.8],
+    bowed:  [[1, 1.003, 2, 3], [.57, .43, .23, .1], .75, .9],
+    wood:   [[1, 2.76, 5.4], [1, .4, .12], .008, 4.5],
+    glass:  [[1, 2.01, 3.97], [1, .39, .23], .045, 2.4],
+    string: [[1, 2, 3, 4], [1, .52, .26, .12], .014, 3.6],
+    box:    [[1, 2.99, 5.97], [1, .38, .14], .006, 3.9],
+    synth:  [[1, 2, 2.007], [1, .24, .21], .095, 1.9]
+  };
+  function within(n, low, high) { return typeof n === 'number' && n >= low && n <= high; }
+  function valid(score) {
+    var duration = 0;
+    return score && score.version === 1 && within(score.seed, 1, 65535) &&
+      ['hearth','wind','water','sparks'].every(function (key) { return within(score[key], 0, 1); }) &&
+      Array.isArray(score.parts) && score.parts.length > 0 && score.parts.length <= 4 &&
+      score.parts.every(function (part) {
+        return part && Object.prototype.hasOwnProperty.call(voices, part.voice) && within(part.pan, -1, 1) &&
+          Array.isArray(part.notes) && part.notes.length > 0 && part.notes.length <= 32 && part.notes.every(function (n) {
+            return Array.isArray(n) && n.length === 4 && within(n[0], 0, seconds) && within(n[1], 28, 96) &&
+              within(n[2], .08, 12) && within(n[3], 0, 1) && (duration += n[2]) <= 96;
+          });
+      });
+  }
+  function wave(score) {
+    if (!valid(score)) return null;
+    var left = new Float32Array(frames), right = new Float32Array(frames), seed = score.seed;
+    function noise() { seed = (1664525 * seed + 1013904223) >>> 0; return seed / 2147483648 - 1; }
+    function note(voice, n, pan) {
+      var start = Math.round(n[0] * rate), length = Math.round(n[2] * rate), volume = n[3] * .25;
+      var frequency = 440 * Math.pow(2, (n[1] - 69) / 12);
+      var gainL = Math.sqrt((1-pan)/2), gainR = Math.sqrt((1+pan)/2);
+      var attack = Math.min(voice[2] * rate, length / 3), release = Math.min(.25 * rate, length / 3);
+      for (var h = 0; h < voice[0].length; h++) {
+        var step = frequency * voice[0][h] * table.length / rate, phase = 0;
+        var gain = volume * voice[1][h], decay = Math.exp(-voice[3]*(1+h*.65)/length);
+        var pos = start % frames;
+        for (var j = 0; j < length; j++) {
+          var value = table[(phase | 0) & 4095] * gain * Math.min(1, j/attack, (length-1-j)/release);
+          left[pos] += value * gainL; right[pos] += value * gainR;
+          gain *= decay; phase += step; if (++pos === frames) pos = 0;
+        }
+      }
+    }
+    score.parts.forEach(function (part) {
+      part.notes.forEach(function (n) { note(voices[part.voice], n, part.pan); });
+    });
+    // A little space around the instruments. The noise bed stays close to the listener.
+    var dryL = new Float32Array(left), dryR = new Float32Array(right);
+    var low = 0, breeze = 0, ripple = 0, pop = 0, popDecay = 0, pan = 0;
+    for (var t = 0; t < frames; t++) {
+      var white = noise(), side = noise();
+      low += .027 * (white-low); breeze += .004 * (side-breeze); ripple += .13 * (side-ripple);
+      if (noise() > 1 - score.sparks * .00042) {
+        pop = .06 + .15 * Math.abs(white); popDecay = .967 + .03 * Math.abs(side); pan = noise() * .65;
+      }
+      var swell = .5 + .5 * table[Math.floor(t * 3 / frames * 4096) & 4095];
+      var shore = score.water * (.014 + .086 * swell * swell) * ripple;
+      var wind = score.wind * (.13 + .19 * swell) * breeze;
+      var bed = score.hearth * (.23 * low + .012 * white) + wind;
+      var edge = Math.min(1, t / 480, (frames - 1 - t) / 480);
+      var reflection = (t + frames - 6112) % frames, later = (t + frames - 10464) % frames;
+      left[t] += .16 * dryR[reflection] + .08 * dryL[later] + edge * (bed + shore + pop * white * (1-pan));
+      right[t] += .16 * dryL[reflection] + .08 * dryR[later] + edge * (bed + shore*.7 + wind*.3 + pop * white * (1+pan));
+      pop *= popDecay;
+    }
+    var bytes = new Uint8Array(44 + frames*4), view = new DataView(bytes.buffer);
+    function tag(at, s) { for (var k = 0; k < s.length; k++) bytes[at+k] = s.charCodeAt(k); }
+    tag(0,'RIFF'); view.setUint32(4,bytes.length-8,true); tag(8,'WAVE'); tag(12,'fmt ');
+    view.setUint32(16,16,true); view.setUint16(20,1,true); view.setUint16(22,2,true);
+    view.setUint32(24,rate,true); view.setUint32(28,rate*4,true); view.setUint16(32,4,true);
+    view.setUint16(34,16,true); tag(36,'data'); view.setUint32(40,frames*4,true);
+    for (var f = 0; f < frames; f++) {
+      view.setInt16(44 + f*4, Math.round(Math.max(-1,Math.min(1,left[f]))*32767), true);
+      view.setInt16(46 + f*4, Math.round(Math.max(-1,Math.min(1,right[f]))*32767), true);
+    }
+    return bytes;
+  }
+  return {valid:valid, wave:wave};
+}());
 /*
 Copyright (c) 2014, Eugene Ware
 All rights reserved.
@@ -4376,7 +4463,7 @@ var PortageFirelight = (function () {
         check(core.fl_add(state,command.kind,command.args.length,runs.length));
       });
       var pixels;
-      return {width:width,height:height,fps:fps,period:fps*16,draw:function(frame) {
+      return {width:width,height:height,fps:fps,period:fps*16,score:scene.score,draw:function(frame) {
         var address = core.fl_draw(state,Math.floor(frame));
         if (!pixels) pixels = new Uint32Array(memory,address,width*height);
         return pixels;
@@ -4614,7 +4701,7 @@ var PortageFireplace = (function () {
       }
       return pixels;
     }
-    return {draw:draw, pixels:pixels, width:width, height:height, fps:fps, period:period};
+    return {draw:draw, pixels:pixels, score:scene.score, width:width, height:height, fps:fps, period:period};
   }
   return {create:create, surface:surface, width:width, height:height, fps:fps, period:period};
 }());

@@ -1517,7 +1517,7 @@ if (!PREVIEW) {
     return request;
   };
   const hearth = document.getElementById('fireplace');
-  const firePlayer = window.PortageFireplaceCanvas && window.PortageFireplaceCanvas(hearth, window.PortageFireplace);
+  const firePlayer = window.PortageFireplaceCanvas && window.PortageFireplaceCanvas(hearth, window.PortageFireplace, mediaElement);
   let fireplaceGeneration = 0;
   let fireplace = null;
   function releaseFireplace() {
@@ -1548,7 +1548,7 @@ if (!PREVIEW) {
         scene = JSON.parse(text);
       }
       if (generation !== fireplaceGeneration) return null;
-      if (!media.customData.fireplaceCanvas) movie = await FireplaceMovie.create(window.PortageFireplace, scene, () => generation === fireplaceGeneration);
+      if (!scene.score && !media.customData.fireplaceCanvas) movie = await FireplaceMovie.create(window.PortageFireplace, scene, () => generation === fireplaceGeneration);
     } catch (error) { slog('fireplace: ' + error.message); }
     if (generation !== fireplaceGeneration) return null;
     const renderer = !movie && firePlayer && window.PortageFireplace.create(scene);
