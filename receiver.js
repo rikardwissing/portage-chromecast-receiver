@@ -1076,6 +1076,8 @@ if (!PREVIEW) {
       stats.width = hearth.width;
       stats.height = hearth.height;
       stats.totalFrames = firePlayer.frames();
+      stats.fireplaceMissedFrames = firePlayer.missedFrames();
+      stats.fireplaceStride = firePlayer.stride();
       stats.fireplaceCanvas = true;
     }
     const downloaded = downloadedBytes();
