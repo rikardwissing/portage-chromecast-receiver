@@ -1533,6 +1533,7 @@ if (!PREVIEW) {
       element.style.imageRendering = '';
     }
     if (firePlayer) firePlayer.stop();
+    document.body.classList.remove('fireplace-canvas-active');
     hearth.hidden = true;
     if (fireplace.url.startsWith('blob:')) URL.revokeObjectURL(fireplace.url);
     fireplace = null;
@@ -1566,13 +1567,15 @@ if (!PREVIEW) {
     });
     fireplace = {url, renderer, fallback: Object.assign({}, request, {media: fallbackMedia})};
     request.media = Object.assign({}, media, {contentUrl: url, contentType: item ? item.type : 'video/mp4',
-      streamType: 'BUFFERED', customData: Object.assign({}, media.customData, {fireplaceScene: null})});
+      mediaCategory: messages.MediaCategory.VIDEO, streamType: 'BUFFERED',
+      customData: Object.assign({}, media.customData, {fireplaceScene: null})});
     delete request.media.hlsSegmentFormat;
     delete request.media.hlsVideoSegmentFormat;
     const loaded = interceptLoad(request);
     if (renderer) {
       firePlayer.start(Object.assign({}, renderer, {score: null}), 0, true);
       hearth.hidden = false;
+      document.body.classList.add('fireplace-canvas-active');
     }
     // CAF otherwise ends the application on the last sender's channel CLOSE.
     // An explicit media STOP still releases the scene through the STOP interceptor.

@@ -119,6 +119,34 @@ test('CAF renders sender-defined scenes, loops locally and falls back to video',
       && video.currentTime > .3 && !document.getElementById('fireplace').hidden);
     assert.equal(await page.evaluate(async () => (await fetch(video.currentSrc)).headers.get('Content-Type')), 'audio/wav');
     assert.equal(await page.evaluate(() => video.duration), 16);
+    assert.equal(await page.evaluate(() => manager.getMediaInformation().mediaCategory), 'VIDEO');
+    // Simulate the full-screen audio artwork on a TV. Inspect the composited
+    // viewport so a canvas updating behind the artwork cannot pass this test.
+    const artwork = await page.addStyleTag({content:
+      'cast-media-player { position:fixed; inset:0; z-index:9999; background:magenta; }'});
+    await page.evaluate(() => manager.pause());
+    await page.waitForFunction(() => video.paused);
+    await page.setViewportSize({width:512,height:288});
+    const shot = (await page.screenshot()).toString('base64');
+    const error = await page.evaluate(async png => {
+      const screenshot = new Image();
+      screenshot.src = 'data:image/png;base64,' + png;
+      await screenshot.decode();
+      const scene = document.getElementById('fireplace'), sample = document.createElement('canvas');
+      sample.width = scene.width;
+      sample.height = scene.height;
+      const ctx = sample.getContext('2d');
+      ctx.drawImage(screenshot,0,0,sample.width,sample.height);
+      const screen = ctx.getImageData(0,0,sample.width,sample.height).data;
+      const expected = scene.getContext('2d').getImageData(0,0,scene.width,scene.height).data;
+      let sum = 0;
+      for (let i=0;i<screen.length;i++) sum += Math.abs(screen[i]-expected[i]);
+      return sum/screen.length;
+    }, shot);
+    assert.ok(error < 2, 'visible screenshot differs from the fireplace by ' + error);
+    await artwork.evaluate(node => node.remove());
+    await page.evaluate(() => manager.play());
+    await page.waitForFunction(() => !video.paused);
     const scoredFrame = await page.evaluate(frame);
     await page.evaluate(() => { window.lastSenderDisconnected(); video.currentTime = video.duration - .5; });
     await page.waitForFunction(old => video.currentTime < 3 && !video.paused
@@ -130,6 +158,7 @@ test('CAF renders sender-defined scenes, loops locally and falls back to video',
     await fallback;
     assert.ok(senderRequests > 0);
     assert.equal(await page.evaluate(() => document.getElementById('fireplace').hidden), true);
+    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('cast-media-player')).visibility), 'visible');
     assert.equal(await page.evaluate(() => video.loop), false);
     assert.equal(await page.evaluate(() => window.lastSenderDisconnected), null);
   } finally {
