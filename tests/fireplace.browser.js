@@ -54,6 +54,19 @@ test('CAF renders sender-defined scenes, loops locally and falls back to video',
           contentType: 'application/vnd.apple.mpegurl', streamType: 'LIVE', customData: {fireplaceScene: scene}}});
       };
     });
+    const preflight = await page.evaluate(() => {
+      const canvas = document.createElement('canvas'), plate = new Uint32Array(16*16).fill(0xff443322);
+      const player = PortageFireplaceCanvas(canvas, PortageFireplace);
+      player.start({width:16, height:16, fps:24, plate, draw(frame, stride) {
+        const deadline = performance.now() + (stride < 4 ? 25 : 0);
+        while (performance.now() < deadline) {} // simulate a receiver over its drawing budget
+        return plate.subarray(0, plate.length/(stride*stride));
+      }}, 2, true);
+      const stats = [player.stride(), player.frames(), player.missedFrames(), player.position()];
+      player.stop();
+      return stats;
+    });
+    assert.deepEqual(preflight, [4, 1, 0, 2]);
     let last = '';
     for (const [index, definition] of [...fromSender, scene, {resource: 'scene.json'}].entries()) {
       await page.evaluate(([scene, index]) => startScene(scene, index + 1), [definition, index]);

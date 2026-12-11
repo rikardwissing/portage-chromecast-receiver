@@ -1077,6 +1077,7 @@ if (!PREVIEW) {
       stats.height = hearth.height;
       stats.totalFrames = firePlayer.frames();
       stats.fireplaceMissedFrames = firePlayer.missedFrames();
+      stats.fireplaceElapsed = firePlayer.position();
       stats.fireplaceStride = firePlayer.stride();
       stats.fireplaceCanvas = true;
     }
