@@ -36,6 +36,10 @@
     --splash-image: none;
     --logo-image: none;
   }
+  #fireplace {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 2;
+    object-fit: contain; image-rendering: pixelated; background: black; pointer-events: none;
+  }
   #subs {
     position: absolute; left: 6vw; right: 6vw; bottom: 9vh; z-index: 15;
     text-align: center; pointer-events: none;
@@ -183,6 +187,7 @@
 </head>
 <body>
 <cast-media-player></cast-media-player>
+<canvas id="fireplace" hidden aria-label="Animated fireplace"></canvas>
 <div id="subs"></div>
 <video id="mse" autoplay playsinline></video>
 
@@ -259,9 +264,10 @@ window.__dolbySplitActive = false;
 <script src="subtitle-pictures.js?v=2026-11-11.7"></script>
 <script src="watch-lines.js?v=2026-12-02.1"></script>
 <script src="playback-health.js?v=2026-11-25.2"></script>
-<script src="fireplace.js?v=2026-12-11.2"></script>
-<script src="fireplace-movie.js?v=2026-12-11.2"></script>
-<script src="receiver.js?v=2026-12-11.2"></script>
+<script src="fireplace.js?v=2026-12-11.3"></script>
+<script src="fireplace-canvas.js?v=2026-12-11.3"></script>
+<script src="fireplace-movie.js?v=2026-12-11.3"></script>
+<script src="receiver.js?v=2026-12-11.3"></script>
 <script>
   document.getElementById("receiver-version").textContent = [].map.call(document.scripts, function (s) {
     return (s.src.match(/[?&]v=([^&]+)/) || [])[1] || "";

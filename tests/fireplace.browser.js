@@ -28,7 +28,7 @@ test('CAF renders sender-defined scenes, loops locally and falls back to video',
     if (name === '/sender.m3u8') { senderRequests++; res.writeHead(404); res.end(); return; }
     const file = path.join(root, name === '/' ? 'index.html' : name);
     if (name !== '/caf.js' && !fs.existsSync(file)) { res.writeHead(404); res.end(); return; }
-    res.setHeader('Content-Type', name === '/' ? 'text/html' : 'application/javascript');
+    res.setHeader('Content-Type', name === '/' ? 'text/html' : name.endsWith('.mp4') ? 'video/mp4' : 'application/javascript');
     const data = name === '/caf.js' ? caf : fs.readFileSync(file);
     res.end(name === '/' ? data.toString().replace(sdk, '/caf.js') : data);
   });
@@ -64,10 +64,32 @@ test('CAF renders sender-defined scenes, loops locally and falls back to video',
       assert.equal(senderRequests, 0);
     }
     assert.equal(sceneRequests, 1);
+    // A display without VP8 can keep its own canvas running with a local CAF clock.
+    await page.evaluate(() => {
+      const probe = HTMLMediaElement.prototype.canPlayType;
+      HTMLMediaElement.prototype.canPlayType = function (mime) {
+        return /vp8/i.test(mime) ? '' : probe.call(this, mime);
+      };
+    });
+    await page.evaluate(scene => startScene(scene, 90), scene);
+    await page.waitForFunction(() => video.currentSrc.endsWith('/fireplace-clock.mp4')
+      && !video.paused && video.currentTime > 0.3 && !document.getElementById('fireplace').hidden);
+    const frame = () => document.getElementById('fireplace').toDataURL();
+    const first = await page.evaluate(frame);
+    await page.waitForFunction(old => document.getElementById('fireplace').toDataURL() !== old, first);
+    await page.evaluate(() => manager.pause());
+    await page.waitForFunction(() => video.paused);
+    const paused = await page.evaluate(frame);
+    await new Promise(resolve => setTimeout(resolve, 300));
+    assert.equal(await page.evaluate(frame), paused);
+    await page.evaluate(() => manager.play());
+    await page.waitForFunction(old => document.getElementById('fireplace').toDataURL() !== old, paused);
+    assert.equal(senderRequests, 0);
     const fallback = page.waitForResponse(response => response.url().endsWith('/sender.m3u8'), {timeout: 15000});
     await page.evaluate(() => startScene({version: 999}, 100));
     await fallback;
     assert.ok(senderRequests > 0);
+    assert.equal(await page.evaluate(() => document.getElementById('fireplace').hidden), true);
     assert.equal(await page.evaluate(() => video.loop), false);
   } finally {
     if (browser) await browser.close();

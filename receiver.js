@@ -1072,6 +1072,12 @@ if (!PREVIEW) {
         lastDecoded = sample;
       }
     }
+    if (fireplace && fireplace.renderer) {
+      stats.width = hearth.width;
+      stats.height = hearth.height;
+      stats.totalFrames = firePlayer.frames();
+      stats.fireplaceCanvas = true;
+    }
     const downloaded = downloadedBytes();
     if (downloaded !== null) stats.bytesTransferred = downloaded;
     let state = '';
@@ -1510,6 +1516,8 @@ if (!PREVIEW) {
     }
     return request;
   };
+  const hearth = document.getElementById('fireplace');
+  const firePlayer = window.PortageFireplaceCanvas && window.PortageFireplaceCanvas(hearth, window.PortageFireplace);
   let fireplaceGeneration = 0;
   let fireplace = null;
   function releaseFireplace() {
@@ -1520,7 +1528,9 @@ if (!PREVIEW) {
       element.loop = false;
       element.style.imageRendering = '';
     }
-    URL.revokeObjectURL(fireplace.url);
+    if (firePlayer) firePlayer.stop();
+    hearth.hidden = true;
+    if (fireplace.url.startsWith('blob:')) URL.revokeObjectURL(fireplace.url);
     fireplace = null;
   }
   async function prepareFireplace(request, definition, generation) {
@@ -1537,23 +1547,31 @@ if (!PREVIEW) {
         scene = JSON.parse(text);
       }
       if (generation !== fireplaceGeneration) return null;
-      movie = await FireplaceMovie.create(window.PortageFireplace, scene, () => generation === fireplaceGeneration);
+      if (!media.customData.fireplaceCanvas) movie = await FireplaceMovie.create(window.PortageFireplace, scene, () => generation === fireplaceGeneration);
     } catch (error) { slog('fireplace: ' + error.message); }
     if (generation !== fireplaceGeneration) return null;
-    if (!movie) return interceptLoad(request);
-    const url = URL.createObjectURL(movie);
-    fireplace = {url, fallback: Object.assign({}, request, {media: Object.assign({}, media,
-      {customData: Object.assign({}, media.customData, {fireplaceScene: null})})})};
-    // Keep contentId for the sender's session matching. Only the TV sees the blob URL.
-    request.media = Object.assign({}, media, {contentUrl: url, contentType: 'video/webm', streamType: 'BUFFERED',
-      customData: Object.assign({}, media.customData, {fireplaceScene: null})});
+    const renderer = !movie && firePlayer && window.PortageFireplace.create(scene);
+    if (!movie && !renderer) return interceptLoad(request);
+    // CAF needs a playable item for transport and display wakefulness. When the
+    // TV cannot produce a VP8 loop, the shared canvas draws above a silent clock.
+    const url = movie ? URL.createObjectURL(movie) : new URL('fireplace-clock.mp4', document.baseURI).href;
+    const fallbackMedia = Object.assign({}, media, {
+      customData: Object.assign({}, media.customData, {fireplaceScene: movie ? scene : null, fireplaceCanvas: !!movie})
+    });
+    fireplace = {url, renderer, fallback: Object.assign({}, request, {media: fallbackMedia})};
+    request.media = Object.assign({}, media, {contentUrl: url, contentType: movie ? 'video/webm' : 'video/mp4',
+      streamType: 'BUFFERED', customData: Object.assign({}, media.customData, {fireplaceScene: null})});
     delete request.media.hlsSegmentFormat;
     delete request.media.hlsVideoSegmentFormat;
     const loaded = interceptLoad(request);
+    if (renderer) {
+      firePlayer.start(renderer, 0, true);
+      hearth.hidden = false;
+    }
     loadPlayer = 'Fireplace renderer';
     const element = mediaElement();
     if (element) { element.loop = true; element.style.imageRendering = 'pixelated'; }
-    slog('fireplace: rendered ' + scene.id + ' on the receiver');
+    slog('fireplace: rendered ' + scene.id + (renderer ? ' on the receiver canvas' : ' on the receiver'));
     return loaded;
   }
   window.addEventListener('pagehide', releaseFireplace);
@@ -1653,8 +1671,12 @@ if (!PREVIEW) {
     return parts.length ? ' ' + parts.join(' ') : '';
   };
   playerManager.addEventListener(events.EventType.PLAYING, () => {
+    if (fireplace && fireplace.renderer) firePlayer.play();
     Queue.playing();
     if (loadAudioCodec && !audioCheck) audioCheck = setTimeout(checkAudioPlays, 4000);
+  });
+  playerManager.addEventListener(events.EventType.PAUSE, () => {
+    if (fireplace && fireplace.renderer) firePlayer.pause();
   });
   playerManager.addEventListener(events.EventType.PLAYER_LOAD_COMPLETE, () => {
     if (fireplace && mediaElement()) mediaElement().loop = true;
@@ -1691,7 +1713,7 @@ if (!PREVIEW) {
     if (fireplace) {
       const fallback = fireplace.fallback;
       releaseFireplace();
-      slog('fireplace: local playback failed; loading the sender stream');
+      slog('fireplace: retrying with ' + (fallback.media.customData.fireplaceScene ? 'the receiver canvas' : 'the sender stream'));
       playerManager.load(fallback);
       return;
     }
