@@ -89,11 +89,8 @@ function PortageFireplaceCanvas(canvas, art, volumeElement) {
     }
     dc.putImageData(texture, 0, 0);
   }
-  function paint(index) {
+  function draw(index) {
     var before = now();
-    var dropped = last < 0 ? 0 : Math.max(0, index - last - 1);
-    missed += dropped;
-    last = index;
     pixels.set(renderer.draw(index, stride));
     if (sampleContext) {
       sampleContext.putImageData(frame, 0, 0);
@@ -104,8 +101,15 @@ function PortageFireplaceCanvas(canvas, art, volumeElement) {
     } else {
       ctx.putImageData(frame, 0, 0);
     }
+    return now()-before;
+  }
+  function paint(index) {
+    var dropped = last < 0 ? 0 : Math.max(0, index - last - 1);
+    missed += dropped;
+    last = index;
+    var cost = draw(index);
     frames++;
-    expensive = now()-before > 750/fps() || dropped ? expensive+1 : Math.max(0, expensive-1);
+    expensive = cost > 650/fps() || dropped ? expensive+1 : Math.max(0, expensive-1);
     if (renderer.plate && expensive >= 3 && stride < 8) {
       setStride(stride*2);
       expensive = 0;
@@ -166,7 +170,13 @@ function PortageFireplaceCanvas(canvas, art, volumeElement) {
     frames = missed = expensive = 0;
     last = -1;
     elapsed = Math.max(0, startTime || 0);
-    paint(Math.floor(elapsed*fps()));
+    last = Math.floor(elapsed*fps());
+    // Choose the initial grid while the clock is stopped. Leave room for CAF
+    // audio, compositing, and effects whose cost varies over a scene.
+    while (draw(last) > 400/fps() && renderer.plate && stride < 8) {
+      setStride(stride*2);
+    }
+    frames = 1;
     prepareSound(next.score);
     if (!paused) play();
     keepAwake();
