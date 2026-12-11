@@ -90,6 +90,27 @@ test('CAF renders sender-defined scenes, loops locally and falls back to video',
     assert.equal(await page.evaluate(frame), paused);
     await page.evaluate(() => manager.play());
     await page.waitForFunction(old => document.getElementById('fireplace').toDataURL() !== old, paused);
+    const score = {version: 1, seed: 77, hearth: .5, wind: .1, water: 0, sparks: .4,
+      parts: [{voice: 'felt', pan: 0, notes: [[0, 57, 3, .4]]}]};
+    await page.evaluate(() => {
+      window.audioElements = [];
+      const create = document.createElement.bind(document);
+      document.createElement = function (name, ...args) {
+        const element = create(name, ...args);
+        if (name === 'audio') audioElements.push(element);
+        return element;
+      };
+    });
+    await page.evaluate(scene => startScene(scene, 91), {...scene, score});
+    await page.waitForFunction(() => video.currentSrc.startsWith('blob:') && !video.paused
+      && video.currentTime > .3 && !document.getElementById('fireplace').hidden);
+    assert.equal(await page.evaluate(async () => (await fetch(video.currentSrc)).headers.get('Content-Type')), 'audio/wav');
+    assert.equal(await page.evaluate(() => video.duration), 16);
+    const scoredFrame = await page.evaluate(frame);
+    await page.evaluate(() => { window.lastSenderDisconnected(); video.currentTime = video.duration - .5; });
+    await page.waitForFunction(old => video.currentTime < 3 && !video.paused
+      && document.getElementById('fireplace').toDataURL() !== old, scoredFrame);
+    assert.equal(await page.evaluate(() => audioElements.filter(el => el.src.startsWith('blob:')).length), 0);
     assert.equal(senderRequests, 0);
     const fallback = page.waitForResponse(response => response.url().endsWith('/sender.m3u8'), {timeout: 15000});
     await page.evaluate(() => startScene({version: 999}, 100));
