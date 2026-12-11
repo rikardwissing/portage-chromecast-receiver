@@ -1553,20 +1553,22 @@ if (!PREVIEW) {
     if (generation !== fireplaceGeneration) return null;
     const renderer = !movie && firePlayer && window.PortageFireplace.create(scene);
     if (!movie && !renderer) return interceptLoad(request);
-    // CAF needs a playable item for transport and display wakefulness. When the
-    // TV cannot produce a VP8 loop, the shared canvas draws above a silent clock.
-    const url = movie ? URL.createObjectURL(movie) : new URL('fireplace-clock.mp4', document.baseURI).href;
+    // Let CAF own the soundtrack. Starting a second media element can interrupt
+    // the Cast session on TVs that only support one active player.
+    const wave = renderer && renderer.score && PortageFireplaceScore.wave(renderer.score);
+    const item = movie || (wave && new Blob([wave], {type: 'audio/wav'}));
+    const url = item ? URL.createObjectURL(item) : new URL('fireplace-clock.mp4', document.baseURI).href;
     const fallbackMedia = Object.assign({}, media, {
       customData: Object.assign({}, media.customData, {fireplaceScene: movie ? scene : null, fireplaceCanvas: !!movie})
     });
     fireplace = {url, renderer, fallback: Object.assign({}, request, {media: fallbackMedia})};
-    request.media = Object.assign({}, media, {contentUrl: url, contentType: movie ? 'video/webm' : 'video/mp4',
+    request.media = Object.assign({}, media, {contentUrl: url, contentType: item ? item.type : 'video/mp4',
       streamType: 'BUFFERED', customData: Object.assign({}, media.customData, {fireplaceScene: null})});
     delete request.media.hlsSegmentFormat;
     delete request.media.hlsVideoSegmentFormat;
     const loaded = interceptLoad(request);
     if (renderer) {
-      firePlayer.start(renderer, 0, true);
+      firePlayer.start(Object.assign({}, renderer, {score: null}), 0, true);
       hearth.hidden = false;
     }
     // CAF otherwise ends the application on the last sender's channel CLOSE.
