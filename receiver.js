@@ -1523,6 +1523,7 @@ if (!PREVIEW) {
   function releaseFireplace() {
     fireplaceGeneration++;
     if (!fireplace) return;
+    if (context.setLastSenderDisconnectedHandler) context.setLastSenderDisconnectedHandler(null);
     const element = mediaElement();
     if (element) {
       element.loop = false;
@@ -1567,6 +1568,11 @@ if (!PREVIEW) {
     if (renderer) {
       firePlayer.start(renderer, 0, true);
       hearth.hidden = false;
+    }
+    // CAF otherwise ends the application on the last sender's channel CLOSE.
+    // An explicit media STOP still releases the scene through the STOP interceptor.
+    if (context.setLastSenderDisconnectedHandler) {
+      context.setLastSenderDisconnectedHandler(() => slog('fireplace: continuing without a sender'));
     }
     loadPlayer = 'Fireplace renderer';
     const element = mediaElement();

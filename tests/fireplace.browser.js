@@ -41,6 +41,11 @@ test('CAF renders sender-defined scenes, loops locally and falls back to video',
     await page.evaluate(() => {
       const context = cast.framework.CastReceiverContext.getInstance();
       context.sendCustomMessage = () => {};
+      const setOnDisconnect = context.setLastSenderDisconnectedHandler.bind(context);
+      context.setLastSenderDisconnectedHandler = handler => {
+        window.lastSenderDisconnected = handler;
+        setOnDisconnect(handler);
+      };
       window.manager = context.getPlayerManager();
       window.video = document.querySelector('cast-media-player').shadowRoot.querySelector('video');
       window.startScene = (scene, requestId) => {
@@ -75,6 +80,7 @@ test('CAF renders sender-defined scenes, loops locally and falls back to video',
     await page.waitForFunction(() => video.currentSrc.endsWith('/fireplace-clock.mp4')
       && !video.paused && video.currentTime > 0.3 && !document.getElementById('fireplace').hidden);
     const frame = () => document.getElementById('fireplace').toDataURL();
+    await page.evaluate(() => window.lastSenderDisconnected());
     const first = await page.evaluate(frame);
     await page.waitForFunction(old => document.getElementById('fireplace').toDataURL() !== old, first);
     await page.evaluate(() => manager.pause());
@@ -91,6 +97,7 @@ test('CAF renders sender-defined scenes, loops locally and falls back to video',
     assert.ok(senderRequests > 0);
     assert.equal(await page.evaluate(() => document.getElementById('fireplace').hidden), true);
     assert.equal(await page.evaluate(() => video.loop), false);
+    assert.equal(await page.evaluate(() => window.lastSenderDisconnected), null);
   } finally {
     if (browser) await browser.close();
     server.closeAllConnections();
