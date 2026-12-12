@@ -1072,15 +1072,6 @@ if (!PREVIEW) {
         lastDecoded = sample;
       }
     }
-    if (fireplace && fireplace.renderer) {
-      stats.width = hearth.width;
-      stats.height = hearth.height;
-      stats.totalFrames = firePlayer.frames();
-      stats.fireplaceMissedFrames = firePlayer.missedFrames();
-      stats.fireplaceElapsed = firePlayer.position();
-      stats.fireplaceStride = firePlayer.stride();
-      stats.fireplaceCanvas = true;
-    }
     const downloaded = downloadedBytes();
     if (downloaded !== null) stats.bytesTransferred = downloaded;
     let state = '';
@@ -1519,84 +1510,9 @@ if (!PREVIEW) {
     }
     return request;
   };
-  const hearth = document.getElementById('fireplace');
-  const firePlayer = window.PortageFireplaceCanvas && window.PortageFireplaceCanvas(hearth, window.PortageFireplace, mediaElement);
-  let fireplaceGeneration = 0;
-  let fireplace = null;
-  function releaseFireplace() {
-    fireplaceGeneration++;
-    if (!fireplace) return;
-    if (context.setLastSenderDisconnectedHandler) context.setLastSenderDisconnectedHandler(null);
-    const element = mediaElement();
-    if (element) {
-      element.loop = false;
-      element.style.imageRendering = '';
-    }
-    if (firePlayer) firePlayer.stop();
-    document.body.classList.remove('fireplace-canvas-active');
-    hearth.hidden = true;
-    if (fireplace.url.startsWith('blob:')) URL.revokeObjectURL(fireplace.url);
-    fireplace = null;
-  }
-  async function prepareFireplace(request, definition, generation) {
-    const media = request.media;
-    Screens.loading((media.metadata || {}).title || '', null);
-    let movie;
-    let scene = definition;
-    try {
-      if (definition.resource === 'scene.json') {
-        const response = await fetch(new URL('scene.json', media.contentUrl || media.contentId));
-        if (!response.ok) throw new Error('scene request failed');
-        const text = await response.text();
-        if (text.length > 128 * 1024) throw new Error('scene too large');
-        scene = JSON.parse(text);
-      }
-      if (generation !== fireplaceGeneration) return null;
-      if (!scene.score && !media.customData.fireplaceCanvas) movie = await FireplaceMovie.create(window.PortageFireplace, scene, () => generation === fireplaceGeneration);
-    } catch (error) { slog('fireplace: ' + error.message); }
-    if (generation !== fireplaceGeneration) return null;
-    const renderer = !movie && firePlayer && window.PortageFireplace.create(scene);
-    if (!movie && !renderer) return interceptLoad(request);
-    // Let CAF own the soundtrack. Starting a second media element can interrupt
-    // the Cast session on TVs that only support one active player.
-    const wave = renderer && renderer.score && PortageFireplaceScore.wave(renderer.score);
-    const item = movie || (wave && new Blob([wave], {type: 'audio/wav'}));
-    const url = item ? URL.createObjectURL(item) : new URL('fireplace-clock.mp4', document.baseURI).href;
-    const fallbackMedia = Object.assign({}, media, {
-      customData: Object.assign({}, media.customData, {fireplaceScene: movie ? scene : null, fireplaceCanvas: !!movie})
-    });
-    fireplace = {url, renderer, fallback: Object.assign({}, request, {media: fallbackMedia})};
-    request.media = Object.assign({}, media, {contentUrl: url, contentType: item ? item.type : 'video/mp4',
-      mediaCategory: messages.MediaCategory.VIDEO, streamType: 'BUFFERED',
-      customData: Object.assign({}, media.customData, {fireplaceScene: null})});
-    delete request.media.hlsSegmentFormat;
-    delete request.media.hlsVideoSegmentFormat;
-    const loaded = interceptLoad(request);
-    if (renderer) {
-      firePlayer.start(Object.assign({}, renderer, {score: null}), 0, true);
-      hearth.hidden = false;
-      document.body.classList.add('fireplace-canvas-active');
-    }
-    // CAF otherwise ends the application on the last sender's channel CLOSE.
-    // An explicit media STOP still releases the scene through the STOP interceptor.
-    if (context.setLastSenderDisconnectedHandler) {
-      context.setLastSenderDisconnectedHandler(() => slog('fireplace: continuing without a sender'));
-    }
-    loadPlayer = 'Fireplace renderer';
-    const element = mediaElement();
-    if (element) { element.loop = true; element.style.imageRendering = 'pixelated'; }
-    slog('fireplace: rendered ' + scene.id + (renderer ? ' on the receiver canvas' : ' on the receiver'));
-    return loaded;
-  }
-  window.addEventListener('pagehide', releaseFireplace);
   playerManager.setMessageInterceptor(messages.MessageType.LOAD, (request) => {
-    releaseFireplace();
-    const generation = fireplaceGeneration;
-    const scene = request.media && request.media.customData && request.media.customData.fireplaceScene;
-    const load = () => generation !== fireplaceGeneration ? null
-      : scene && typeof FireplaceMovie !== 'undefined' ? prepareFireplace(request, scene, generation) : interceptLoad(request);
     const released = teardownEngine();
-    return released ? released.then(load) : load();
+    return released ? released.then(() => interceptLoad(request)) : interceptLoad(request);
   });
 
   // STOP: the engine used to survive this and idle on the platform's Dolby
@@ -1605,7 +1521,6 @@ if (!PREVIEW) {
   // demux-error-on-immediate-recast pattern). Release at the moment playback
   // actually ends.
   playerManager.setMessageInterceptor(messages.MessageType.STOP, (request) => {
-    releaseFireplace();
     playbackHealth.reset();
     bufferedStart.reset();
     clearAudioCheck();
@@ -1685,15 +1600,10 @@ if (!PREVIEW) {
     return parts.length ? ' ' + parts.join(' ') : '';
   };
   playerManager.addEventListener(events.EventType.PLAYING, () => {
-    if (fireplace && fireplace.renderer) firePlayer.play();
     Queue.playing();
     if (loadAudioCodec && !audioCheck) audioCheck = setTimeout(checkAudioPlays, 4000);
   });
-  playerManager.addEventListener(events.EventType.PAUSE, () => {
-    if (fireplace && fireplace.renderer) firePlayer.pause();
-  });
   playerManager.addEventListener(events.EventType.PLAYER_LOAD_COMPLETE, () => {
-    if (fireplace && mediaElement()) mediaElement().loop = true;
     clearLoadWatch();
     Screens.show('playback');
     Queue.loaded();
@@ -1724,13 +1634,6 @@ if (!PREVIEW) {
     const code = (e && e.detailedErrorCode) || 0;
     slog('player error: detailedErrorCode=' + code +
          (e && e.error ? ' ' + JSON.stringify(e.error) : ''));
-    if (fireplace) {
-      const fallback = fireplace.fallback;
-      releaseFireplace();
-      slog('fireplace: retrying with ' + (fallback.media.customData.fireplaceScene ? 'the receiver canvas' : 'the sender stream'));
-      playerManager.load(fallback);
-      return;
-    }
     if (errorHandled) return;
     errorHandled = true;
     if (unsupportedContent(e) && tooTallForDevice() && !audioLikelyUnplayable()) {
