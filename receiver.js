@@ -187,6 +187,7 @@ function capabilities() {
     });
   });
   return Object.assign({}, pictureHDR, packaged, {
+    displayHDR: displaysHDR(),
     mse: !!window.MediaSource,
     mp4box: typeof MP4Box !== 'undefined',
     videoH264: mseSupport('video/mp4; codecs="avc1.640028"'),
@@ -260,6 +261,10 @@ function canPlayDisplay(config) {
   try {
     return !!context.canDisplayType(mime, config.codecs, config.width, config.height, config.framerate);
   } catch (e) { return false; }
+}
+
+function displaysHDR() {
+  try { return deviceCapabilities().IS_HDR_SUPPORTED === true; } catch (e) { return false; }
 }
 
 function deviceCapabilities() {
