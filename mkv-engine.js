@@ -143,18 +143,27 @@ function MkvDemuxer() {
 // Parse the head of the file (EBML header + Segment children up to the first
 // Cluster). `u8` starts at file offset 0. Returns false if more bytes are
 // needed to reach Tracks + the first Cluster.
-MkvDemuxer.prototype.parseHeader = function (u8) {
-  var r = new MkvByteReader(u8, 0);
-  var id = r.readVint(true);
-  if (!id || id.value !== MKV_ID.EBML) throw new Error('not an EBML file');
-  var size = r.readVint(false);
-  if (!size) return false;
-  r.pos += size.value;
-  var segId = r.readVint(true);
-  if (!segId || segId.value !== MKV_ID.Segment) throw new Error('no Segment');
-  var segSize = r.readVint(false);
-  if (!segSize) return false;
-  this.segmentStart = r.fileOffset();
+MkvDemuxer.prototype.parseHeader = function (u8, base) {
+  base = base || 0;
+  if (this.headerCursor == null) {
+    if (base !== 0) { this.headerNext = 0; return false; }
+    var r0 = new MkvByteReader(u8, 0);
+    var id = r0.readVint(true);
+    if (!id || id.value !== MKV_ID.EBML) throw new Error('not an EBML file');
+    var size = r0.readVint(false);
+    if (!size) return false;
+    r0.pos += size.value;
+    var segId = r0.readVint(true);
+    if (!segId || segId.value !== MKV_ID.Segment) throw new Error('no Segment');
+    var segSize = r0.readVint(false);
+    if (!segSize) return false;
+    this.segmentStart = r0.fileOffset();
+    this.headerCursor = this.segmentStart;
+  }
+  this.headerNext = this.headerCursor;
+  var r = new MkvByteReader(u8, base);
+  r.pos = this.headerCursor - base;
+  if (r.pos < 0 || r.pos > u8.length) return false;
   for (;;) {
     if (r.remaining() < 12) return false;
     var childStart = r.fileOffset();
@@ -165,12 +174,18 @@ MkvDemuxer.prototype.parseHeader = function (u8) {
       this.firstClusterOffset = childStart;
       return this.tracks.length > 0;
     }
-    if (r.remaining() < childSize.value) return false;
+    var wanted = childId.value === MKV_ID.Info || childId.value === MKV_ID.Tracks ||
+      childId.value === MKV_ID.SeekHead || childId.value === MKV_ID.Cues;
+    if (r.remaining() < childSize.value) {
+      if (!wanted && !childSize.unknown) this.headerCursor = this.headerNext = r.fileOffset() + childSize.value;
+      return false;
+    }
     var body = new MkvByteReader(r.readBytes(childSize.value), childStart + childId.length + childSize.length);
     if (childId.value === MKV_ID.Info) this.parseInfo_(body);
     else if (childId.value === MKV_ID.Tracks) this.parseTracks_(body);
     else if (childId.value === MKV_ID.SeekHead) this.parseSeekHead_(body);
     else if (childId.value === MKV_ID.Cues) this.parseCues(body.u8);
+    this.headerCursor = this.headerNext = r.fileOffset();
   }
 };
 
@@ -1466,18 +1481,24 @@ MkvEngine.prototype.fetchRange_ = function (start, end, gen) {
 
 MkvEngine.prototype.start_ = function () {
   var self = this;
-  // Grow the header window until Tracks and the first Cluster are visible.
-  function growHeader(window_) {
-    return self.fetchRange_(0, window_ - 1, null).then(function (buf) {
+  var fetched = 0;
+  function growHeader(at, window_) {
+    return self.fetchRange_(at, at + window_ - 1, null).then(function (buf) {
       var head = new Uint8Array(buf);
       var ok = false;
-      try { ok = self.demux.parseHeader(head); } catch (e) { self.fatal_(e); return false; }
+      try { ok = self.demux.parseHeader(head, at); } catch (e) { self.fatal_(e); return false; }
       if (ok) return true;
-      if (window_ >= 8 * 1024 * 1024) { self.fatal_('no tracks in first 8MB'); return false; }
-      return growHeader(window_ * 2);
+      fetched += head.length;
+      var next = self.demux.headerNext;
+      var ended = head.length < window_ && next >= at + head.length;
+      if (ended || fetched >= 8 * 1024 * 1024 || (self.totalBytes && next >= self.totalBytes)) {
+        self.fatal_('no tracks in the header (' + fetched + ' bytes read, stopped at ' + next + ')');
+        return false;
+      }
+      return next > at ? growHeader(next, 256 * 1024) : growHeader(at, window_ * 2);
     });
   }
-  growHeader(256 * 1024).then(function (parsed) {
+  growHeader(0, 256 * 1024).then(function (parsed) {
     if (!parsed || self.dead) return;
     return self.locateCues_().then(function () {
       return self.primeKeyframes_();
