@@ -42,6 +42,8 @@ result = load(local, { madeStream: true, copiedPicture: true, streamContainer: '
 assert.equal(result.config.shakaConfig.manifest.hls.sequenceMode, false, 'a copied picture is placed by its own times');
 assert.equal(result.config.shakaConfig.manifest.hls.ignoreManifestTimestampsInSegmentsMode, true,
   'copied media retains encoded timestamps instead of resetting them at each playlist boundary');
+result = load(local, { madeStream: true, copiedPicture: true, timelineShift: 9.5, streamContainer: 'mp4', streamCodecs: 'avc1.640028,mp4a.40.2' });
+assert.equal(result.config.shakaConfig.streaming.inaccurateManifestTolerance, 11.5, 'segments are found although their times run ahead');
 // Existing server-built streams retain their rename/auth and Dolby paths.
 result = load('http://plex/transcode/universal/start.m3u8?X-Plex-Token=abc', { streamCodecs: 'avc1.640028,ec-3' });
 assert.equal(result.window.__dolbySplitActive, true);

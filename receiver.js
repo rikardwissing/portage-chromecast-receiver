@@ -515,7 +515,8 @@ const Report = {
     try { state = playerManager.getPlayerState(); } catch (e) {}
     const states = cast.framework.messages.PlayerState;
     if (state !== states.PLAYING && state !== states.PAUSED) return;
-    this.position = playerManager.getCurrentTimeSec() || this.position;
+    const at = playerManager.getCurrentTimeSec();
+    if (at) this.position = Math.max(0, at + Subs.filmClock());
     const next = state === states.PLAYING ? 'playing' : 'paused';
     if (next !== this.state || Date.now() - this.sentAt >= 10000) this.send(next);
   },
@@ -630,9 +631,11 @@ const Subs = {
   pictureOverlay: null,
   textOverlay: null,
   timelineShift: NaN,
+  copied: false,
   load(url, custom) {
     if (url !== this.key) { this.key = url; this.tracks = {}; }
     this.timelineShift = Number(custom.timelineShift);
+    this.copied = custom.copiedPicture === true;
     this.engineToType = {};
     const list = (Array.isArray(custom.subtitles) ? custom.subtitles : []).concat(custom.pictureSubtitles || []);
     if (!this.textOverlay) this.textOverlay = new window.PortageSubtitleText.Layer({
@@ -673,6 +676,7 @@ const Subs = {
     try { if (videos.length) applied = videos[videos.length - 1].buffer.timestampOffset || 0; } catch (e) {}
     return -(applied + this.timelineShift);
   },
+  filmClock() { return this.copied ? this.pictureClock() : 0; },
   clear() {
     if (this.pictureOverlay) this.pictureOverlay.clear();
     this.key = null;
@@ -843,7 +847,7 @@ function teardownEngine() {
 // for.
 function reissue({ audioTypeIndex, withEngine = true }) {
   if (!lastLoad) return;
-  const at = playerManager.getCurrentTimeSec() || 0;
+  const at = Math.max(0, (playerManager.getCurrentTimeSec() || 0) + Subs.filmClock());
   const custom = Object.assign({}, lastLoad.custom);
   if (typeof audioTypeIndex === 'number') custom.audioTypeIndex = audioTypeIndex;
   if (!withEngine) delete custom.mseEngine;
@@ -1271,6 +1275,9 @@ if (!PREVIEW) {
     clearSteppingDown();
     const media = request.media || {};
     const custom = media.customData || {};
+    if (custom.copiedPicture === true && typeof request.currentTime === 'number') {
+      request.currentTime += Number(custom.timelineShift) || 0;
+    }
     if (bufferedStart.offered) tellSenders({type: 'videoStart', load: bufferedStart.id, state: 'cleared'});
     bufferedStart.reset(typeof custom.videoStartID === 'string' ? custom.videoStartID : null, request.currentTime || 0);
     healthFrameRate = Number(custom.frameRate) || null;
@@ -1422,6 +1429,8 @@ if (!PREVIEW) {
         if (custom.copiedPicture === true) {
           playbackConfig.shakaConfig.manifest.hls.sequenceMode = false;
           playbackConfig.shakaConfig.manifest.hls.ignoreManifestTimestampsInSegmentsMode = true;
+          // Segments are looked up by playlist time, which the element clock runs ahead of by the shift.
+          playbackConfig.shakaConfig.streaming.inaccurateManifestTolerance = 2 + (Number(custom.timelineShift) || 0);
         }
         playbackConfig.autoResumeDuration = 1;
         playbackConfig.shakaConfig.streaming.rebufferingGoal = 1;
@@ -1539,9 +1548,15 @@ if (!PREVIEW) {
     return request;
   });
 
+  playerManager.setMessageInterceptor(messages.MessageType.MEDIA_STATUS, (status) => {
+    if (status && typeof status.currentTime === 'number') status.currentTime = Math.max(0, status.currentTime + Subs.filmClock());
+    return status;
+  });
+
   // SEEK: CAF moves the media element; the engine must move the demux too.
   playerManager.setMessageInterceptor(messages.MessageType.SEEK, (request) => {
     playbackHealth.seek();
+    if (typeof request.currentTime === 'number') request.currentTime -= Subs.filmClock();
     const update = bufferedStart.seek(request.currentTime);
     if (update) tellSenders(Object.assign({type: 'videoStart'}, update));
     if (engine && typeof request.currentTime === 'number') {
@@ -1673,7 +1688,7 @@ if (!PREVIEW) {
       Queue.set(msg);
     } else if (msg.type === 'queueState') {
       let position = 0;
-      try { position = playerManager.getCurrentTimeSec() || 0; } catch (e) {}
+      try { position = Math.max(0, (playerManager.getCurrentTimeSec() || 0) + Subs.filmClock()); } catch (e) {}
       context.sendCustomMessage(NS, event.senderId, {
         type: 'queueState', current: Report.info ? Report.info.key : null,
         contentId: Report.info ? Playing.contentId : null, title: Report.info ? Playing.title : null,
